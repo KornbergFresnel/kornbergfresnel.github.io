@@ -116,11 +116,11 @@ export const site = {
      * `href` values are relative to the site root (base is prepended automatically).
      */
     items: [
-      { label: 'about', href: '/' },
-      { label: 'publications', href: '/publications/' },
-      { label: 'blog', href: '/blog/' },
-      { label: 'cv', href: '/cv/' },
-      { label: 'services', href: '/services/' },
+      { label: 'ABOUT', href: '/' },
+      { label: 'PUBLICATIONS', href: '/publications/' },
+      { label: 'BLOG', href: '/blog/' },
+      { label: 'CV', href: '/cv/' },
+      { label: 'SERVICES', href: '/services/' },
     ] as NavItem[],
   },
 
@@ -163,7 +163,7 @@ export const site = {
 
   blog: {
     /** Name shown in the blog page heading. */
-    name: 'blog',
+    name: 'Blog',
     description: 'Notes on reinforcement learning, multi-agent systems, and robot learning.',
     /** Number of posts per page. */
     postsPerPage: 5,
