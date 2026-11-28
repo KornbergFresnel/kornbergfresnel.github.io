@@ -1129,6 +1129,14 @@
     color: var(--global-hover-color);
   }
 
+  .prose p {
+    margin: 0 0 1.15rem;
+  }
+
+  .prose p:last-child {
+    margin-bottom: 0;
+  }
+
   .prose mark {
     background-color: color-mix(in srgb, var(--global-theme-color) 16%, transparent);
     color: inherit;
