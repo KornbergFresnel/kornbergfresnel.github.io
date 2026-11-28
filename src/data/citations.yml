@@ -1,0 +1,4 @@
+# Google Scholar citation counts keyed by google_scholar_id from papers.bib.
+# Populate automatically with `yarn citations:update` when entries have both
+# `doi` and `google_scholar_id` fields.
+{}

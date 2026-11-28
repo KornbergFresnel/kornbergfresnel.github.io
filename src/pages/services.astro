@@ -1,0 +1,70 @@
+---
+import { site } from '@config/site';
+import Page from '@layouts/Page.astro';
+---
+
+<Page title="Services" description={`Professional service by ${site.author.name}`}>
+  <div class="post">
+    <header class="post-header">
+      <h1 class="post-title">services</h1>
+    </header>
+
+    <article class="prose max-w-none">
+      <h2>Conference &amp; Workshops</h2>
+      <ul>
+        <li>AAAI Reviewer (2022–)</li>
+        <li>DAI PC &amp; Reviewer (2020–)</li>
+        <li>ECML-PKDD 2020 Reviewer</li>
+        <li>ICML Reviewer (2022–)</li>
+        <li>IROS Reviewer (2023–)</li>
+        <li>NeurIPS 2022 Top Reviewer</li>
+        <li>NeurIPS Reviewer (2021–)</li>
+        <li>WSDM 2020 Reviewer</li>
+      </ul>
+
+      <h2>Journal (Invited Reviewer)</h2>
+      <ul>
+        <li>Journal of Machine Learning Research</li>
+        <li>IEEE Transactions on Pattern Analysis and Machine Intelligence</li>
+        <li>Springer Machine Learning</li>
+        <li>Frontiers of Computer Science</li>
+        <li>IEEE Transactions on Emerging Topics in Computational Intelligence</li>
+        <li>IEEE Transactions on Automation Science and Engineering</li>
+        <li>Elsevier Neurocomputing</li>
+      </ul>
+    </article>
+  </div>
+</Page>
+
+<style>
+  .post-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .post-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--global-text-color);
+    font-family: var(--font-sans);
+    margin-bottom: 0;
+  }
+
+  article h2 {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--global-text-color);
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  article ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    color: var(--global-text-color-light);
+  }
+
+  article li {
+    margin-bottom: 0.25rem;
+  }
+</style>

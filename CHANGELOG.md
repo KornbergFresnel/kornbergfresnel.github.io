@@ -1,484 +1,228 @@
-## [3.4.2](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.4.2)
+# Changelog
 
-### Enhancements
+All notable changes to as-folio are documented here.
 
-- Improve UX of static comment forms. [#448](https://github.com/mmistakes/minimal-mistakes/issues/448)
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.4.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.4.1)
+---
 
-### Enhancements
+## [2.0.1](https://github.com/dadangnh/as-folio/compare/v2.0.0...v2.0.1) (2026-08-02)
 
-- Add `staticman.filename` configuration with UNIX timestamp for sorting data files. example ~> `comment-1470943149`.
-
-### Bug Fixes
-
-- Don't add `<a>` to author name if URL is blank.
-
-## [3.4.0](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.4.0)
-
-### Enhancements
-
-- Support static-based commenting via [Staticman](https://staticman.net/) for sites hosted with GitHub Pages. [#424](https://github.com/mmistakes/minimal-mistakes/issues/424)
-
-## [3.3.7](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.3.7)
 
 ### Bug Fixes
 
-- Re-enabled Jekyll plugins in `_config.yml` in case they aren't autoloaded in `Gemfile`. [#417](https://github.com/mmistakes/minimal-mistakes/issues/417)
+* **config:** move markdown plugins onto the unified() processor ([#13](https://github.com/dadangnh/as-folio/issues/13)) ([ff08be6](https://github.com/dadangnh/as-folio/commit/ff08be6d746e48f71ff798d7d58e788e78742d5b))
 
-### Enhancements
+## [2.0.0](https://github.com/dadangnh/as-folio/compare/v1.2.2...v2.0.0) (2026-08-01)
 
-- Fallback to `site.github.url` for use in `{{ base_path }}` when `site.url` is `nil`.
-- Replace Sass and Autoprefixer `npm` build scripts with [Jekyll's built-in asset support](https://jekyllrb.com/docs/assets/). [#333](https://github.com/mmistakes/minimal-mistakes/issues/333)
 
-### Maintenance
+### ⚠ BREAKING CHANGES
 
-- Document `site.repository` and its role with [`github-metadata`](https://github.com/jekyll/github-metadata) gem.
-- Add sample [archive page with content](https://mmistakes.github.io/minimal-mistakes/archive-layout-with-content/) for testing styles on demo site.
+* **icons:** custom icons must move from `<Icon name="col:name" />` + astro.config `icon.include` to a `~icons/col/name` import. Default icon size is now 1.2em (unplugin default); add `scale: 1` to restore 1em.
 
-## [3.3.6](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.3.6)
+### refactor
 
-### Bug Fixes
+* **icons:** replace astro-icon with unplugin-icons ([#11](https://github.com/dadangnh/as-folio/issues/11)) ([623f890](https://github.com/dadangnh/as-folio/commit/623f8900f01840277a44307161a3be8beaf161cd))
 
-- Fix blank `site.teaser` bug. [#412](https://github.com/mmistakes/minimal-mistakes/issues/412)
-
-## [3.3.5](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.3.5)
-
-### Enhancements
-
-- Add English default text `site.locale` strings. [#407](https://github.com/mmistakes/minimal-mistakes/issues/407)
-- Add Portuguese localized UI text. [#411](https://github.com/mmistakes/minimal-mistakes/pull/411)
-- Add Italian localized UI text. [#409](https://github.com/mmistakes/minimal-mistakes/pull/409)
-
-### Maintenance
-
-- Remove unused Google AdSense variables in `_config.yml`. [#404](https://github.com/mmistakes/minimal-mistakes/issues/404)
-- Update `Gemfile` instructions for using `github-pages` vs. native `jekyll` gems.
-- Disable `gems:` in `_config.yml` and enable plugins with Bundler instead.
-- Add `repository` to `_config.yml` to suppress GitHub Pages error `Liquid Exception: No repo name found.`
-
-## [3.3.4](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.3.4)
-
-### Enhancements
-
-- Add support for configurable feed URL to use a service like FeedBurner instead of linking directly to `feed.xml` in `<head>` and the site footer. [#378](https://github.com/mmistakes/minimal-mistakes/issues/378), [#379](https://github.com/mmistakes/minimal-mistakes/pull/379), [#406](https://github.com/mmistakes/minimal-mistakes/pull/406)
-- Add Turkish localized UI text. [#403](https://github.com/mmistakes/minimal-mistakes/pull/403)
-
-### Maintenance
-
-- Update gems: `activesupport` (4.2.7), `ffi` (1.9.14), `github-pages` (88), `jekyll-redirect-from` (0.11.0), `jekyll-watch` (1.5.0).
-
-## [3.3.3](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.3.3)
-
-### Enhancements
-
-- Make footer stick to the bottom of the page.
 
 ### Bug Fixes
 
-- Fix `gallery` size bug [#402](https://github.com/mmistakes/minimal-mistakes/issues/402)
+* **theme:** honor site theme.color, add hover config ([#10](https://github.com/dadangnh/as-folio/issues/10)) ([2f1cd36](https://github.com/dadangnh/as-folio/commit/2f1cd366a2802acc0d8cced90b2b51b7c71141d6))
 
-### Maintenance
+## [1.2.2](https://github.com/dadangnh/as-folio/compare/v1.2.1...v1.2.2) (2026-07-17)
 
-- Set default `lang` to `en`.
 
-## [3.3.2](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.3.2)
+### Miscellaneous
 
-### Bug Fixes
+* **deps:** bump checkout & setup-node to v5 (Node 24 runtime) ([#6](https://github.com/dadangnh/as-folio/issues/6)) ([882aaf3](https://github.com/dadangnh/as-folio/commit/882aaf3d9781d28cde143ab1e74daac0757ce161))
 
-- Fix JavaScript that triggers "sticky" sidebar to avoid layout issues on screen sizes < `1024px`. [#396](https://github.com/mmistakes/minimal-mistakes/issues/396)
+## [1.2.1](https://github.com/dadangnh/as-folio/compare/v1.2.0...v1.2.1) (2026-07-17)
 
-## [3.3.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.3.1)
-
-### Enhancements
-
-- Enable image popup on < 500px wide screens. [#385](https://github.com/mmistakes/minimal-mistakes/issues/385)
-- Indicate the relationship between component URLs in a paginated series by applying `rel="prev"` and `rel="next"` to pages that use `site.paginator`. [#253](https://github.com/mmistakes/minimal-mistakes/issues/253)
-- Improve link posts in archive listings. [#276](https://github.com/mmistakes/minimal-mistakes/issues/276)
-
-### Maintenance
-
-- Update gems: `github-pages` (86), `ffi` 1.9.13, `jekyll-mentions` 1.1.3, and `rouge` 1.11.1
-- Fix note about custom sidebar content appearing below author profile. [#388](https://github.com/mmistakes/minimal-mistakes/issues/388)
-
-## [3.2.13](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.13)
-
-### Enhancements
-
-- Add English default UI text for Canada, Great Britain, and Australia. [#377](https://github.com/mmistakes/minimal-mistakes/issues/377)
-- Switch default locale from `en-US` to `en`.
-
-## [3.2.12](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.12)
-
-### Enhancements
-
-- Remove window width "magic number" from sticky sidebar check in `main.js` for improved flexibility. [#375](https://github.com/mmistakes/minimal-mistakes/pull/375)
 
 ### Bug Fixes
 
-- Fix author override conditional where a missing `authors.yml` would show broken sidebar content. Defaults to `site.author`. [#376](https://github.com/mmistakes/minimal-mistakes/pull/376)
+* **og:** pass the font Buffer to satori instead of its pooled .buffer ([#7](https://github.com/dadangnh/as-folio/issues/7)) ([059d3b4](https://github.com/dadangnh/as-folio/commit/059d3b4a7b63b20e2f795b5534cfd04939df2d29))
 
-## [3.2.11](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.11)
+## [1.2.0](https://github.com/dadangnh/as-folio/compare/v1.1.0...v1.2.0) (2026-06-21)
 
-### Bug Fixes
 
-- Fix disappearing author sidebar links [#372](https://github.com/mmistakes/minimal-mistakes/issues/372)
+### Features
 
-### Maintenance
+* add GitLab CI/CD pipeline and deployment instructions ([#3](https://github.com/dadangnh/as-folio/issues/3)) ([5233003](https://github.com/dadangnh/as-folio/commit/5233003fbf2881b9978f0c643b1c328aff19379f))
 
-- Update gems: `github-pages` (84), `jekyll-github-metadata` 2.0.2, and `kramdown` 1.11.1
-- Update vendor JavaScript: jQuery 1.12.4, Stickyfill.js 1.1.4
-- Update Font Awesome 4.6.3
 
-## [3.2.10](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.10)
+### Miscellaneous
 
-### Maintenance
+* upgrade all deps to latest stable + pagefind search enhancements ([#5](https://github.com/dadangnh/as-folio/issues/5)) ([0ad52f4](https://github.com/dadangnh/as-folio/commit/0ad52f450796b870cb54a4242f7b330bbdabe433))
 
-- Add `CONTRIBUTING.md`
+## [1.1.0](https://github.com/dadangnh/as-folio/compare/v1.0.0...v1.1.0) (2026-05-04)
 
-## [3.2.9](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.9)
 
-### Enhancements
+### Features
 
-- Add support for [header overlay images](https://mmistakes.github.io/minimal-mistakes/docs/layouts/#header-overlay) for Open Graph images. [#358](https://github.com/mmistakes/minimal-mistakes/pull/358)
+* add announcements, tutorials, and interactive code examples for advanced post features ([11749e0](https://github.com/dadangnh/as-folio/commit/11749e02f14df1a14b76cca19d41d203b0cb1ebe))
+* add breadcrumb navigation and structured data for SEO ([0eaf598](https://github.com/dadangnh/as-folio/commit/0eaf59818fc8d149944cdf972b36e67910dd67d1))
+* add CI workflow and improve project configuration ([e934a85](https://github.com/dadangnh/as-folio/commit/e934a858e204b9c59b67b358bd9a4969323741d1))
+* add citation badges, coauthor profiles, and improved metadata for publications ([b693279](https://github.com/dadangnh/as-folio/commit/b693279f9605b0330384ae6528f81aa91363394a))
+* add featured posts, tag/category list, and improve blog page layout ([a5322b5](https://github.com/dadangnh/as-folio/commit/a5322b502210dac92bf0512c5fb6394661e39da1))
+* add foundational physics project pages and enhance publication search functionality ([dd036e5](https://github.com/dadangnh/as-folio/commit/dd036e5fc4a51e479077e4ea0f2dd853201db1b7))
+* add image optimization domains to Astro config ([46671f8](https://github.com/dadangnh/as-folio/commit/46671f89608bbd1915b310ebaac52b75618fd8a6))
+* add pseudocode support with KaTeX and MathJax integration, and enhance breadcrumb navigation ([fff2630](https://github.com/dadangnh/as-folio/commit/fff26307eed17d0611a96e523c99e5619a2f7c72))
+* add smoke tests, JSON schemas, and utility tests for improved validation and coverage ([d457799](https://github.com/dadangnh/as-folio/commit/d4577994a898748a8384019ae1e4a6186b169ff2))
+* add styled tooltips for interactive annotations and icons ([611bff7](https://github.com/dadangnh/as-folio/commit/611bff7bac3ee389d88e6e1a4763a1f6aa280874))
+* automate citation updates with OpenAlex integration and GitHub Actions workflow ([a5f4181](https://github.com/dadangnh/as-folio/commit/a5f4181376bf82787131742a58353b164d7f2c05))
+* bundle KaTeX CSS locally and enhance Shiki dark mode styles ([e68761a](https://github.com/dadangnh/as-folio/commit/e68761aff54cab3283fcf36c81239e985e6740dc))
+* enhance as-folio features with dark mode, selected publications, and external posts integration ([738315b](https://github.com/dadangnh/as-folio/commit/738315bcff30d9b7c51e4f3dc7255f6a58a621e6))
+* enhance blog structure with pagination, tag/category pages, and social sharing ([dfec5ea](https://github.com/dadangnh/as-folio/commit/dfec5ea15caf43a2a142d3605289c82192e19fec))
+* enhance build process, dependencies, and RSS customization ([d992691](https://github.com/dadangnh/as-folio/commit/d992691edf581e274386faa66ae6e4292cb3c7b2))
+* enhance navbar functionality with AbortController for improved View Transition support ([f65a32f](https://github.com/dadangnh/as-folio/commit/f65a32f795318d7ef236422aa97343e7e0bec47f))
+* enhance projects page layout and add support for related publications with references ([6a16851](https://github.com/dadangnh/as-folio/commit/6a16851d5e21ae486458b9eb47271021977987f9))
+* enhance SEO, improve accessibility, and refine layouts ([b8fff88](https://github.com/dadangnh/as-folio/commit/b8fff8852f3f39c750828d82b209d385affac08d))
+* extract `ProjectCard` component and enhance projects layout ([b5350ae](https://github.com/dadangnh/as-folio/commit/b5350aec870b81a3474797bb553bdea48b1c6836))
+* group blog posts by year, add support for draft and last modified dates ([0da42ec](https://github.com/dadangnh/as-folio/commit/0da42ec262dda5729fab40709aedde6554dbad8b))
+* implement custom sitemap generator and remove dependency on @astrojs/sitemap ([b3b505a](https://github.com/dadangnh/as-folio/commit/b3b505a7b3f43f5d10179e10b99f0f755cee99dc))
+* improve sitemap generation with git-based `<lastmod>` dates fallback ([69aed7d](https://github.com/dadangnh/as-folio/commit/69aed7d97a18053376dc878be173f11f34ebfa71))
+* initial as-folio commit ([4ee075d](https://github.com/dadangnh/as-folio/commit/4ee075dd58fab2f97aaaa63e89e2239ae1edd200))
+* integrate content-based search with ninja-keys and improve theme sync ([76d3e41](https://github.com/dadangnh/as-folio/commit/76d3e41731149a6be2e2ebc369f7603a27313c1a))
+* integrate release-please workflow and improve project documentation ([054e733](https://github.com/dadangnh/as-folio/commit/054e73361eec334dea223844e771774e096243c0))
+* integrate Satori for dynamic OG image generation and enhance lazy loading for comments ([70f448c](https://github.com/dadangnh/as-folio/commit/70f448c23cdd83c29eeeeb9ae199b6f10861aad0))
+* introduce `withBase` utility for base path management and update image/script handling ([60d4cef](https://github.com/dadangnh/as-folio/commit/60d4cefc742e78fcaede6a1ceaf3ad2fc0bb8f55))
+* make deployment workflow and site config customizable via environment variables ([0c2ba3e](https://github.com/dadangnh/as-folio/commit/0c2ba3e65051677cfc27e025e3304bf8479aa35a))
+* refine typography and layout for improved readability and consistency ([2667a5a](https://github.com/dadangnh/as-folio/commit/2667a5a45309ed5dd9f601450551e7f64a427f35))
+* self-host fonts via Fontsource and add sticky footer support ([26dd4c6](https://github.com/dadangnh/as-folio/commit/26dd4c60b564715d172ddff5402d2e5de5f82314))
+* update bio template, enhance project visuals, and improve publication search ([44039f8](https://github.com/dadangnh/as-folio/commit/44039f84a7ac848e44d557c3880dee719133a6ff))
 
-### Bug Fixes
 
-- Fix `Person` typo Schema.org type [#358](https://github.com/mmistakes/minimal-mistakes/pull/358)
+### Miscellaneous
 
-### Maintenance
+* add MIT license file to repository ([b6160a9](https://github.com/dadangnh/as-folio/commit/b6160a9878c71af1e68bc813a1a36e927b3a37fb))
+* add width and height attributes for images and adjust dependencies ([2c0f8f3](https://github.com/dadangnh/as-folio/commit/2c0f8f346114d4be78eae434a10e4e5b3cf91326))
+* update citation counts [skip ci] ([11f19bd](https://github.com/dadangnh/as-folio/commit/11f19bd8c9fbec5e7b572419640ea7ee3e9510c3))
+* update citation counts [skip ci] ([6e82f43](https://github.com/dadangnh/as-folio/commit/6e82f433b10b1f83ab1395abb8e6cead5ceab8e1))
+* update citation counts [skip ci] ([6ac9a27](https://github.com/dadangnh/as-folio/commit/6ac9a273375dc01149b577e2974fb1089e790c4f))
+* update citation counts [skip ci] ([94f1251](https://github.com/dadangnh/as-folio/commit/94f12512dd694a772777c9b88441a8a3db3f9cb3))
+* update citation counts [skip ci] ([92bea82](https://github.com/dadangnh/as-folio/commit/92bea8279da69152e5c3aa5788131e204cd439cb))
 
-- Update `github-pages` gem and dependencies.
-- Remove `minutes_read` to avoid awkward reading time wording [#356](https://github.com/mmistakes/minimal-mistakes/issues/356)
+## [Unreleased]
 
-## [3.2.8](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.8)
+---
 
-### Bug Fixes
+## [1.0.0] — Initial public release
 
-- Remove `cursor: pointer` that appears on white-space surrounding author side list items and links. [#354](https://github.com/mmistakes/minimal-mistakes/pull/354)
+### Features
 
-### Maintenance
-
-- Add contributing information to `README.md`. [#357](https://github.com/mmistakes/minimal-mistakes/issues/357)
-
-## [3.2.7](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.7)
-
-### Enhancements
-
-- Add French localized UI text. [#346](https://github.com/mmistakes/minimal-mistakes/pull/346)
-
-### Bug Fixes
-
-- Fix branch logic for Yandex and Alexa in `seo.html`. [#348](https://github.com/mmistakes/minimal-mistakes/pull/348)
-
-## [3.2.6](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.6)
-
-### Bug Fixes
-
-- Fix error `Liquid Exception: divided by 0 in _includes/archive-single.html, included in _layouts/single.html` caused by null `words_per_minute` in `_config.yml`. [#345](https://github.com/mmistakes/minimal-mistakes/pull/345)
-
-## [3.2.5](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.5)
-
-### Bug Fixes
-
-- Fix link color in hero overlay to be white.
-- Remove underlines from archive item titles.
-
-## [3.2.4](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.4)
-
-### Enhancements
-
-- Improve text alignment of masthead, hero overlay, page footer to be flush left and remove awkward white-space gaps. [#342](https://github.com/mmistakes/minimal-mistakes/issues/342)
-- Add Spanish localized UI text. [#338](https://github.com/mmistakes/minimal-mistakes/pull/338)
-
-### Bug Fixes
-
-- Fix alignment of icons in author sidebar [#341](https://github.com/mmistakes/minimal-mistakes/issues/341)
-
-### Maintenance
-
-- Add background color to page footer to set it apart from main content. [#342](https://github.com/mmistakes/minimal-mistakes/issues/342)
-- Add terms and privacy policy to theme's demo site. [#343](https://github.com/mmistakes/minimal-mistakes/issues/343)
-- Update screenshots found in theme documentation.
-
-## [3.2.3](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.3)
-
-### Enhancements
-
-- Add [Discourse](https://www.discourse.org/) as a commenting provider. [#335](https://github.com/mmistakes/minimal-mistakes/pull/335)
-
-## [3.2.2](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.2)
-
-### Enhancements
-
-- Add support for image captions in Magnific Popup overlays via the [`gallery`](https://mmistakes.github.io/minimal-mistakes/docs/helpers/#gallery) helper. [#334](https://github.com/mmistakes/minimal-mistakes/issues/334)
-
-## [3.2.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.1)
-
-### Bug Fixes
-
-- Remove need for "double tapping" masthead menu links on iOS devices. [#315](https://github.com/mmistakes/minimal-mistakes/issues/315)
-
-### Maintenance
-
-- Add `ISSUE_TEMPLATE.md` for improve issue submission process.
-
-## [3.2.0](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.2.0)
+- Publications page with BibTeX parser, author highlighting, citation badges (Altmetric, Dimensions, Google Scholar, InspireHEP), co-author profile links, and auto-updated citation counts via OpenAlex
+- Blog with MDX, KaTeX math, syntax highlighting, reading time, table of contents, image zoom, related posts, year groupings, draft support, and per-post CDN widgets (Mermaid, Chart.js, ECharts, Vega, Plotly, Pseudocode, TikzJax, Leaflet, img-comparison-slider, diff2html, PhotoSwipe)
+- Projects card grid with GitHub star counts, category groupings, and project detail pages
+- CV page supporting RenderCV YAML and JSONResume JSON formats with PDF download
+- Books shelf with Open Library cover art, star ratings, and reading status badges
+- GitHub Repositories page with readme-stats cards, repo pins, and trophy cards
+- Teaching page with current/past groupings and optional Google Calendar embed
+- People page with current members and alumni sections
+- Full-text search via Pagefind + ninja-keys (⌘K)
+- System-aware dark mode with flash-free toggle
+- Distill layout for academic paper posts
+- JupyterNotebook component for rendering `.ipynb` cells
+- Dynamic OG image generation via Satori
+- Analytics: GA4, Pirsch, OpenPanel, Cronitor (all via Partytown)
+- Comments: Giscus (GitHub Discussions) and Disqus
+- Newsletter via Loops.so integration
+- Cookie consent via vanilla-cookieconsent
+- RSS feed and XML sitemap with git-based `lastmod` dates
+- Announcements section on homepage
+- Social sharing buttons on blog posts
+- Breadcrumb navigation and JSON-LD structured data
+- Back-to-top button and reading progress bar
+- `withBase` utility for consistent asset path handling across all deploy targets
+- GitHub Pages, Netlify, Vercel, Cloudflare Pages deployment configs
+- Husky pre-commit hooks with lint-staged, ESLint, Prettier, and Commitlint
+- Vitest unit tests and Playwright e2e tests
+- GitHub Actions: deploy, CI, and weekly citation auto-update workflows
+- `template.json` for `create-astro` CLI integration
 
 ### Bug Fixes
 
-- Fix missing category/tag links in post footer due to possible conflict with `site.tags` and `site.categories`. [#329](https://github.com/mmistakes/minimal-mistakes/issues/329#issuecomment-222375568)
-
-## [3.1.8](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.1.8)
-
-### Bug Fixes
-
-- Fix `Liquid Exception: undefined method 'gsub' for nil:NilClass in _layouts/single.html` error when `page.title` is null. `<h1>` element is now conditional if `title: ` is not set for a `page` or collection item. [#312](https://github.com/mmistakes/minimal-mistakes/issues/312)
-
-### Maintenance
-
-- Remove duplicate `fa-twitter` and `fa-twitter-square` classes from `_utilities.scss`. [#302](https://github.com/mmistakes/minimal-mistakes/issues/302)
-
-- Document installing additional Jekyll gem dependencies when using `gem "jekyll"` instead of `gem "github-pages"` to avoid any errors on run. [#305](https://github.com/mmistakes/minimal-mistakes/issues/305)
-
-## [3.1.7](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.1.7)
-
-### Enhancements
-
-- Add translation key for "Recent Posts" used in home page `index.html`. [#316](https://github.com/mmistakes/minimal-mistakes/pull/316)
-
-### Maintenance
-
-- Small fix to avoid underlying the whitespace between icons and related text when hovering. [#303](https://github.com/mmistakes/minimal-mistakes/pull/303)
-
-## [3.1.6](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.1.6)
-
-### Maintenance
-
-- Update gem dependencies. Run `bundle` to update `Gemfile.lock`.
-
-## [3.1.5](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.1.5)
-
-### Maintenance
-
-- Fix `www` and `https` links in author profile include [#293](https://github.com/mmistakes/minimal-mistakes/pull/293)
-
-## [3.1.4](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.1.4)
-
-### Enhancements
-
-- Add overlay_filter param to hero headers [#298](https://github.com/mmistakes/minimal-mistakes/pull/298)
-
-## [3.1.3](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.1.3)
-
-### Enhancements
-
-- Improve `site.locale` documentation [#284](https://github.com/mmistakes/minimal-mistakes/issues/284)
-- Remove ProTip note about protocol-less `site.url` as it is an anti-pattern [#288](https://github.com/mmistakes/minimal-mistakes/issues/288)
-
-### Bug Fixes
-
-- Fix `og_image` URL in seo.html [#277](https://github.com/mmistakes/minimal-mistakes/issues/277)
-- Fix `author_profile` toggle when assigned in a `_layout` [#285](https://github.com/mmistakes/minimal-mistakes/issues/285)
-- Fix typo in `build:all` npm script [#283](https://github.com/mmistakes/minimal-mistakes/pull/283)
-- Fix URL typo documentation [#287](https://github.com/mmistakes/minimal-mistakes/issues/287)
-- SEO author bug. If `twitter.username` is set and `author.twitter` is `nil` bad things happen. [#289](https://github.com/mmistakes/minimal-mistakes/issues/289)
-
-## [3.1.2](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.1.2)
-
-### Enhancements
-
-- Explain how to use `nav_list` helper in [documentation](https://mmistakes.github.io/minimal-mistakes/docs/helpers/#navigation-list).
-- Reduce left/right padding on smaller screens to increase width of main content column.
-
-### Bug Fixes
-
-- Fix alignment issues with related posts [#273](https://github.com/mmistakes/minimal-mistakes/issues/273) and "Follow" button in author profile [#274](https://github.com/mmistakes/minimal-mistakes/issues/274).
-
-## [3.1.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.1.1)
-
-### Bug Fix
-
-- Fixed reading time bug when `words_per_minute` wasn't set in `_config.yml` [#271](https://github.com/mmistakes/minimal-mistakes/issues/271)
-
-## [3.1.0](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.1.0)
-
-### Enhancements
-
-- Updated [Font Awesome](https://fortawesome.github.io/Font-Awesome/whats-new/) to version 4.6.1
-- Added optional GitHub and Bitbucket links to footer if set on `site.author` in `_config.yml`.
-
-### Bug Fixes
-- Fixed Bitbucket URL typo in author sidebar.
-
-## [3.0.3](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.0.3)
-
-### Enhancements
-
-- Rebuilt the entire theme: layouts, includes, stylesheets, scripts, you name it.
-- Refreshed the look and feel while staying true to the original design of the theme (author sidebar/main content).
-- Replaced grid system with [Susy](http://susy.oddbird.net/).
-- Replaced Grunt tasks with `npm` scripts.
-- Removed Google Fonts and replaced with system fonts to improve performance (they can be [added back](https://mmistakes.github.io/minimal-mistakes/docs/stylesheets/) if desired)
-- Greatly improved [theme documentation](https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/).
-- Increased the amount of sample posts, sample pages, and sample collections to throughly test the theme and edge-cases.
-- Moved all sample content and assets out of `master` to keep it as clean as possible for forking.
-- Added new layouts for `splash` pages, archives for [`jekyll-archives`](https://github.com/jekyll/jekyll-archives) if enabled, and [`compress.html`](https://github.com/penibelst/jekyll-compress-html) to improve performance.
-- Added taxonomy links to posts (tags and categories).
-- Added optional "reading time" meta data.
-- Improved Liquid used for Twitter Cards and Open Graph data in `<head>`.
-- Improved `gallery` include helper and added `feature_row` for use with splash page layout.
-- Added Keybase.io, author web URI, and Bitbucket optional links to sidebar.
-- Add `feed.xml` link to footer.
-- Added a [UI text data file](https://mmistakes.github.io/minimal-mistakes/docs/ui-text/) to easily change all text found in the theme.
-- Added LinkedIn to optional social share buttons.
-- Added Facebook, Google+, and custom commenting options in addition to Disqus.
-- Added optional breadcrumb links.
-
-## [2.2.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/2.2.1)
-
-## [2.2.0](https://github.com/mmistakes/minimal-mistakes/releases/tag/2.2.0)
-
-### Enhancements
-
-- Add support for Jekyll 3.0
-- Minor updates to syntax highlighting CSS and theme documentation
-
-## [2.1.3](https://github.com/mmistakes/minimal-mistakes/releases/tag/2.1.3)
-
-### Enhancements
-
-- Cleaner print styles that remove the top navigation, social sharing buttons, and other elements not needed when printed.
-
-## [2.1.2](https://github.com/mmistakes/minimal-mistakes/releases/tag/2.1.2)
-
-### Enhancements
-
-- Add optional CodePen icon/url to author side bar [#156](https://github.com/mmistakes/minimal-mistakes/pull/156)
-- Documented Stackoverflow username explanation in `_config.yml` [#157](https://github.com/mmistakes/minimal-mistakes/pull/157)
-- Simplified Liquid in `post-index.html` to better handle year listings [#166](https://github.com/mmistakes/minimal-mistakes/pull/166)
-
-### Bug Fixes
-
-- Cleanup Facebook related Open Graph meta tags [#149](https://github.com/mmistakes/minimal-mistakes/issues/149)
-- Corrected minor typos [#158](https://github.com/mmistakes/minimal-mistakes/pull/158) [#175](https://github.com/mmistakes/minimal-mistakes/issues/175)
-
-## [2.1.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/2.1.1)
-
-### Enhancements
-
-- Add optional XING profile link to author sidebar
-- Include open graph meta tags for feature image (if assigned) [#149](https://github.com/mmistakes/minimal-mistakes/issues/149)
-- Create an include for feed footer
-
-### Bug Fixes
-
-- Remove http protocol from Google search form on sample 404 page
-- Only show related posts if there are one or more available
-- Fix alignment of email address link in author sidebar
-
-## [2.1.0](https://github.com/mmistakes/minimal-mistakes/releases/tag/2.1.0)
-
-### Enhancements
-
-- Add optional social sharing buttons ([#42](https://github.com/mmistakes/minimal-mistakes/issues/42))
-
-![social sharing buttons](https://cloud.githubusercontent.com/assets/1376749/5860522/d9f28a96-a22f-11e4-9b83-940a3a9a766a.png)
-
-- Add Soundcloud, YouTube ([#95](https://github.com/mmistakes/minimal-mistakes/pull/95)), Flickr ([#119](https://github.com/mmistakes/minimal-mistakes/pull/119)), and Weibo ([#116](https://github.com/mmistakes/minimal-mistakes/pull/116)) icons for use in author sidebar.
-- Fix typos in posts and documentation and remove references to Less
-- Include note about Octopress gem being optional
-- Post author override support extended to the Atom feed ([#71](https://github.com/mmistakes/minimal-mistakes/pull/71))
-- Only include email address in feed if specified in `_config.yml` or author `_data`
-- Wrap all page content in `#main` to harmonize article and post index styles ([#86](https://github.com/mmistakes/minimal-mistakes/issues/86))
-- Include new sample feature images for posts and pages
-- Table of contents improvements: fix collapse toggle, indent nested elements, show on small screens, and create an `_include` for reusing in posts and pages.
-- Include note about running Jekyll with `bundle exec` when using Bundler
-- Fix home page path in top navigation
-- Remove Google Authorship ([#120](https://github.com/mmistakes/minimal-mistakes/issues/120))
-- Remove duplicate author content that displayed in `div.article-author-bottom`
-- Removed unused `_sass/print.scss` styles
-- Improve comments in `.scss` files
-
-## [2.0.0](https://github.com/mmistakes/minimal-mistakes/releases/tag/v2.0)
-
-## [1.3.3](https://github.com/mmistakes/minimal-mistakes/releases/tag/1.3.3)
-
-### Enhancements
-
-- Added new icons and profile links for Stackoverflow, Dribbble, Pinterest, Foursquare, and Steam to the author bio sidebar.
-- Cleaned up the Kramdown auto table of contents styling to be more readable
-- Removed page width specific .less stylesheets and created mixins for easier updating
-- Removed Modernizr since it wasn't being used
-- Added pages to sitemap.xml
-- Added category: to rake new_post task
-- Minor typographic changes
-
-### Bug Fixes
-
-- Corrected various broken links in README and Theme Setup.
-
-## [1.3.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/1.3.1)
-
-### Enhancements
-
-- Cleaned up table of contents styling
-- Reworked top navigation to be a better experience on small screens. Nav items now display vertically when the menu button is tapped, revealing links with larger touch targets.
-
-![menu animation](https://camo.githubusercontent.com/3fbd8c1326485f4b1ab32c0005c0fca7660b5d31/68747470733a2f2f662e636c6f75642e6769746875622e636f6d2f6173736574732f313337363734392f323136343037352f31653366303663322d393465372d313165332d383961612d6436623636376562306564662e676966)
-
-## [1.2.0](https://github.com/mmistakes/minimal-mistakes/releases/tag/1.2.0)
-
-### Bug Fixes
-
-- Table weren't filling the entire width of the content container. They now scale at 100%. Thanks [@dhruvbhatia](https://github.com/dhruvbhatia)
-
-### Enhancements
-
-- Decreased spacing between Markdown footnotes
-- Removed dark background on footer
-- Removed UPPERCASE styling on post titles in the index listing
-
-## [1.1.4](https://github.com/mmistakes/minimal-mistakes/releases/tag/1.1.4)
-
-### Bug Fixes
-
-- Fix top navigation bug issue ([#10](https://github.com/mmistakes/minimal-mistakes/issues/10)) for real this time. Remember to clear your floats kids.
-
-## [1.1.3](https://github.com/mmistakes/minimal-mistakes/releases/tag/1.1.3)
-
-### Bug Fixes
-
-- Fix top navigation links that weren't click able on small viewports (Issue [#10](https://github.com/mmistakes/minimal-mistakes/issues/10)).
-- Remove line wrap from top navigation links that may span multiple lines.
-
-## [1.1.2](https://github.com/mmistakes/minimal-mistakes/releases/tag/1.1.2)
-
-### Enhancements
-
-- Added Grunt build script for compiling Less/JavaScript and optimizing image assets.
-- Added support for large image summary Twitter card.
-- Stylesheet adjustments
-
-## [1.1.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/1.1.1)
-
-### Bug Fixes
-
-- Removed [Typeplate](http://typeplate.com/) styles. Was [causing issues with newer versions of Less](https://github.com/typeplate/typeplate.github.io/issues/108) and is no longer maintained.
-
-### Enhancements
-
-- Added [image attribution](http://mmistakes.github.io/minimal-mistakes/theme-setup/#feature-images) for post and page feature images.
-- Added [404 page](http://mmistakes.github.io/minimal-mistakes/404.html).
-- Cleaned up various Less variables to better align with naming conventions used in other MM Jekyll themes.
-- Removed Chrome Frame references.
-- Added global CSS3 transitions to text and block elements.
-- Improved typography in a few places.
-
-## [1.0.2](https://github.com/mmistakes/minimal-mistakes/releases/tag/v1.0.2)
-
-### Enhancements
-
-- Google Analytics, Google Authorship, webmaster verifies, and Twitter card meta are now optional.
-
-## [1.0.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/v1.0.1)
+- Navbar dropdown hover text invisible in certain themes — fixed with dedicated CSS tokens
+- Light/dark mode secondary text contrast improved to meet WCAG AA
+- `width`/`height` attributes added to all images to prevent layout shift (CLS)
+- Profile photo marked `fetchpriority="high"` as LCP element
+- Repository page switched from `fs.readFileSync` to `?raw` Vite import
+- Medium-zoom attaches only to `img[data-zoomable]` with `transitionend` failsafe
+- BibTeX internal fields (`selected`, `altmetric`, etc.) stripped from copyable citation block
+- Inline code background changed to neutral `#f3f4f6` (was purple-tinted)
+
+---
+
+## [0.0.2] — Pre-release
+
+### Added
+
+- `template.json` for richer `create-astro` CLI integration
+- `CHANGELOG.md`
+- `bugs` field in `package.json` pointing to GitHub Issues
+- `astro-theme`, `astro-component`, `bibtex`, `publications` keywords in `package.json`
+- `files` field in `package.json` for clean npm distribution
+- `peerDependencies` declaring `astro >= 6.0.0`
+- `--global-dropdown-hover-bg` and `--global-dropdown-hover-text` CSS tokens for accessible navbar dropdown hover
+- `--color-purple-dark: #8a0686` to base color palette
+
+### Fixed
+
+- Navbar dropdown hover text was invisible (used theme color as both background and text)
+- Light mode body text softened from pure `#000` to `#1a1a1a`
+- Light mode secondary text improved from `#828282` to `#6c757d` (WCAG AA: 5.0:1 on white)
+- Dark mode secondary text improved from `#828282` to `#9e9e9e` (WCAG AA: 6.7:1 on dark bg)
+- Link hover color differentiated from normal link color (darker purple in light mode)
+- Inline code background changed from purple-tinted `rgba(181,9,172,0.05)` to neutral `#f3f4f6`
+- Card background in light mode changed from `#ffffff` (same as page) to `#f8f9fa` (subtle elevation)
+- `width`/`height` attributes added to all images preventing layout shift (CLS)
+- Profile photo marked with `fetchpriority="high"` (LCP element)
+- Repository page no longer uses `fs.readFileSync` — switched to `?raw` Vite import
+
+### Changed
+
+- `@types/js-yaml`, `@types/react`, `@types/react-dom` moved from `dependencies` → `devDependencies`
+- `@astrojs/check`, `typescript` moved from `dependencies` → `devDependencies`
+- `node-addon-api` removed (was never used)
+- `notebookjs` removed (was never imported; `JupyterNotebook.astro` is self-contained)
+- README tech stack: corrected BibTeX entry from "citation-js" to "Custom build-time parser"
+
+---
+
+## [0.0.1] — Initial development release
+
+### Added
+
+- Astro 6 + Tailwind CSS v4 + TypeScript strict mode
+- Publications page with BibTeX parser, author highlighting, Altmetric/Dimensions/Scholar badges
+- Blog with MDX, KaTeX math, syntax highlighting, reading time, TOC, image zoom, related posts, year groupings, draft support
+- Projects card grid with GitHub star counts and detail pages
+- CV page supporting RenderCV YAML and JSONResume JSON
+- Books page with Open Library cover art, star ratings, reading status badges
+- GitHub Repositories page with readme-stats cards
+- Teaching page with current/past groupings
+- People page with current members and alumni sections
+- Full-text search via Pagefind + ninja-keys (⌘K)
+- System-aware dark mode with flash-free toggle
+- Distill layout for academic paper posts
+- JupyterNotebook component for rendering `.ipynb` cells
+- Per-post CDN widgets: Mermaid, Chart.js, ECharts, Vega, Plotly, Pseudocode, TikzJax, Leaflet, img-comparison-slider, diff2html, PhotoSwipe
+- Analytics: GA4, Pirsch, OpenPanel, Cronitor
+- Comments: Giscus and Disqus
+- Newsletter: Loops.so integration
+- Cookie consent via vanilla-cookieconsent
+- RSS feed and XML sitemap
+- GitHub Pages, Netlify, Vercel, Cloudflare Pages deployment configs
+- Security headers in `netlify.toml` and `vercel.json`
+- Husky pre-commit hooks with lint-staged
+- ESLint + Prettier configuration
+- Vitest unit tests and Playwright e2e tests
+- GitHub Actions workflow for GitHub Pages deployment
+
+---
+
+[Unreleased]: https://github.com/dadangnh/as-folio/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/dadangnh/as-folio/releases/tag/v1.0.0
+[0.0.2]: https://github.com/dadangnh/as-folio/releases/tag/v0.0.2
+[0.0.1]: https://github.com/dadangnh/as-folio/releases/tag/v0.0.1

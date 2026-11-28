@@ -1,0 +1,122 @@
+# RenderCV YAML format — https://docs.rendercv.com/
+# Used by the CV page when site.cv.format is 'rendercv'.
+
+cv:
+  name: Ming Zhou
+  location: Shanghai, China
+  email: zhouming@pjlab.org.cn
+  website: https://www.mingzak.com
+  summary: Researcher at Shanghai Artificial Intelligence Laboratory, working on reinforcement learning, multi-agent learning, and machine learning systems. Ph.D. from Shanghai Jiao Tong University (2023), advised by Prof. Weinan Zhang and Prof. Ying Wen.
+  social_networks:
+    - network: GitHub
+      username: KornbergFresnel
+    - network: LinkedIn
+      username: ming-zhou-437b45129
+    - network: Google Scholar
+      username: xuW4NIYAAAAJ
+
+  sections:
+    education:
+      - institution: Shanghai Jiao Tong University
+        degree: Ph.D.
+        start_date: 2018-09
+        end_date: 2023-06
+        highlights:
+          - 'Advised by Prof. Weinan Zhang and Prof. Ying Wen'
+
+      - institution: Sichuan University
+        degree: Bachelor
+        start_date: 2014-09
+        end_date: 2018-06
+
+    experience:
+      - company: Shanghai Artificial Intelligence Laboratory
+        position: Researcher
+        location: Shanghai, China
+        start_date: 2023-07
+        end_date: present
+        highlights:
+          - Research on reinforcement learning, multi-agent learning, and machine learning systems
+          - Integrating empirical game-theoretic analysis into multi-robot interaction and multi-modality foundation research
+
+      - company: Apex Lab
+        position: Research Leader, MARL Group
+        start_date: 2018-09
+        end_date: 2022-02
+        highlights:
+          - Led the multi-agent reinforcement learning research group
+
+      - company: Noah's Ark Lab
+        position: Research Engineer
+        start_date: 2019-07
+        end_date: 2020-09
+
+      - company: Didi Chuxing
+        position: Research Engineer
+        start_date: 2018-07
+        end_date: 2018-09
+
+    publications:
+      - title: 'SMARTS: Scalable Multi-Agent Reinforcement Learning Training School for Autonomous Driving'
+        authors:
+          - Ming Zhou
+          - Jun Luo
+          - Julian Villela
+        date: 2020-11
+        journal: CoRL 2020 (Best System Paper Award)
+
+      - title: 'MALib: A Parallel Framework for Population-based Multi-agent Reinforcement Learning'
+        authors:
+          - Ming Zhou
+          - Ziyu Wan
+          - Hanjing Wang
+        date: 2023-03
+        journal: Journal of Machine Learning Research
+        url: https://jmlr.org/papers/v24/22-0169.html
+
+      - title: 'H-Zero: Cross-Humanoid Locomotion Pretraining Enables Few-shot Novel Embodiment Transfer'
+        authors:
+          - Yunfeng Lin
+          - Minghuan Liu
+          - Yufei Xue
+          - Ming Zhou
+        date: 2026-02
+        journal: ICRA 2026
+        url: https://arxiv.org/abs/2512.00971
+
+      - title: 'RoboStriker: Hierarchical Decision-Making for Autonomous Humanoid Boxing'
+        authors:
+          - Kangning Yin
+          - Zhe Cao
+          - Wentao Dong
+          - Ming Zhou
+        date: 2026-02
+        journal: arXiv preprint arXiv:2601.22517
+        url: https://arxiv.org/abs/2601.22517
+
+      - title: 'Scalable and General Whole-Body Control for Cross-Humanoid Locomotion'
+        authors:
+          - Yufei Xue
+          - Yunfeng Lin
+          - Wentao Dong
+          - Ming Zhou
+        date: 2026-02
+        journal: ICML 2026
+        url: https://arxiv.org/abs/2602.05791
+
+    awards:
+      - name: Best System Paper Award
+        issuer: Conference on Robot Learning (CoRL)
+        date: 2020
+        highlights:
+          - For the SMARTS multi-agent driving simulator
+
+      - name: Top Reviewer
+        issuer: NeurIPS
+        date: 2022
+
+    skills:
+      - label: Research
+        details: Reinforcement learning; multi-agent learning; empirical game theory; robot learning
+      - label: Systems
+        details: Machine learning systems; distributed training; population-based training

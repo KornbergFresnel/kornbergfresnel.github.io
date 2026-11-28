@@ -1,0 +1,263 @@
+% Publications by Ming Zhou.
+%
+% Custom fields supported by as-folio:
+%   abbr             = short venue badge
+%   abstract         = shown in collapsible abstract block
+%   selected         = {true} to show in "Selected Publications" on about page
+%   preview          = path to thumbnail image in /assets/img/publication_preview/
+%   arxiv            = arXiv ID — auto-links to arxiv.org/abs/
+%   html             = URL to paper landing page
+%   pdf              = path or URL to PDF
+%   code             = URL to code repository
+%   blog             = URL to blog post about this paper
+%   website          = URL to project website
+%   award            = award text
+%   award_name       = short award label badge
+%   bibtex_show      = {true} to show BibTeX citation button
+
+% ─── 2018 ────────────────────────────────────────────────────────────────────
+
+@inproceedings{zheng2018magent,
+  abbr        = {AAAI},
+  title       = {MAgent: A Many-Agent Reinforcement Learning Platform for Artificial Collective Intelligence},
+  author      = {Lianmin Zheng and Jiacheng Yang and Han Cai and Ming Zhou and Weinan Zhang and Jun Wang and Yong Yu},
+  booktitle   = {Proceedings of the Thirty-Second AAAI Conference on Artificial Intelligence},
+  year        = {2018},
+  html        = {https://ojs.aaai.org/index.php/AAAI/article/view/11504},
+  abstract    = {We introduce MAgent, a platform to support research and development of many-agent reinforcement learning. Unlike previous research platforms on single or multi-agent reinforcement learning, MAgent focuses on supporting the tasks and the applications that require hundreds to millions of agents. Within the interactions among a population of agents, it enables not only the study of learning algorithms for agents' optimal polices, but more importantly, the observation and understanding of individual agent's behaviors and social phenomena emerging from the AI society, including communication languages, leaderships, altruism. MAgent is highly scalable and can host up to one million agents on a single GPU server. MAgent also provides flexible configurations for AI researchers to design their customized environments and agents. In this demo, we present three environments designed on MAgent and show emerged collective intelligence by learning from scratch.},
+  bibtex_show = {true}
+}
+
+@inproceedings{yang2018meanfield,
+  abbr        = {ICML},
+  title       = {Mean Field Multi-Agent Reinforcement Learning},
+  author      = {Yaodong Yang and Rui Luo and Minne Li and Ming Zhou and Weinan Zhang and Jun Wang},
+  booktitle   = {Proceedings of the 35th International Conference on Machine Learning},
+  pages       = {5567--5576},
+  year        = {2018},
+  pdf         = {http://proceedings.mlr.press/v80/yang18d/yang18d.pdf},
+  html        = {http://proceedings.mlr.press/v80/yang18d.html},
+  abstract    = {Existing multi-agent reinforcement learning methods are limited typically to a small number of agents. When the agent number increases largely, the learning becomes intractable due to the curse of the dimensionality and the exponential growth of agent interactions. In this paper, we present Mean Field Reinforcement Learning where the interactions within the population of agents are approximated by those between a single agent and the average effect from the overall population or neighboring agents; the interplay between the two entities is mutually reinforced: the learning of the individual agent's optimal policy depends on the dynamics of the population, while the dynamics of the population change according to the collective patterns of the individual policies. We develop practical mean field Q-learning and mean field Actor-Critic algorithms and analyze the convergence of the solution to Nash equilibrium. Experiments on Gaussian squeeze, Ising model, and battle games justify the learning effectiveness of our mean field approaches. In addition, we report the first result to solve the Ising model via model-free reinforcement learning methods.},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+@inproceedings{zhou2018factorized,
+  abbr        = {DAI},
+  title       = {Factorized Q-Learning for Large-Scale Multi-Agent Systems},
+  author      = {Ming Zhou and Yong Chen and Ying Wen and Yaodong Yang and Yufeng Su and Weinan Zhang and Dell Zhang and Jun Wang},
+  booktitle   = {Proceedings of the First International Conference on Distributed Artificial Intelligence},
+  year        = {2018},
+  abstract    = {Deep Q-learning has achieved significant success in single-agent decision making tasks. However, it is challenging to extend Q-learning to large-scale multi-agent scenarios, due to the explosion of action space resulting from the complex dynamics between the environment and the agents. In this paper, we propose to make the computation of multi-agent Q-learning tractable by treating the Q-function (w.r.t. state and joint-action) as a high-order high-dimensional tensor and then approximate it with factorized pairwise interactions. Furthermore, we utilize a composite deep neural network architecture for computing the factorized Q-function, share the model parameters among all the agents within the same group, and estimate the agents' optimal joint actions through a coordinate descent type algorithm. All these simplifications greatly reduce the model complexity and accelerate the learning process. Extensive experiments on two different multi-agent problems demonstrate the performance gain of our proposed approach in comparison with strong baselines, particularly when there are a large number of agents.},
+  bibtex_show = {true}
+}
+
+% ─── 2019 ────────────────────────────────────────────────────────────────────
+
+@article{chen2019signal,
+  abbr        = {arXiv},
+  title       = {Signal Instructed Coordination in Team Competition},
+  author      = {Liheng Chen and Hongyi Guo and Haifeng Zhang and Fei Fang and Yaoming Zhu and Ming Zhou and Weinan Zhang and Qing Wang and Yong Yu},
+  journal     = {arXiv preprint arXiv:1909.04224},
+  year        = {2019},
+  arxiv       = {1909.04224},
+  pdf         = {https://arxiv.org/pdf/1909.04224},
+  abstract    = {In many real-world problems, a team of agents need to collaborate to maximize the common reward. Although existing works formulate this problem into a centralized learning with decentralized execution framework, which avoids the non-stationary problem in training, their decentralized execution paradigm limits the agents' capability to coordinate. Inspired by the concept of correlated equilibrium, we propose to introduce a coordination signal to address this limitation, and theoretically show that following mild conditions, decentralized agents with the coordination signal can coordinate their individual policies as manipulated by a centralized controller. The idea of introducing coordination signal is to encapsulate coordinated strategies into the signals, and use the signals to instruct the collaboration in decentralized execution. To encourage agents to learn to exploit the coordination signal, we propose Signal Instructed Coordination (SIC), a novel coordination module that can be integrated with most existing MARL frameworks. SIC casts a common signal sampled from a pre-defined distribution to all agents, and introduces an information-theoretic regularization to facilitate the consistency between the observed signal and agents' policies. Our experiments show that SIC consistently improves performance over well-recognized MARL models in both matrix games and a predator-prey game with high-dimensional strategy space.},
+  bibtex_show = {true}
+}
+
+@inproceedings{jin2019coride,
+  abbr        = {CIKM},
+  title       = {CoRide: Joint Order Dispatching and Fleet Management for Multi-Scale Ride-Hailing Platforms},
+  author      = {Jiarui Jin and Ming Zhou and Weinan Zhang and Minne Li and Zilong Guo and Zhiwei Qin and Yan Jiao and Xiaocheng Tang and Chenxi Wang and Jun Wang and Guobin Wu and Jieping Ye},
+  booktitle   = {Proceedings of the 28th ACM International Conference on Information and Knowledge Management},
+  year        = {2019},
+  arxiv       = {1905.11353},
+  abstract    = {How to optimally dispatch orders to vehicles and how to trade off between immediate and future returns are fundamental questions for a typical ride-hailing platform. We model ride-hailing as a large-scale parallel ranking problem and study the joint decisionmaking task of order dispatching and fleet management in online ride-hailing platforms. This task brings unique challenges in the following four aspects. First, to facilitate a huge number of vehicles to act and learn efficiently and robustly, we treat each region cell as an agent and build a multi-agent reinforcement learning framework. Second, to coordinate the agents from different regions to achieve long-term benefits, we leverage the geographical hierarchy of the region grids to perform hierarchical reinforcement learning. Third, to deal with the heterogeneous and variant action space for joint order dispatching and fleet management, we design the action as the ranking weight vector to rank and select the specific order or the fleet management destination in a unified formulation. Fourth, to achieve the multi-scale ride-hailing platform, we conduct the decision-making process in a hierarchical way where a multihead attention mechanism is utilized to incorporate the impacts of neighbor agents and capture the key agent in each scale. The whole novel framework is named as CoRide. Extensive experiments based on multiple cities real-world data as well as analytic synthetic data demonstrate that CoRide provides superior performance in terms of platform revenue and user experience in the task of citywide hybrid order dispatching and fleet management over strong baselines.},
+  bibtex_show = {true}
+}
+
+@inproceedings{zhou2019orderdispatching,
+  abbr        = {CIKM},
+  title       = {Multi-Agent Reinforcement Learning for Order-Dispatching via Order-Vehicle Distribution Matching},
+  author      = {Ming Zhou and Jiarui Jin and Weinan Zhang and Zhiwei Qin and Yan Jiao and Chenxi Wang and Guobin Wu and Yong Yu and Jieping Ye},
+  booktitle   = {Proceedings of the 28th ACM International Conference on Information and Knowledge Management},
+  year        = {2019},
+  arxiv       = {1910.02591},
+  abstract    = {Improving the efficiency of dispatching orders to vehicles is a research hotspot in online ride-hailing systems. Most of the existing solutions for order-dispatching are centralized controlling, which require to consider all possible matches between available orders and vehicles. For large-scale ride-sharing platforms, there are thousands of vehicles and orders to be matched at every second which is of very high computational cost. In this paper, we propose a decentralized execution order-dispatching method based on multi-agent reinforcement learning to address the large-scale order-dispatching problem. Different from the previous cooperative multi-agent reinforcement learning algorithms, in our method, all agents work independently with the guidance from an evaluation of the joint policy since there is no need for communication or explicit cooperation between agents. Furthermore, we use KL-divergence optimization at each time step to speed up the learning process and to balance the vehicles (supply) and orders (demand). Experiments on both the explanatory environment and real-world simulator show that the proposed method outperforms the baselines in terms of accumulated driver income (ADI) and Order Response Rate (ORR) in various traffic environments. Besides, with the support of the online platform of Didi Chuxing, we designed a hybrid system to deploy our model.},
+  bibtex_show = {true}
+}
+
+% ─── 2020 ────────────────────────────────────────────────────────────────────
+
+@inproceedings{liu2020codail,
+  abbr        = {ICLR},
+  title       = {Multi-Agent Interactions Modeling with Correlated Policies},
+  author      = {Minghuan Liu and Ming Zhou and Weinan Zhang and Yuzheng Zhuang and Jun Wang and Wulong Liu and Yong Yu},
+  booktitle   = {The Eighth International Conference on Learning Representations},
+  year        = {2020},
+  arxiv       = {2001.03415},
+  code        = {https://github.com/apexrl/CoDAIL},
+  abstract    = {In multi-agent systems, complex interacting behaviors arise due to the high correlations among agents. However, previous work on modeling multi-agent interactions from demonstrations is primarily constrained by assuming the independence among policies and their reward structures. In this paper, we cast the multi-agent interactions modeling problem into a multi-agent imitation learning framework with explicit modeling of correlated policies by approximating opponents' policies, which can recover agents' policies that can regenerate similar interactions. Consequently, we develop a Decentralized Adversarial Imitation Learning algorithm with Correlated policies (CoDAIL), which allows for decentralized training and execution. Various experiments demonstrate that CoDAIL can better regenerate complex interactions close to the demonstrators and outperforms state-of-the-art multi-agent imitation learning methods.},
+  bibtex_show = {true}
+}
+
+@inproceedings{zhou2021smarts,
+  abbr        = {CoRL},
+  title       = {SMARTS: Scalable Multi-Agent Reinforcement Learning Training School for Autonomous Driving},
+  author      = {Ming Zhou and Jun Luo and Julian Villela and Yaodong Yang and David Rusu and Jiayu Miao and Weinan Zhang and Montgomery Alban and Iman Fadakar and Zheng Chen and Aurora Chongxi Huang and Ying Wen and Kimia Hassanzadeh and Daniel Graves and Dong Chen and Zhengbang Zhu and Nhat Nguyen and Mohamed Elsayed and Kun Shao and Sanjeevan Ahilan and Baokuan Zhang and Jiannan Wu and Zhengang Fu and Kasra Rezaee and Peyman Yadmellat and Mohsen Rohani and Nicolas Perez Nieves and Yihan Ni and Seyedershad Banijamali and Alexander Cowen Rivers and Zheng Tian and Daniel Palenicek and Hongbo Zhang and Wulong Liu and Jianye Hao and Jun Wang},
+  booktitle   = {The Conference on Robot Learning (CoRL)},
+  year        = {2020},
+  arxiv       = {2010.09776},
+  html        = {https://arxiv.org/abs/2010.09776},
+  code        = {https://github.com/huawei-noah/SMARTS},
+  award       = {Best System Paper Award, CoRL 2020},
+  award_name  = {Best System Paper},
+  abstract    = {Multi-agent interaction is a fundamental aspect of autonomous driving in the real world. Despite more than a decade of research and development, the problem of how to competently interact with diverse road users in diverse scenarios remains largely unsolved. Learning methods have much to offer towards solving this problem. But they require a realistic multi-agent simulator that generates diverse and competent driving interactions. To meet this need, we develop a dedicated simulation platform called SMARTS (Scalable Multi-Agent RL Training School). SMARTS supports the training, accumulation, and use of diverse behavior models of road users. These are in turn used to create increasingly more realistic and diverse interactions that enable deeper and broader research on multi-agent interaction. In this paper, we describe the design goals of SMARTS, explain its basic architecture and its key features, and illustrate its use through concrete multi-agent experiments on interactive scenarios. We open-source the SMARTS platform and the associated benchmark tasks and evaluation metrics to encourage and empower research on multi-agent learning for autonomous driving.},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+% ─── 2021 ────────────────────────────────────────────────────────────────────
+
+@inproceedings{zhang2021aorpo,
+  abbr        = {IJCAI},
+  title       = {Model-based Multi-agent Policy Optimization with Adaptive Opponent-wise Rollouts},
+  author      = {Weinan Zhang and Xihuai Wang and Jian Shen and Ming Zhou},
+  booktitle   = {Proceedings of the Thirtieth International Joint Conference on Artificial Intelligence},
+  year        = {2021},
+  abstract    = {This paper investigates the model-based methods in multi-agent reinforcement learning (MARL). We specify the dynamics sample complexity and the opponent sample complexity in MARL, and conduct a theoretic analysis of return discrepancy upper bound. To reduce the upper bound with the intention of low sample complexity during the whole learning process, we propose a novel decentralized model-based MARL method, named Adaptive Opponent-wise Rollout Policy Optimization (AORPO). In AORPO, each agent builds its multi-agent environment model, consisting of a dynamics model and multiple opponent models, and trains its policy with the adaptive opponent-wise rollout. We further prove the theoretic convergence of AORPO under reasonable assumptions. Empirical experiments on competitive and cooperative tasks demonstrate that AORPO can achieve improved sample efficiency with comparable asymptotic performance over the compared MARL methods.},
+  bibtex_show = {true}
+}
+
+% ─── 2022 ────────────────────────────────────────────────────────────────────
+
+@article{zhou2022epsro,
+  abbr        = {arXiv},
+  title       = {Efficient Policy Space Response Oracles},
+  author      = {Ming Zhou and Jingxiao Chen and Ying Wen and Weinan Zhang and Yaodong Yang and Yong Yu and Jun Wang},
+  journal     = {arXiv preprint arXiv:2202.00633},
+  year        = {2022},
+  arxiv       = {2202.00633},
+  abstract    = {Policy Space Response Oracle methods (PSRO) provide a general solution to learn Nash equilibrium in two-player zero-sum games but suffer from two drawbacks: (1) the computation inefficiency due to the need for consistent meta-game evaluation via simulations, and (2) the exploration inefficiency due to finding the best response against a fixed meta-strategy at every epoch. In this work, we propose Efficient PSRO (EPSRO) that largely improves the efficiency of the above two steps. Central to our development is the newly-introduced subroutine of no-regret optimization on the unrestricted-restricted (URR) game. By solving URR at each epoch, one can evaluate the current game and compute the best response in one forward pass without the need for meta-game simulations. Theoretically, we prove that the solution procedures of EPSRO offer a monotonic improvement on the exploitability, which none of existing PSRO methods possess. Furthermore, we prove that the no-regret optimization has a regret bound of O(sqrt(T log[(k^2+k)/2])), where k is the size of restricted policy set. Most importantly, a desirable property of EPSRO is that it is parallelizable, this allows for highly efficient exploration in the policy space that induces behavioral diversity. We test EPSRO on three classes of games, and report a 50x speedup in wall-time and 10x data efficiency while maintaining similar exploitability as existing PSRO methods on Kuhn and Leduc Poker games.},
+  bibtex_show = {true}
+}
+
+@inproceedings{miao2022htse,
+  abbr        = {ICRA},
+  title       = {Promoting Quality and Diversity in Population-based Reinforcement Learning via Hierarchical Trajectory Space Exploration},
+  author      = {Jiayu Miao and Tianze Zhou and Kun Shao and Ming Zhou and Weinan Zhang and Jianye Hao and Yong Yu and Jun Wang},
+  booktitle   = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year        = {2022},
+  abstract    = {Quality Diversity (QD) algorithms in population-based reinforcement learning aim to optimize agents' returns and diversity among the population simultaneously. It is conducive to solving exploration problems in reinforcement learning and potentially getting multiple good and diverse strategies. However, previous methods typically define behavioral embedding in action space or outcome space, which neglect trajectory characteristics during the execution process. In this paper, we introduce a trajectory embedding model trained by Variational Autoencoder with similarity constraint to characterize trajectory features. Based on that, we propose a hierarchical trajectory-space exploration (HTSE) framework using Determinantal Point Processes (DPP) to generate high-quality and diverse solutions in the selection and mutation process. The experimental results show that our HTSE method effectively completes several simulated tasks, outperforming other Quality-Diversity Reinforcement Learning algorithms.},
+  bibtex_show = {true}
+}
+
+@article{wen2022db1,
+  abbr        = {arXiv},
+  title       = {On Realization of Intelligent Decision-Making in the Real World: A Foundation Decision Model Perspective},
+  author      = {Ying Wen and Ziyu Wan and Ming Zhou and Shufang Hou and Zhe Cao and Chenyang Le and Jingxiao Chen and Zheng Tian and Weinan Zhang and Jun Wang},
+  journal     = {arXiv preprint arXiv:2212.12669},
+  year        = {2022},
+  arxiv       = {2212.12669},
+  abstract    = {Our situated environment is full of uncertainty and highly dynamic, thus hindering the widespread adoption of machine-led Intelligent Decision-Making (IDM) in real world scenarios. This means IDM should have the capability of continuously learning new skills and efficiently generalizing across wider applications. IDM benefits from any new approaches and theoretical breakthroughs that exhibit Artificial General Intelligence (AGI) breaking the barriers between tasks and applications. Recent research has well-examined neural architecture, Transformer, as a backbone foundation model and its generalization to various tasks, including computer vision, natural language processing, and reinforcement learning. We therefore argue that a foundation decision model (FDM) can be established by formulating various decision-making tasks as a sequence decoding task using the Transformer architecture; this would be a promising solution to advance the applications of IDM in more complex real world tasks. In this paper, we elaborate on how a foundation decision model improves the efficiency and generalization of IDM. We also discuss potential applications of a FDM in multi-agent game AI, production scheduling, and robotics tasks. Finally, through a case study, we demonstrate our realization of the FDM, DigitalBrain (DB1) with 1.2 billion parameters, which achieves human-level performance over 453 tasks, including text generation, images caption, video games playing, robotic control, and traveling salesman problems. As a foundation decision model, DB1 would be a baby step towards more autonomous and efficient real world IDM applications.},
+  bibtex_show = {true}
+}
+
+% ─── 2023 ────────────────────────────────────────────────────────────────────
+
+@article{zhou2023malib,
+  abbr        = {JMLR},
+  title       = {MALib: A Parallel Framework for Population-based Multi-agent Reinforcement Learning},
+  author      = {Ming Zhou and Ziyu Wan and Hanjing Wang and Muning Wen and Runzhe Wu and Ying Wen and Yaodong Yang and Weinan Zhang and Yong Yu and Jun Wang},
+  journal     = {Journal of Machine Learning Research},
+  volume      = {24},
+  number      = {150},
+  pages       = {1--12},
+  year        = {2023},
+  html        = {https://jmlr.org/papers/v24/22-0169.html},
+  code        = {https://github.com/sjtu-marl/malib},
+  preview     = {malib.png},
+  abstract    = {Population-based multi-agent reinforcement learning (PB-MARL) refers to a series of methods combining dynamical population selection methodologies and multi-agent reinforcement learning (MARL) algorithms. Although PB-MARL has achieved impressive successes in some nontrivial multi-agent tasks, it suffers from low computational efficiency in sequential execution due to the heterogeneity in computing patterns and policy combinations. We argue for dispatching PB-MARL's subroutines via the combination of a stateless central task dispatcher and stateful workers, thereby leveraging parallelism at different components to solve this problem efficiently. This paper follows this principle and presents MALib -- a parallel framework that comprises a task control model, independent data servers and abstraction of MARL training paradigms.},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+% ─── 2025 ────────────────────────────────────────────────────────────────────
+
+@inproceedings{zhang2025rsd,
+  abbr        = {ICML},
+  title       = {Efficient Skill Discovery via Regret-Aware Optimization},
+  author      = {He Zhang and Ming Zhou and Shaopeng Zhai and Ying Sun and Hui Xiong},
+  booktitle   = {Proceedings of the Forty-Second International Conference on Machine Learning},
+  year        = {2025},
+  pdf         = {RSD.pdf},
+  abstract    = {Unsupervised skill discovery aims to learn diverse and distinguishable behaviors in open-ended reinforcement learning. For existing methods, they focus on improving diversity through pure exploration, mutual information optimization, and learning temporal representation. Despite that they perform well on exploration, they remain limited in terms of efficiency, especially for the high-dimensional situations. In this work, we frame skill discovery as a min-max game of skill generation and policy learning, proposing a regret-aware method on top of temporal representation learning that expands the discovered skill space along the direction of upgradable policy strength. The key insight behind the proposed method is that the skill discovery is adversarial to the policy learning, i.e., skills with weak strength should be further explored while less exploration for the skills with converged strength. As an implementation, we score the degree of strength convergence with regret, and guide the skill discovery with a learnable skill generator. To avoid degeneration, skill generation comes from an up-gradable population of skill generators. We conduct experiments on environments with varying complexities and dimension sizes. Empirical results show that our method outperforms baselines in both efficiency and diversity. Moreover, our method achieves a 15 percent zero shot improvement in high-dimensional environments, compared to existing methods.},
+  bibtex_show = {true}
+}
+
+@article{li2025cure,
+  abbr        = {arXiv},
+  title       = {CURE: Critical-Token-Guided Re-concatenation for Entropy-collapse Prevention},
+  author      = {Qingbin Li and Rongkun Xue and Jie Wang and Ming Zhou and Zhi Li and Xiaofeng Ji and Yongqi Wang and Miao Liu and Zheming Yang and Minghui Qiu and Jing Yang},
+  journal     = {arXiv preprint arXiv:2508.11016},
+  year        = {2025},
+  arxiv       = {2508.11016},
+  abstract    = {Recent advances in Reinforcement Learning with Verified Reward (RLVR) have driven the emergence of more sophisticated cognitive behaviors in large language models (LLMs), thereby enhancing their reasoning capabilities. However, in prior RLVR pipelines, the repeated use of static initial-state sampling drawn exactly from the dataset distribution during each sampling phase produced overly deterministic, low diversity model behavior, which manifested as rapid entropy collapse and hindered sustained performance gains during prolonged training. To address this issue, we introduce CURE (Critical-token-gUided Re concatenation for Entropy-collapse prevention), a two-stage framework that balances exploration and exploitation. Specifically, in the first stage, to deliberately steer the model toward novel yet coherent contexts, we re-generate at high-entropy critical tokens and jointly optimize the original and the branched trajectories. The further comparison with vanilla DAPO shows that the regeneration process achieves a better performance on math reasoning tasks while sustaining a high-level entropy degree for exploration. In the second stage, we continue training with static initial-state sampling by DAPO, intentionally placing the model in a familiar state to gradually strengthen exploitation. Extensive experiments on Qwen-2.5-Math-7B show that, compared to other RLVR methods, CURE achieves a 5 percent performance gain across six math benchmarks, establishing state-of-the-art performance in both entropy and accuracy. A series of experiments further validate the effectiveness of our approach.},
+  bibtex_show = {true}
+}
+
+% ─── 2026 ────────────────────────────────────────────────────────────────────
+
+@inproceedings{lin2026hzero,
+  abbr        = {ICRA},
+  title       = {H-Zero: Cross-Humanoid Locomotion Pretraining Enables Few-shot Novel Embodiment Transfer},
+  author      = {Yunfeng Lin and Minghuan Liu and Yufei Xue and Ming Zhou and Yong Yu and Jiangmiao Pang and Weinan Zhang},
+  booktitle   = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year        = {2026},
+  arxiv       = {2512.00971},
+  html        = {https://arxiv.org/abs/2512.00971},
+  blog        = {/blog/h-zero/},
+  abstract    = {Humanoid robots have long symbolized the promise of versatile, general-purpose machines. Yet even state-of-the-art controllers tend to be painstakingly tuned for each specific robot design, with custom rewards, dynamics parameters, and training regimes; changing the embodiment can mean starting from scratch. We present H-Zero, a cross-humanoid pretraining framework that learns a generalized base walking policy and enables zero-shot and few-shot transfer to novel robots with minimal fine-tuning. H-Zero standardizes control semantics across robots, pretrains on a curriculum of varied embodiments, and adapts to new hardware with only a few minutes of fine-tuning.},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+@article{yin2026robostriker,
+  abbr        = {arXiv},
+  title       = {RoboStriker: Hierarchical Decision-Making for Autonomous Humanoid Boxing},
+  author      = {Kangning Yin and Zhe Cao and Wentao Dong and Weishuai Zeng and Tianyi Zhang and Qiang Zhang and Jingbo Wang and Jiangmiao Pang and Ming Zhou and Weinan Zhang},
+  journal     = {arXiv preprint arXiv:2601.22517},
+  year        = {2026},
+  arxiv       = {2601.22517},
+  html        = {https://arxiv.org/abs/2601.22517},
+  blog        = {/blog/robostriker/},
+  abstract    = {Humanoid robots are increasingly expected to operate in dynamic environments alongside other agents. Competitive physical interaction, such as boxing, remains frontier territory: the challenges are not only in motion, but in decision-making under duress. We present RoboStriker, an approach that lets humanoid robots learn to box autonomously by discovering both strategic decisions and fluid physical execution through self-play and a learned motion representation. By lifting strategic decisions into a bounded latent motion space, RoboStriker separates high-level strategy from low-level control and enables stable exploration during competitive learning.},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+@inproceedings{xue2026xhug,
+  abbr        = {ICML},
+  title       = {Scalable and General Whole-Body Control for Cross-Humanoid Locomotion},
+  author      = {Yufei Xue and Yunfeng Lin and Wentao Dong and Yang Tang and Jingbo Wang and Jiangmiao Pang and Ming Zhou and Minghuan Liu and Weinan Zhang},
+  booktitle   = {International Conference on Machine Learning (ICML)},
+  year        = {2026},
+  arxiv       = {2602.05791},
+  html        = {https://arxiv.org/abs/2602.05791},
+  blog        = {/blog/xhugwbc/},
+  abstract    = {Humanoid robots are among the most versatile forms for interacting with a world designed for humans. However, teaching these robots to move gracefully has traditionally been a fragmented process, with most state-of-the-art controllers finely tuned to a single robot model. We introduce XHugWBC, a cross-embodiment training framework that moves away from robot-specific tuning toward a generalist controller for humanoid locomotion. A single neural network policy controls a wide array of humanoid designs and generalizes zero-shot to entirely new robots it has never seen before.},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+@inproceedings{lin2026dygro,
+  abbr        = {ICML},
+  title       = {DyGRO-VLA: Cross-Task Scaling of Vision–Language–Action Models via Dynamic Grouped Residual Optimization},
+  author      = {Sixu Lin and Yunpeng Qing and Litao Liu and Ming Zhou and Ruixing Jin and Xiaoyi Fan and Guiliang Liu},
+  booktitle   = {International Conference on Machine Learning (ICML)},
+  year        = {2026},
+  abstract    = {Recent progress in Reinforcement Learning (RL) provides a principled approach to optimizing Vision-Language-Action (VLA) models, facilitating a shift from trajectory imitation to active learning in the task environment. Despite improvements in control precision, most RL optimizers remain task-specific, which reduces VLA models from generalist controllers to policies that overfit to a narrow set of tasks. In this study, we conduct an in-depth analysis of this phenomenon and highlight the importance of cross-task feature representations for improving the generalizability of VLA models. Motivated by this finding, we introduce DyGRO-VLA, a two-stage optimization framework that 1) effectively captures cross-task latent representations based on information-theoretic principles, and 2) dynamically refines policy optimization via a mixture-of-RL-residuals. DyGRO-VLA enables the RL optimizer to exploit task-relevant latent information while strategically mitigating adverse interference on the learned representations throughout the optimization process. We evaluate our approach on LIBERO, RoboTwin2 benchmarks, and further validate it on real world, demonstrating consistent improvements over strong baselines under multi-task training and distribution shift.},
+  selected    = {true},
+  bibtex_show = {true}
+}
