@@ -1,0 +1,509 @@
+---
+import { site } from '@config/site';
+import Base from '@layouts/Base.astro';
+import { withBase } from '@utils/base';
+import { getAuthors, getTitle, getVenue, getYear, parseBibtex } from '@utils/bibtex';
+import { getCollection, render } from 'astro:content';
+
+import bibRaw from '../../data/papers.bib?raw';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => (a.data.importance ?? 999) - (b.data.importance ?? 999),
+  );
+
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      next: projects[(index + 1) % projects.length],
+    },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+
+const {
+  title,
+  description,
+  img,
+  img_alt,
+  url,
+  github,
+  private: isPrivate,
+  category,
+  tech,
+  related_publications,
+  redirect,
+} = project.data;
+
+if (redirect) {
+  return Astro.redirect(redirect);
+}
+
+const githubUrl = github && !isPrivate ? `https://github.com/${github}` : undefined;
+const ogImage = img ? new URL(withBase(img), site.url).toString() : undefined;
+
+const allEntries = parseBibtex(bibRaw);
+const relatedEntries =
+  related_publications && related_publications.length > 0
+    ? related_publications
+        .map((key) => allEntries.find((entry) => entry.key === key))
+        .filter((entry) => entry !== undefined)
+    : [];
+
+function referenceAuthors(entry: (typeof relatedEntries)[number]): string {
+  if (!entry) return '';
+  const authors = getAuthors(entry).split(', ');
+  return authors.length > 6 ? `${authors.slice(0, 6).join(', ')}, et al.` : authors.join(', ');
+}
+
+function referenceUrl(entry: (typeof relatedEntries)[number]): string | undefined {
+  if (!entry) return undefined;
+  if (entry.fields.html) return entry.fields.html;
+  if (entry.fields.doi) return `https://doi.org/${entry.fields.doi}`;
+  return undefined;
+}
+---
+
+<Base title={title} description={description} image={ogImage}>
+  <article class="project-page">
+    <div class="project-container">
+      <nav class="project-breadcrumb" aria-label="Breadcrumb">
+        <a href={`${site.base}/projects/`}>
+          <span aria-hidden="true">←</span> All Projects
+        </a>
+      </nav>
+
+      <header class="project-header">
+        <p class="project-category">{category ?? 'Project'}</p>
+        <h1>{title}</h1>
+        {description && <p class="project-lead">{description}</p>}
+
+        <div class="project-actions">
+          {
+            githubUrl && (
+              <a
+                class="project-btn project-btn--primary"
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+          {isPrivate && <span class="project-btn project-btn--muted">Private repository</span>}
+          {
+            url && (
+              <a
+                class="project-btn project-btn--secondary"
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Website <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+        </div>
+
+        {
+          tech.length > 0 && (
+            <ul class="project-tech">
+              {tech.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )
+        }
+      </header>
+
+      {
+        img && (
+          <figure class="project-hero">
+            <img src={withBase(img)} alt={img_alt ?? title} loading="eager" decoding="async" />
+          </figure>
+        )
+      }
+
+      <div class="project-content prose" id="project-content">
+        <Content />
+      </div>
+
+      {
+        relatedEntries.length > 0 && (
+          <section class="project-references">
+            <h2>Related publication</h2>
+            <ol>
+              {relatedEntries.map((entry) => {
+                if (!entry) return null;
+                const href = referenceUrl(entry);
+                return (
+                  <li>
+                    <span class="reference-title">
+                      {href ? (
+                        <a href={href} target="_blank" rel="noopener noreferrer">
+                          {getTitle(entry)}
+                        </a>
+                      ) : (
+                        getTitle(entry)
+                      )}
+                    </span>
+                    <span class="reference-meta">
+                      {referenceAuthors(entry)}
+                      {getVenue(entry) && ` — ${getVenue(entry)}`}
+                      {getYear(entry) ? `, ${getYear(entry)}` : ''}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )
+      }
+
+      <footer class="project-next">
+        <span class="project-next-kicker">Next project</span>
+        <a href={`${site.base}/projects/${next.id}/`} class="project-next-link">
+          <span>{next.data.title}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import mediumZoom from 'medium-zoom';
+
+  let zoom: ReturnType<typeof mediumZoom> | null = null;
+
+  function initZoom() {
+    zoom?.detach();
+    zoom = null;
+
+    const images = document.querySelectorAll<HTMLImageElement>('#project-content img');
+    if (images.length === 0) return;
+
+    zoom = mediumZoom(images, { background: 'rgba(0,0,0,0.9)', margin: 24 });
+
+    images.forEach((image) => {
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          image.click();
+        }
+      });
+    });
+  }
+
+  initZoom();
+  document.addEventListener('astro:page-load', initZoom);
+</script>
+
+<style>
+  .project-page {
+    width: 100%;
+  }
+
+  .project-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .project-breadcrumb {
+    padding: 2rem 0 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .project-breadcrumb a {
+    color: var(--global-text-color-light);
+    text-decoration: none;
+  }
+
+  .project-breadcrumb a:hover {
+    color: var(--global-theme-color);
+  }
+
+  .project-header {
+    padding: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+
+  .project-category {
+    margin: 0 0 1rem;
+    color: var(--global-theme-color);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .project-header h1 {
+    margin: 0 0 1.25rem;
+    color: var(--global-text-color);
+    font-family: var(--font-condensed);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.9;
+  }
+
+  .project-lead {
+    max-width: 44rem;
+    margin: 0 0 1.75rem;
+    color: var(--global-text-color-light);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.7;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .project-btn {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    border: 1px solid var(--global-divider-color);
+    padding: 0.45rem 0.8rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .project-btn--primary {
+    background-color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    color: var(--global-hover-text-color);
+  }
+
+  .project-btn--primary:hover {
+    opacity: 0.84;
+    color: var(--global-hover-text-color);
+  }
+
+  .project-btn--secondary {
+    color: var(--global-text-color);
+  }
+
+  .project-btn--secondary:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+  }
+
+  .project-btn--muted {
+    color: var(--global-text-color-light);
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+
+  .project-tech li {
+    border: 1px solid var(--global-divider-color);
+    padding: 0.18rem 0.45rem;
+    color: var(--global-text-color-light);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .project-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    max-height: 520px;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(1.25rem, 4vw, 3rem);
+    background-color: #f2efe8;
+    border: 1px solid var(--global-divider-color);
+    overflow: hidden;
+  }
+
+  .project-hero img {
+    max-width: 100%;
+    max-height: 440px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .project-content {
+    max-width: 780px;
+    margin: 0 auto;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    color: var(--global-text-color);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .project-content :global(h2) {
+    border-bottom: 1px solid var(--global-divider-color);
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.35rem;
+    color: var(--global-text-color);
+    font-family: var(--font-condensed);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .project-content :global(h3) {
+    margin-top: 1.75rem;
+    font-family: var(--font-condensed);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+  }
+
+  .project-content :global(p) {
+    margin-bottom: 1rem;
+  }
+
+  .project-content :global(ul) {
+    margin-bottom: 1.25rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .project-content :global(li) {
+    margin-bottom: 0.35rem;
+  }
+
+  .project-content :global(a) {
+    color: var(--global-theme-color);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .project-content :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.75rem 0;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    background-color: #f2efe8;
+    border: 1px solid var(--global-divider-color);
+    cursor: zoom-in;
+  }
+
+  .project-references {
+    max-width: 780px;
+    margin: 0 auto;
+    border-top: 1px solid var(--global-divider-color);
+    padding: clamp(2rem, 4vw, 3rem) 0;
+  }
+
+  .project-references h2 {
+    margin: 0 0 1rem;
+    color: var(--global-text-color-light);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .project-references ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .project-references li {
+    border-bottom: 1px solid var(--global-divider-color);
+    padding: 0.9rem 0;
+  }
+
+  .reference-title {
+    display: block;
+    color: var(--global-text-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .reference-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .reference-title a:hover {
+    color: var(--global-theme-color);
+  }
+
+  .reference-meta {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--global-text-color-light);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .project-next {
+    border-top: 1px solid var(--global-divider-color);
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+    padding: clamp(2rem, 5vw, 3.5rem) 0 0;
+  }
+
+  .project-next-kicker {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--global-text-color-light);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .project-next-link {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+    color: var(--global-text-color);
+    font-family: var(--font-condensed);
+    font-size: clamp(2rem, 5vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .project-next-link:hover {
+    color: var(--global-theme-color);
+  }
+
+  @media (max-width: 767px) {
+    .project-hero {
+      min-height: 0;
+      max-height: none;
+    }
+
+    .project-hero img {
+      max-height: 320px;
+    }
+
+    .project-next-link {
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+  }
+</style>

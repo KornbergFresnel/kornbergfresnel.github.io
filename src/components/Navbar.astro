@@ -26,6 +26,11 @@ function hasActiveChild(item: NavDropdown): boolean {
 }
 
 const items = site.navbar.items;
+
+// Split the author name into a two-part wordmark: first name + surname.
+const brandParts = site.author.name.trim().split(/\s+/);
+const brandFirst = brandParts[0] ?? site.author.name;
+const brandLast = brandParts.slice(1).join(' ');
 ---
 
 <nav
@@ -36,13 +41,13 @@ const items = site.navbar.items;
     class="page-container flex h-full items-center justify-between"
     style="max-width: 930px; margin: 0 auto; padding: 0 1rem;"
   >
-    <!-- Brand -->
-    <a
-      href={`${site.base}/`}
-      class="text-lg font-bold"
-      style="color: var(--global-text-color); text-decoration: none;"
-    >
-      {site.author.name}
+    <!-- Brand / wordmark -->
+    <a href={`${site.base}/`} class="site-brand" aria-label={`${site.author.name} — home`}>
+      <span class="site-brand-name">
+        <span class="site-brand-first">{brandFirst}</span>{' '}
+        <span class="site-brand-last">{brandLast}</span>
+      </span>
+      <span class="site-brand-dot" aria-hidden="true"></span>
     </a>
 
     <!-- Desktop nav -->
@@ -281,6 +286,50 @@ const items = site.navbar.items;
 </script>
 
 <style>
+  /* ── Brand wordmark ──────────────────────────────────────────────────── */
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--global-text-color);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-brand-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .site-brand-dot {
+    width: 0.34rem;
+    height: 0.34rem;
+    border-radius: 50%;
+    background-color: var(--global-theme-color);
+    transition: transform 0.2s ease;
+  }
+
+  .site-brand-first {
+    color: var(--global-text-color);
+  }
+
+  .site-brand-last {
+    color: var(--global-theme-color);
+    font-style: italic;
+  }
+
+  .site-brand:hover .site-brand-first {
+    color: var(--global-theme-color);
+  }
+
+  .site-brand:hover .site-brand-dot {
+    transform: scale(1.25);
+  }
+
   /* ── Hamburger animation ────────────────────────────────────────────── */
   .icon-bar {
     transition: all 0.2s;

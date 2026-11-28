@@ -97,6 +97,10 @@ const projects = defineCollection({
     importance: z.number().optional().default(999),
     /** Badge label shown on card (e.g. 'open source'). */
     category: z.string().optional(),
+    /** Technology tags shown as chips on cards and project pages. */
+    tech: z.array(z.string()).optional().default([]),
+    /** Set true for private repositories — hides the GitHub link. */
+    private: z.boolean().optional().default(false),
     /** Show redirect to external url instead of project page. */
     redirect: z.string().url().optional(),
     /** Citation keys from papers.bib to show as References at the bottom of the project page. */

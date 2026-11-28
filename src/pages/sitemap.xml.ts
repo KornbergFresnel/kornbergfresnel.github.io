@@ -65,6 +65,7 @@ function urlEntry({ url, lastmod, changefreq, priority }: UrlEntry): string {
 
 export async function GET(_ctx: APIContext): Promise<Response> {
   const posts = await getCollection('posts', (p) => !p.data.draft && !p.data.hidden);
+  const projects = await getCollection('projects');
 
   const today = new Date().toISOString().split('T')[0];
 
@@ -109,6 +110,12 @@ export async function GET(_ctx: APIContext): Promise<Response> {
       priority: 0.7,
     },
     {
+      url: loc('/projects/'),
+      lastmod: gitLastmod('src/pages/projects/index.astro'),
+      changefreq: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: loc('/news/'),
       lastmod: gitLastmod('src/pages/news.astro'),
       changefreq: 'monthly',
@@ -136,7 +143,14 @@ export async function GET(_ctx: APIContext): Promise<Response> {
     priority: 0.6,
   }));
 
-  const allUrls = [...staticUrls, ...postUrls, ...photographyUrls];
+  const projectUrls: UrlEntry[] = projects.map((project) => ({
+    url: loc(`/projects/${project.id}/`),
+    lastmod: project.filePath ? gitLastmod(project.filePath) : undefined,
+    changefreq: 'monthly',
+    priority: 0.7,
+  }));
+
+  const allUrls = [...staticUrls, ...postUrls, ...photographyUrls, ...projectUrls];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

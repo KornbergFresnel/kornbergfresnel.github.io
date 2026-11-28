@@ -45,7 +45,17 @@ const posts = (await getCollection('posts'))
     }),
   );
 
-const allItems: SearchItem[] = posts;
+const projects = (await getCollection('projects')).map(
+  (p): SearchItem => ({
+    id: `project-${p.id}`,
+    title: p.data.title,
+    section: 'Projects',
+    href: `${base}/projects/${p.id}/`,
+    keywords: [...(p.data.tech ?? []), p.data.category ?? ''].join(' '),
+  }),
+);
+
+const allItems: SearchItem[] = [...posts, ...projects];
 ---
 
 <!-- ninja-keys web component -->

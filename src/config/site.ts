@@ -118,10 +118,16 @@ export const site = {
     items: [
       { label: 'ABOUT', href: '/' },
       { label: 'PUBLICATIONS', href: '/publications/' },
+      { label: 'PROJECTS', href: '/projects/' },
       { label: 'BLOG', href: '/blog/' },
       { label: 'PHOTOGRAPHY', href: '/photography/' },
-      { label: 'CV', href: '/cv/' },
-      { label: 'SERVICES', href: '/services/' },
+      {
+        label: 'MORE',
+        children: [
+          { label: 'CV', href: '/cv/' },
+          { label: 'SERVICES', href: '/services/' },
+        ],
+      },
     ] as NavItem[],
   },
 
@@ -412,7 +418,8 @@ export const site = {
   pages: {
     projects: {
       /** Description shown below the "projects" heading on the projects page. */
-      description: 'A growing collection of your cool projects.',
+      description:
+        'Open-source systems for multi-agent learning, autonomous driving, and decision intelligence.',
     },
     teaching: {
       /** Description shown below the "teaching" heading on the teaching page. */
