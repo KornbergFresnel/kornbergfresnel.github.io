@@ -46,7 +46,7 @@ const items = site.navbar.items;
     </a>
 
     <!-- Desktop nav -->
-    <div class="hidden items-center gap-1 md:flex">
+    <div class="hidden items-center gap-1 lg:flex">
       {
         items.map((item) => {
           if (isLeaf(item)) {
@@ -152,7 +152,7 @@ const items = site.navbar.items;
     </div>
 
     <!-- Mobile controls (icon-only search + theme + hamburger) -->
-    <div class="flex items-center gap-2 md:hidden">
+    <div class="flex items-center gap-2 lg:hidden">
       <button
         id="search-toggle"
         aria-label="Search"
@@ -203,7 +203,7 @@ const items = site.navbar.items;
   <!-- Mobile nav collapse -->
   <div
     id="navbar-collapse"
-    class="hidden md:hidden"
+    class="hidden lg:hidden"
     style="background-color: var(--global-bg-color); border-top: 1px solid var(--global-divider-color); padding: 0.5rem 0;"
   >
     {

@@ -119,6 +119,7 @@ export const site = {
       { label: 'ABOUT', href: '/' },
       { label: 'PUBLICATIONS', href: '/publications/' },
       { label: 'BLOG', href: '/blog/' },
+      { label: 'PHOTOGRAPHY', href: '/photography/' },
       { label: 'CV', href: '/cv/' },
       { label: 'SERVICES', href: '/services/' },
     ] as NavItem[],
@@ -190,6 +191,18 @@ export const site = {
     wordsPerMinute: 200 as number,
     /** Message shown on the blog listing page when no posts exist. */
     emptyMessage: 'No posts yet. Check back soon!',
+  },
+
+  // ─── Photography ──────────────────────────────────────────────────────────
+
+  photography: {
+    /** Instagram profile linked from the photography pages. */
+    instagramUrl: 'https://www.instagram.com/ming_zak/',
+    /** Handle shown in the Instagram links. */
+    instagramHandle: '@ming_zak',
+    /** Short introduction shown at the top of the photography page. */
+    intro:
+      'Photographs made while travelling, walking, and looking — studies of light, land, and the quiet geometry of cities. More of my work lives on Instagram.',
   },
 
   // ─── About page sections ──────────────────────────────────────────────────

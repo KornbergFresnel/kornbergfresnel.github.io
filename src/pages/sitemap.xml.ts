@@ -15,6 +15,7 @@
 import { spawnSync } from 'node:child_process';
 
 import { site } from '@config/site';
+import { photographySeries } from '@data/photography';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 
@@ -102,6 +103,12 @@ export async function GET(_ctx: APIContext): Promise<Response> {
       priority: 0.6,
     },
     {
+      url: loc('/photography/'),
+      lastmod: gitLastmod('src/pages/photography/index.astro'),
+      changefreq: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: loc('/news/'),
       lastmod: gitLastmod('src/pages/news.astro'),
       changefreq: 'monthly',
@@ -122,7 +129,14 @@ export async function GET(_ctx: APIContext): Promise<Response> {
       priority: 0.7,
     }));
 
-  const allUrls = [...staticUrls, ...postUrls];
+  const photographyUrls: UrlEntry[] = photographySeries.map((entry) => ({
+    url: loc(`/photography/${entry.slug}/`),
+    lastmod: gitLastmod('src/data/photography.ts'),
+    changefreq: 'monthly',
+    priority: 0.6,
+  }));
+
+  const allUrls = [...staticUrls, ...postUrls, ...photographyUrls];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

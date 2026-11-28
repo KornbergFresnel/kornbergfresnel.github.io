@@ -34,7 +34,43 @@ ASTRO_BASE=
 | Blog posts | `src/content/posts/` |
 | CV | `src/data/cv.yml` |
 | Services | `src/pages/services.astro` |
+| Photography series | `src/data/photography.ts` + `public/images/photography/` |
 | Images and PDFs | `public/assets/` |
+
+## Photography
+
+The photography section lives at `/photography/`. Images can come from an
+Instagram post link or a local file, while titles, summaries, and captions are
+always edited by hand.
+
+1. Edit `src/data/photography.ts`. For each photograph add either an Instagram
+   post URL or a local image path:
+
+   ```ts
+   {
+     instagram: 'https://www.instagram.com/p/<shortcode>/',
+     alt: 'Describe the photograph',
+     caption: 'Optional caption',
+     orientation: 'landscape',
+   }
+   ```
+
+2. Edit the series `title`, `year`, `discipline`, `location`, `summary`, and
+   `description` in the same file.
+3. Set the Instagram profile and intro in `src/config/site.ts` under
+   `photography`.
+4. Optional but recommended: run `yarn instagram:sync` to download Instagram
+   images into `public/images/photography/instagram/`. The site then serves
+   local copies (faster, and works even where Instagram is unreachable).
+   Re-run after adding posts; use `yarn instagram:sync --force` to refresh.
+   Commit the downloaded files if you deploy through GitHub Actions.
+5. If a post is a carousel or the media endpoint fails, set `src` to a local
+   image path. When both `instagram` and `src` are set, the Instagram image wins
+   and `src` acts as a fallback for your own reference.
+
+The photographs currently in the repo are public work by
+[Sam Alive](https://www.instagram.com/samalive/), used as credited placeholders.
+Replace them with your own work before publishing.
 
 ## Deployment
 
