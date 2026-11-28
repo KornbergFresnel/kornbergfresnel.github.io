@@ -36,7 +36,7 @@ export const site = {
 
   /** Site description. Used in meta tags. */
   description:
-    'Researcher at Shanghai Artificial Intelligence Laboratory. Reinforcement learning, multi-agent learning, and machine learning systems.',
+    'Researcher at Shanghai AI Laboratory. Reinforcement learning, multi-agent learning, and machine learning systems.',
 
   /** Language code for the site. */
   lang: 'en',
@@ -59,13 +59,13 @@ export const site = {
      */
     subtitle: `Researcher
       &nbsp;·&nbsp;
-      <a href="https://www.shlab.org.cn/">Shanghai Artificial Intelligence Laboratory</a>`,
+      <a href="https://www.shlab.org.cn/">Shanghai AI Laboratory</a>`,
 
     /**
      * Address block below profile photo.
      * HTML is supported.
      */
-    moreInfo: `<p>Shanghai Artificial Intelligence Laboratory</p>
+    moreInfo: `<p>Shanghai AI Laboratory</p>
       <p>Shanghai, China</p>`,
   },
 
@@ -164,7 +164,8 @@ export const site = {
   blog: {
     /** Name shown in the blog page heading. */
     name: 'Blog',
-    description: 'Notes on reinforcement learning, multi-agent systems, and robot learning.',
+    description:
+      'This blog covers my research results, technology, industry, investment thinking, and occasional personal reflections.',
     /** Number of posts per page. */
     postsPerPage: 5,
     /**

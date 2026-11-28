@@ -85,10 +85,10 @@ const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
 ---
 
 <Page title="Blog" description={site.blog.description}>
-  <!-- Header bar -->
+  <!-- Intro -->
   <div class="header-bar">
-    <h1>{site.blog.name}</h1>
-    <h2>{site.blog.description}</h2>
+    <h1 class="sr-only">Blog</h1>
+    <p class="blog-intro">{site.blog.description}</p>
   </div>
 
   <!-- Tag / category list + all-tags link -->

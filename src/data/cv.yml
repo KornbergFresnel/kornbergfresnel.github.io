@@ -6,7 +6,7 @@ cv:
   location: Shanghai, China
   email: zhouming@pjlab.org.cn
   website: https://www.mingzak.com
-  summary: Researcher at Shanghai Artificial Intelligence Laboratory, working on reinforcement learning, multi-agent learning, and machine learning systems. Ph.D. from Shanghai Jiao Tong University (2023), advised by Prof. Weinan Zhang and Prof. Ying Wen.
+  summary: Researcher at Shanghai AI Laboratory, working on reinforcement learning, multi-agent learning, and machine learning systems. Ph.D. from Shanghai Jiao Tong University (2023), advised by Prof. Weinan Zhang and Prof. Ying Wen.
   social_networks:
     - network: GitHub
       username: KornbergFresnel
@@ -30,7 +30,7 @@ cv:
         end_date: 2018-06
 
     experience:
-      - company: Shanghai Artificial Intelligence Laboratory
+      - company: Shanghai AI Laboratory
         position: Researcher
         location: Shanghai, China
         start_date: 2023-07
