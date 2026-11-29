@@ -25,17 +25,17 @@ ASTRO_BASE=
 
 ## Where the content lives
 
-| Content | File |
-| --- | --- |
-| Site identity, navigation, socials | `src/config/site.ts` |
-| About / biography | `src/data/about.mdx` |
-| Publications (BibTeX) | `src/data/papers.bib` |
-| News and announcements | `src/content/announcements/` |
-| Blog posts | `src/content/posts/` |
-| CV | `src/data/cv.yml` |
-| Services | `src/pages/services.astro` |
-| Photography series | `src/data/photography.ts` + `public/images/photography/` |
-| Images and PDFs | `public/assets/` |
+| Content                            | File                                                     |
+| ---------------------------------- | -------------------------------------------------------- |
+| Site identity, navigation, socials | `src/config/site.ts`                                     |
+| About / biography                  | `src/data/about.mdx`                                     |
+| Publications (BibTeX)              | `src/data/papers.bib`                                    |
+| News and announcements             | `src/content/announcements/`                             |
+| Blog posts                         | `src/content/posts/`                                     |
+| CV                                 | `src/data/cv.yml`                                        |
+| Services                           | `src/pages/services.astro`                               |
+| Photography series                 | `src/data/photography.ts` + `public/images/photography/` |
+| Images and PDFs                    | `public/assets/`                                         |
 
 ## Photography
 
@@ -68,9 +68,9 @@ always edited by hand.
    image path. When both `instagram` and `src` are set, the Instagram image wins
    and `src` acts as a fallback for your own reference.
 
-The photographs currently in the repo are public work by
-[Sam Alive](https://www.instagram.com/samalive/), used as credited placeholders.
-Replace them with your own work before publishing.
+The photographs in the repo are Ming Zhou's own work, linked from his Instagram
+(@ming_zak) and cached under `public/images/photography/instagram/`. If you
+reuse this site as a template, replace them with your own before publishing.
 
 ## Deployment
 
