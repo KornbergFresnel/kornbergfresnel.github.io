@@ -27,6 +27,11 @@ export interface PhotographyImage {
   caption?: string;
   /** Used by the gallery layout to choose a frame shape. */
   orientation: PhotoOrientation;
+  /**
+   * Width / height. Keeps the masonry wall from reflowing while images load;
+   * the browser measures the real ratio once each image is available.
+   */
+  aspectRatio?: number;
 }
 
 export interface PhotographySeries {
@@ -103,24 +108,28 @@ export const photographySeries: PhotographySeries[] = [
         alt: 'Rooftops of low-rise houses below high-rise towers in central Seoul',
         caption: 'Rooftops, late afternoon.',
         orientation: 'portrait',
+        aspectRatio: 3 / 4,
       },
       {
         instagram: 'https://www.instagram.com/p/DZGZCKBvMgw/',
         alt: 'A tram descending into a walled cutting between embankments at dusk',
         caption: 'Last tram, blue hour.',
         orientation: 'portrait',
+        aspectRatio: 3 / 4,
       },
       {
         instagram: 'https://www.instagram.com/p/DAP0wHoSGX2/',
         alt: 'Shibuya crossing at dusk seen from a high building',
         caption: 'The crossing, from above.',
         orientation: 'portrait',
+        aspectRatio: 4 / 5,
       },
       {
         instagram: 'https://www.instagram.com/p/CjUTzbuudrx/',
         alt: 'Night skyline with Canton Tower rising above dense residential towers',
         caption: 'The tower, after dark.',
         orientation: 'landscape',
+        aspectRatio: 3 / 2,
       },
     ],
   },
@@ -142,12 +151,14 @@ export const photographySeries: PhotographySeries[] = [
         alt: 'A pavilion on a still lake at dusk, lit from below, with dark hills behind',
         caption: 'Pavilion, before the light goes.',
         orientation: 'landscape',
+        aspectRatio: 3 / 2,
       },
       {
         instagram: 'https://www.instagram.com/p/DZONRzWTGiF/',
         alt: 'People sitting on a gravel riverbank below a wooded hill and church towers',
         caption: 'The river, at the end of a hot day.',
         orientation: 'portrait',
+        aspectRatio: 3 / 4,
       },
     ],
   },
@@ -169,18 +180,21 @@ export const photographySeries: PhotographySeries[] = [
         alt: 'A braided stream crossing a green meadow below a glaciated peak',
         caption: 'Valley floor, under the snow.',
         orientation: 'portrait',
+        aspectRatio: 3 / 4,
       },
       {
         instagram: 'https://www.instagram.com/p/C0gE11kyGQ7/',
         alt: 'A horse drinking at the edge of a green lake below a snow-streaked cirque',
         caption: 'The lake, and a horse that ignored the view.',
         orientation: 'portrait',
+        aspectRatio: 4 / 5,
       },
       {
         instagram: 'https://www.instagram.com/p/CtWaMObyZwu/',
         alt: 'A snow-covered summit emerging from a bank of cloud above a dark ridge',
         caption: 'Cloud on the summit.',
         orientation: 'portrait',
+        aspectRatio: 4 / 5,
       },
     ],
   },
@@ -202,6 +216,7 @@ export const photographySeries: PhotographySeries[] = [
         alt: 'A Formula One car at speed, sharp against a blurred red barrier',
         caption: 'Panned, at the barrier.',
         orientation: 'portrait',
+        aspectRatio: 4 / 5,
       },
     ],
   },

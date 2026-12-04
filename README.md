@@ -52,6 +52,7 @@ always edited by hand.
      alt: 'Describe the photograph',
      caption: 'Optional caption',
      orientation: 'landscape',
+     aspectRatio: 3 / 2, // optional width/height; keeps the wall steady while loading
    }
    ```
 
@@ -67,6 +68,12 @@ always edited by hand.
 5. If a post is a carousel or the media endpoint fails, set `src` to a local
    image path. When both `instagram` and `src` are set, the Instagram image wins
    and `src` acts as a fallback for your own reference.
+
+`/photography/` lays every photograph out as a masonry wall: hover (or tap, on
+touch screens) shows its caption, clicking opens a fullscreen viewer with
+keyboard navigation, and the floating control at the bottom-left switches
+between masonry and a square grid. The choice is remembered in `localStorage`.
+Each series page reuses the same wall in a fixed masonry layout.
 
 The photographs in the repo are Ming Zhou's own work, linked from his Instagram
 (@ming_zak) and cached under `public/images/photography/instagram/`. If you

@@ -1,4 +1,5 @@
 ---
+import PhotoWall from '@components/photography/PhotoWall.astro';
 import { site } from '@config/site';
 import { imageSource, type PhotographySeries, photographySeries } from '@data/photography';
 import Base from '@layouts/Base.astro';
@@ -20,467 +21,258 @@ interface Props {
 }
 
 const { entry, next } = Astro.props;
+
+const photos = entry.images.map((image) => ({
+  src: imageSource(image),
+  alt: image.alt,
+  caption: image.caption,
+  orientation: image.orientation,
+  aspectRatio: image.aspectRatio,
+  instagram: image.instagram,
+  series: {
+    title: entry.title,
+    year: entry.year,
+    url: `/photography/${entry.slug}/`,
+  },
+}));
 ---
 
 <Base
   title={entry.title}
   description={`${entry.title} — ${entry.summary} Photographic series by ${site.author.name}.`}
-  image={imageSource(entry.images[0])}
+  image={photos[0] ? photos[0].src : undefined}
 >
-  <article class="project">
-    <!-- Hero -->
-    <header class="project-hero">
-      <img
-        src={withBase(imageSource(entry.images[0]))}
-        alt={entry.images[0].alt}
-        decoding="async"
-      />
-      <div class="project-hero-bar">
-        <a href={withBase('/photography/')} class="project-back">
-          <span aria-hidden="true">←</span> All Photography
+  <article class="photo-index">
+    <header class="series-header">
+      <p class="series-crumb">
+        <a href={withBase('/photography/')}>
+          <span class="series-crumb-prompt" aria-hidden="true">&gt;</span> photography
         </a>
-        <span class="project-hero-title">{entry.title} — {entry.year}</span>
-      </div>
+      </p>
+
+      <p class="series-kicker">{entry.discipline}</p>
+      <h1>{entry.title}</h1>
+      <p class="series-summary">{entry.summary}</p>
+      <p class="series-meta">
+        <span>{entry.location}</span>
+        <span class="series-meta-dot" aria-hidden="true">·</span>
+        <span>{entry.images.length} {entry.images.length === 1 ? 'photograph' : 'photographs'}</span
+        >
+        <span class="series-meta-dot" aria-hidden="true">·</span>
+        <span>{entry.year}</span>
+      </p>
     </header>
 
-    <!-- Copy + metadata -->
-    <section class="project-copy">
-      <div class="project-copy-main">
-        <p class="project-kicker">{entry.discipline}</p>
-        <h1>{entry.title}</h1>
-        <p class="project-summary">{entry.summary}</p>
-        {entry.description.map((paragraph) => <p class="project-paragraph">{paragraph}</p>)}
-      </div>
-
-      <dl class="project-meta">
-        <div>
-          <dt>Year</dt>
-          <dd>{entry.year}</dd>
-        </div>
-        <div>
-          <dt>Discipline</dt>
-          <dd>{entry.discipline}</dd>
-        </div>
-        <div>
-          <dt>Location</dt>
-          <dd>{entry.location}</dd>
-        </div>
-        <div>
-          <dt>Instagram</dt>
-          <dd>
-            <a href={site.photography.instagramUrl} target="_blank" rel="noopener noreferrer">
-              {site.photography.instagramHandle} ↗
-            </a>
-          </dd>
-        </div>
-        {
-          entry.creditName && (
-            <div>
-              <dt>Photographs</dt>
-              <dd>
-                <a href={entry.creditUrl} target="_blank" rel="noopener noreferrer">
-                  {entry.creditName} ↗
-                </a>
-              </dd>
-            </div>
-          )
-        }
-      </dl>
-    </section>
-
-    <!-- Photographs -->
-    <section class="project-gallery" aria-label={`Photographs from ${entry.title}`}>
+    <div class="series-copy">
+      {entry.description.map((paragraph) => <p>{paragraph}</p>)}
       {
-        entry.images.map((image, index) => (
-          <figure
-            class:list={[
-              'photo-frame',
-              `photo-frame--${(index % 3) + 1}`,
-              `photo-frame--${image.orientation}`,
-            ]}
-          >
-            <img
-              src={withBase(imageSource(image))}
-              alt={image.alt}
-              loading="lazy"
-              decoding="async"
-              data-zoomable
-              tabindex="0"
-              role="button"
-              aria-label={`Enlarge: ${image.alt}`}
-            />
-            <figcaption>
-              <span class="photo-frame-index">{String(index + 1).padStart(2, '0')}</span>
-              <span>{image.caption ?? image.alt}</span>
-              {image.instagram && (
-                <a
-                  class="photo-frame-instagram"
-                  href={image.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Instagram ↗
-                </a>
-              )}
-            </figcaption>
-          </figure>
-        ))
+        entry.creditName && (
+          <p class="series-credit">
+            Photographs by{' '}
+            <a href={entry.creditUrl} target="_blank" rel="noopener noreferrer">
+              {entry.creditName} ↗
+            </a>
+          </p>
+        )
       }
-    </section>
+    </div>
 
-    <!-- Next series -->
-    <footer class="project-next">
-      <span class="project-next-kicker">Next series</span>
-      <a href={withBase(`/photography/${next.slug}/`)} class="project-next-link">
-        <span>{next.title}</span>
-        <span aria-hidden="true">→</span>
+    <div class="photo-wall-wrap">
+      <PhotoWall
+        photos={photos}
+        label={`Photographs from ${entry.title}`}
+        showSeriesLabel={false}
+        layout="masonry"
+      />
+    </div>
+
+    <footer class="series-footer">
+      <a class="series-next" href={withBase(`/photography/${next.slug}/`)}>
+        <span class="series-next-kicker">Next series</span>
+        <span class="series-next-title">
+          {next.title}
+          <span aria-hidden="true">→</span>
+        </span>
+      </a>
+      <a
+        class="series-instagram"
+        href={site.photography.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {site.photography.instagramHandle} ↗
       </a>
     </footer>
   </article>
 </Base>
 
-<script>
-  import mediumZoom from 'medium-zoom';
-
-  let zoom: ReturnType<typeof mediumZoom> | null = null;
-
-  function initZoom() {
-    zoom?.detach();
-    zoom = null;
-
-    const images = document.querySelectorAll<HTMLImageElement>('[data-zoomable]');
-    if (images.length === 0) return;
-
-    zoom = mediumZoom(images, { background: 'rgba(0,0,0,0.94)', margin: 24 });
-
-    images.forEach((image) => {
-      image.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          image.click();
-        }
-      });
-    });
-  }
-
-  initZoom();
-  document.addEventListener('astro:page-load', initZoom);
-</script>
-
 <style>
-  .project {
-    width: 100%;
+  /* ─── Header ───────────────────────────────────────────────────────────── */
+  .series-header {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 3rem) 1.25rem clamp(1.5rem, 3vw, 2rem);
+    text-align: center;
   }
 
-  /* ─── Hero ─────────────────────────────────────────────────────────────── */
-  .project-hero {
-    position: relative;
-    height: min(82svh, 66rem);
-    margin: 0;
-    overflow: hidden;
-    background-color: #111;
+  .series-crumb {
+    margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+    color: var(--global-text-color-light);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-align: left;
   }
 
-  .project-hero > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .project-hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.42) 0%,
-      rgba(0, 0, 0, 0) 22%,
-      rgba(0, 0, 0, 0) 72%,
-      rgba(0, 0, 0, 0.3) 100%
-    );
-    pointer-events: none;
-  }
-
-  .project-hero-bar {
-    position: absolute;
-    z-index: 1;
-    top: 1rem;
-    left: 1rem;
-    right: 1rem;
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    align-items: center;
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .project-back {
-    color: #fff;
+  .series-crumb a {
+    color: var(--global-text-color-light);
     text-decoration: none;
   }
 
-  .project-back:hover {
-    color: #fff;
-    opacity: 0.7;
-  }
-
-  .project-hero-title {
-    opacity: 0.78;
-    text-align: right;
-  }
-
-  /* ─── Copy ─────────────────────────────────────────────────────────────── */
-  .project-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.4fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: clamp(3.5rem, 8vw, 7rem) 1.25rem clamp(3rem, 7vw, 6rem);
-  }
-
-  .project-kicker {
-    margin: 0 0 1.25rem;
+  .series-crumb a:hover {
     color: var(--global-theme-color);
-    font-size: 0.7rem;
+  }
+
+  .series-crumb-prompt {
+    margin-right: 0.2rem;
+    opacity: 0.55;
+  }
+
+  .series-kicker {
+    margin: 0 0 0.8rem;
+    color: var(--global-theme-color);
+    font-size: 0.66rem;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
-  .project-copy h1 {
-    margin: 0 0 1.5rem;
+  .series-header h1 {
+    margin: 0 0 0.9rem;
     color: var(--global-text-color);
-    font-family: var(--font-condensed);
-    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-size: clamp(2.3rem, 5.5vw, 3.4rem);
     font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.92;
-    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
 
-  .project-summary {
-    max-width: 34rem;
-    margin: 0 0 1.5rem;
-    color: var(--global-text-color);
-    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  .series-summary {
+    max-width: 36rem;
+    margin: 0 auto;
+    color: var(--global-text-color-light);
+    font-size: clamp(1rem, 1.5vw, 1.12rem);
     line-height: 1.6;
   }
 
-  .project-paragraph {
-    max-width: 34rem;
-    margin: 0 0 1rem;
-    color: var(--global-text-color-light);
-    font-size: 0.98rem;
-    line-height: 1.8;
-  }
-
-  .project-meta {
-    align-self: start;
-    margin: 0;
-    border-top: 1px solid var(--global-divider-color);
-  }
-
-  .project-meta > div {
+  .series-meta {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    border-bottom: 1px solid var(--global-divider-color);
-    padding: 0.7rem 0;
-  }
-
-  .project-meta dt {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    justify-content: center;
+    margin: 1.25rem 0 0;
     color: var(--global-text-color-light);
     font-size: 0.66rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
-  .project-meta dd {
-    margin: 0;
-    color: var(--global-text-color);
-    font-size: 0.78rem;
-    text-align: right;
+  .series-meta-dot {
+    opacity: 0.5;
   }
 
-  .project-meta a {
-    color: inherit;
+  /* ─── Copy ─────────────────────────────────────────────────────────────── */
+  .series-copy {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 3vw, 2.25rem) 1.25rem clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .series-copy p {
+    margin: 0 0 1rem;
+    color: var(--global-text-color-light);
+    font-size: 0.92rem;
+    line-height: 1.85;
+  }
+
+  .series-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .series-credit a {
+    color: var(--global-text-color);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .series-credit a:hover {
+    color: var(--global-theme-color);
+  }
+
+  /* ─── Wall ─────────────────────────────────────────────────────────────── */
+  .photo-wall-wrap {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+  }
+
+  /* ─── Footer ───────────────────────────────────────────────────────────── */
+  .series-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: baseline;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    border-top: 1px solid var(--global-divider-color);
+    margin-top: clamp(3.5rem, 7vw, 5.5rem);
+    padding: clamp(1.75rem, 3vw, 2.5rem) 1.25rem clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .series-next {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: var(--global-text-color);
     text-decoration: none;
   }
 
-  .project-meta a:hover {
-    color: var(--global-theme-color);
-  }
-
-  /* ─── Gallery ──────────────────────────────────────────────────────────── */
-  .project-gallery {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1.25rem clamp(4rem, 9vw, 8rem);
-    align-items: start;
-  }
-
-  .photo-frame {
-    margin: 0;
-  }
-
-  .photo-frame--1 {
-    grid-column: 1 / 9;
-  }
-
-  .photo-frame--2 {
-    grid-column: 9 / 13;
-    margin-top: clamp(4rem, 12vw, 12rem);
-  }
-
-  .photo-frame--3 {
-    grid-column: 2 / 8;
-  }
-
-  .photo-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    cursor: zoom-in;
-    background-color: var(--global-card-bg-color);
-  }
-
-  .photo-frame--landscape.photo-frame--1 img,
-  .photo-frame--landscape.photo-frame--3 img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
-  .photo-frame--portrait.photo-frame--1 img,
-  .photo-frame--portrait.photo-frame--3 img {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-  }
-
-  .photo-frame--square.photo-frame--1 img,
-  .photo-frame--square.photo-frame--3 img {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-  }
-
-  .photo-frame--2 img {
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-  }
-
-  .photo-frame--2.photo-frame--square img {
-    aspect-ratio: 1 / 1;
-  }
-
-  .photo-frame figcaption {
-    display: flex;
-    gap: 0.9rem;
-    align-items: baseline;
-    border-top: 1px solid var(--global-divider-color);
-    margin-top: 0.7rem;
-    padding-top: 0.5rem;
+  .series-next-kicker {
     color: var(--global-text-color-light);
-    font-size: 0.72rem;
-    line-height: 1.5;
-  }
-
-  .photo-frame-index {
-    color: var(--global-theme-color);
-    font-size: 0.64rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-  }
-
-  .photo-frame-instagram {
-    margin-left: auto;
-    color: var(--global-text-color);
-    font-size: 0.64rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .photo-frame-instagram:hover {
-    color: var(--global-theme-color);
-  }
-
-  /* ─── Next series ──────────────────────────────────────────────────────── */
-  .project-next {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    border-top: 1px solid var(--global-divider-color);
-    padding: clamp(2rem, 5vw, 3.5rem) 1.25rem clamp(4rem, 9vw, 7rem);
-  }
-
-  .project-next-kicker {
-    display: block;
-    margin-bottom: 0.75rem;
-    color: var(--global-text-color-light);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
-  .project-next-link {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    align-items: baseline;
-    color: var(--global-text-color);
-    font-family: var(--font-condensed);
-    font-size: clamp(2rem, 5vw, 4.25rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    text-decoration: none;
-    text-transform: uppercase;
+  .series-next-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
-  .project-next-link:hover {
+  .series-next:hover .series-next-title {
     color: var(--global-theme-color);
   }
 
-  /* ─── Responsive ───────────────────────────────────────────────────────── */
+  .series-instagram {
+    color: var(--global-text-color-light);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .series-instagram:hover {
+    color: var(--global-theme-color);
+  }
+
   @media (max-width: 767px) {
-    .project-hero {
-      height: min(70svh, 34rem);
-    }
-
-    .project-copy {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-
-    .project-gallery {
-      display: flex;
+    .series-footer {
       flex-direction: column;
-      gap: 2rem;
-    }
-
-    .photo-frame--2 {
-      margin-top: 0;
-    }
-
-    .photo-frame--2 img {
-      aspect-ratio: 4 / 5;
-    }
-
-    .project-next-link {
-      flex-direction: column;
-      gap: 0.35rem;
+      gap: 1.25rem;
     }
   }
 </style>

@@ -1,0 +1,867 @@
+---
+/**
+ * Masonry photo wall with a masonry/square layout toggle and a built-in
+ * fullscreen viewer, modelled on the Astro AntfuStyle theme's /photos page.
+ *
+ * Photos are server-rendered (so the wall works without JavaScript as a plain
+ * grid). The client script measures the container and positions each figure
+ * sequentially in the shortest-reaching column, then re-lays it out on resize
+ * and after images report their natural aspect ratio.
+ */
+
+import type { PhotoOrientation } from '@data/photography';
+import { withBase } from '@utils/base';
+
+interface WallPhoto {
+  /** Image URL, relative to the site root or absolute. */
+  src: string;
+  alt: string;
+  caption?: string;
+  orientation: PhotoOrientation;
+  /** Width / height. Used for the first layout; measured in the browser when omitted. */
+  aspectRatio?: number;
+  /** Instagram post URL, linked from the viewer. */
+  instagram?: string;
+  series: {
+    title: string;
+    year: number;
+    /** Series page URL, relative to the site root. */
+    url: string;
+  };
+}
+
+interface Props {
+  photos: WallPhoto[];
+  /** Accessible label for the gallery region. */
+  label: string;
+  /** Show the series title over each photo (index page) or only the caption (series page). */
+  showSeriesLabel?: boolean;
+  /** Show the floating masonry/square layout toggle. */
+  showLayoutToggle?: boolean;
+  /** Pin the initial layout, ignoring the visitor's stored preference. */
+  layout?: 'masonry' | 'square';
+}
+
+const { photos, label, showSeriesLabel = true, showLayoutToggle = false, layout } = Astro.props;
+
+const fallbackAspect: Record<PhotoOrientation, number> = {
+  portrait: 4 / 5,
+  landscape: 3 / 2,
+  square: 1,
+};
+---
+
+<section class="photo-wall" data-photo-wall data-layout-forced={layout} aria-label={label}>
+  <div class="photo-container">
+    {
+      photos.map((photo) => {
+        const aspect = photo.aspectRatio ?? fallbackAspect[photo.orientation];
+        return (
+          <figure
+            class="photo-figure"
+            data-src={withBase(photo.src)}
+            data-alt={photo.alt}
+            data-caption={photo.caption ?? ''}
+            data-series-title={photo.series.title}
+            data-series-year={photo.series.year}
+            data-series-url={withBase(photo.series.url)}
+            data-instagram={photo.instagram ?? ''}
+            data-aspect={aspect}
+            style={`--photo-aspect:${aspect}`}
+            role="button"
+            tabindex="0"
+            aria-label={`Open photograph: ${photo.caption ?? photo.alt}`}
+          >
+            <img src={withBase(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
+            <figcaption aria-hidden="true">
+              {showSeriesLabel && (
+                <span class="photo-figure-series">
+                  {photo.series.title} · {photo.series.year}
+                </span>
+              )}
+              <span class="photo-figure-caption">{photo.caption ?? photo.alt}</span>
+            </figcaption>
+          </figure>
+        );
+      })
+    }
+  </div>
+
+  {
+    showLayoutToggle && (
+      <button
+        class="photo-layout-toggle"
+        type="button"
+        data-layout-toggle
+        aria-label="Switch photo layout"
+        aria-pressed="false"
+      >
+        <svg
+          class="photo-layout-icon photo-layout-icon--masonry"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="5" height="10" rx="1" />
+          <rect x="9.5" y="3" width="5" height="6" rx="1" />
+          <rect x="16" y="3" width="5" height="9" rx="1" />
+          <rect x="3" y="15" width="5" height="6" rx="1" />
+          <rect x="9.5" y="11" width="5" height="10" rx="1" />
+          <rect x="16" y="14" width="5" height="7" rx="1" />
+        </svg>
+        <svg
+          class="photo-layout-icon photo-layout-icon--square"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="8" height="8" rx="1" />
+          <rect x="13" y="3" width="8" height="8" rx="1" />
+          <rect x="3" y="13" width="8" height="8" rx="1" />
+          <rect x="13" y="13" width="8" height="8" rx="1" />
+        </svg>
+      </button>
+    )
+  }
+
+  <div class="photo-viewer" data-photo-viewer hidden>
+    <div class="photo-viewer-backdrop" data-viewer-close></div>
+
+    <div
+      class="photo-viewer-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photograph viewer"
+      tabindex="-1"
+    >
+      <div class="photo-viewer-top">
+        <span class="photo-viewer-counter" data-viewer-counter></span>
+        <button
+          class="photo-viewer-button photo-viewer-close"
+          type="button"
+          data-viewer-close
+          aria-label="Close viewer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <button
+        class="photo-viewer-button photo-viewer-nav photo-viewer-prev"
+        type="button"
+        data-viewer-prev
+        aria-label="Previous photograph"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+
+      <img class="photo-viewer-image" data-viewer-image alt="" decoding="async" />
+
+      <button
+        class="photo-viewer-button photo-viewer-nav photo-viewer-next"
+        type="button"
+        data-viewer-next
+        aria-label="Next photograph"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+
+      <div class="photo-viewer-caption">
+        <p class="photo-viewer-caption-text" data-viewer-caption></p>
+        <p class="photo-viewer-caption-meta">
+          <span data-viewer-series></span>
+          <a data-viewer-series-link>View series</a>
+          <a data-viewer-instagram target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const GAP = 16;
+  const MIN_PHOTO_WIDTH = 240;
+  const MAX_PHOTO_WIDTH = 1000;
+  const STORAGE_KEY = 'photo-layout';
+
+  type Layout = 'masonry' | 'square';
+
+  let observers: ResizeObserver[] = [];
+  let viewerClosers: Array<() => void> = [];
+  let cleanupRegistered = false;
+
+  function preferredLayout(): Layout {
+    return localStorage.getItem(STORAGE_KEY) === 'square' ? 'square' : 'masonry';
+  }
+
+  function setupWall(wall: HTMLElement) {
+    const container = wall.querySelector<HTMLElement>('.photo-container');
+    if (!container) return;
+
+    const figures = Array.from(container.querySelectorAll<HTMLElement>('.photo-figure'));
+    if (figures.length === 0) return;
+
+    const toggle = wall.querySelector<HTMLButtonElement>('[data-layout-toggle]');
+    const viewer = wall.querySelector<HTMLElement>('[data-photo-viewer]');
+
+    const forcedLayout =
+      wall.dataset.layoutForced === 'masonry' || wall.dataset.layoutForced === 'square'
+        ? (wall.dataset.layoutForced as Layout)
+        : null;
+
+    let layout: Layout = forcedLayout ?? preferredLayout();
+    let frame = 0;
+
+    const layoutMasonry = () => {
+      const width = container.clientWidth;
+      const columns = Math.max(1, Math.min(Math.floor(width / MIN_PHOTO_WIDTH), figures.length));
+      const photoWidth = Math.min((width - GAP * (columns - 1)) / columns, MAX_PHOTO_WIDTH);
+      const heights = new Array<number>(columns).fill(0);
+      const usedWidth = columns * photoWidth + GAP * (columns - 1);
+      const offsetX = (width - usedWidth) / 2;
+
+      figures.forEach((figure, index) => {
+        const ratio = Number(figure.dataset.aspect) || 1;
+        const column = index % columns;
+        const top = heights[column];
+        const height = photoWidth / ratio;
+
+        figure.style.setProperty('--photo-left', `${offsetX + column * (photoWidth + GAP)}px`);
+        figure.style.setProperty('--photo-top', `${top}px`);
+        figure.style.setProperty('--photo-width', `${photoWidth}px`);
+        figure.style.setProperty('--photo-height', `${height}px`);
+
+        heights[column] = top + height + GAP;
+      });
+
+      container.style.height = `${Math.max(0, Math.max(...heights) - GAP)}px`;
+    };
+
+    const scheduleLayout = () => {
+      if (layout !== 'masonry' || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        layoutMasonry();
+      });
+    };
+
+    const setLayout = (next: Layout) => {
+      layout = next;
+
+      if (next === 'masonry') {
+        wall.dataset.layout = 'masonry';
+        layoutMasonry();
+      } else {
+        wall.dataset.layout = 'square';
+        container.style.removeProperty('height');
+      }
+
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', String(next === 'square'));
+        toggle.setAttribute(
+          'aria-label',
+          next === 'masonry' ? 'Switch to square grid' : 'Switch to masonry layout',
+        );
+      }
+    };
+
+    // Measure the real aspect ratio once each image loads; the data value is
+    // only an estimate for photos without an explicit aspectRatio.
+    figures.forEach((figure) => {
+      const image = figure.querySelector('img');
+      if (!image) return;
+
+      const applyRatio = () => {
+        if (!image.naturalWidth || !image.naturalHeight) return;
+        const ratio = image.naturalWidth / image.naturalHeight;
+        const current = Number(figure.dataset.aspect) || 0;
+        if (Math.abs(ratio - current) < 0.01) return;
+
+        figure.dataset.aspect = String(ratio);
+        figure.style.setProperty('--photo-aspect', String(ratio));
+        scheduleLayout();
+      };
+
+      if (image.complete) applyRatio();
+      else image.addEventListener('load', applyRatio, { once: true });
+    });
+
+    // Reflow only when the wall's available width actually changes.
+    let lastWidth = wall.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (layout !== 'masonry' || wall.clientWidth === lastWidth) return;
+      lastWidth = wall.clientWidth;
+      scheduleLayout();
+    });
+    observer.observe(wall);
+    observers.push(observer);
+
+    toggle?.addEventListener('click', () => {
+      const next: Layout = layout === 'masonry' ? 'square' : 'masonry';
+      localStorage.setItem(STORAGE_KEY, next);
+      setLayout(next);
+    });
+
+    setLayout(layout);
+
+    // ── Fullscreen viewer ──────────────────────────────────────────────────
+    if (viewer) {
+      const image = viewer.querySelector<HTMLImageElement>('[data-viewer-image]');
+      const caption = viewer.querySelector<HTMLElement>('[data-viewer-caption]');
+      const series = viewer.querySelector<HTMLElement>('[data-viewer-series]');
+      const seriesLink = viewer.querySelector<HTMLAnchorElement>('[data-viewer-series-link]');
+      const instagramLink = viewer.querySelector<HTMLAnchorElement>('[data-viewer-instagram]');
+      const counter = viewer.querySelector<HTMLElement>('[data-viewer-counter]');
+      const prev = viewer.querySelector<HTMLButtonElement>('[data-viewer-prev]');
+      const next = viewer.querySelector<HTMLButtonElement>('[data-viewer-next]');
+      const closeButtons = Array.from(viewer.querySelectorAll<HTMLElement>('[data-viewer-close]'));
+      const dialog = viewer.querySelector<HTMLElement>('.photo-viewer-dialog');
+
+      let openIndex = -1;
+      let closeTimer = 0;
+      let focusBefore: HTMLElement | null = null;
+      let previousOverflow = '';
+      let isOpen = false;
+
+      const preloadNeighbors = () => {
+        if (figures.length < 2) return;
+        [-1, 1].forEach((offset) => {
+          const neighbor = figures[(openIndex + offset + figures.length) % figures.length];
+          const src = neighbor?.dataset.src;
+          if (src) new Image().src = src;
+        });
+      };
+
+      const show = (index: number) => {
+        openIndex = (index + figures.length) % figures.length;
+        const data = figures[openIndex].dataset;
+
+        if (image) {
+          image.src = data.src ?? '';
+          image.alt = data.alt ?? '';
+        }
+        if (caption) caption.textContent = data.caption || data.alt || '';
+        if (series) {
+          series.textContent = data.seriesTitle ? `${data.seriesTitle} · ${data.seriesYear}` : '';
+        }
+        if (seriesLink) seriesLink.href = data.seriesUrl || '#';
+        if (instagramLink) {
+          instagramLink.hidden = !data.instagram;
+          if (data.instagram) instagramLink.href = data.instagram;
+        }
+        if (counter) {
+          counter.textContent = `${String(openIndex + 1).padStart(2, '0')} / ${String(figures.length).padStart(2, '0')}`;
+        }
+
+        const multiple = figures.length > 1;
+        if (prev) prev.hidden = !multiple;
+        if (next) next.hidden = !multiple;
+
+        preloadNeighbors();
+      };
+
+      const focusables = () =>
+        Array.from(
+          viewer.querySelectorAll<HTMLElement>('button:not([hidden]), a[href]:not([hidden])'),
+        ).filter((element) => element.offsetParent !== null);
+
+      const trapFocus = (event: KeyboardEvent) => {
+        const items = focusables();
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      };
+
+      const onKeydown = (event: KeyboardEvent) => {
+        if (!isOpen) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close();
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          show(openIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          show(openIndex + 1);
+        } else if (event.key === 'Tab') {
+          trapFocus(event);
+        }
+      };
+
+      const open = (index: number, trigger: HTMLElement) => {
+        if (!image) return;
+        isOpen = true;
+        focusBefore = trigger;
+        window.clearTimeout(closeTimer);
+        show(index);
+        viewer.hidden = false;
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', onKeydown);
+        requestAnimationFrame(() => viewer.classList.add('is-open'));
+        dialog?.focus({ preventScroll: true });
+      };
+
+      function close() {
+        if (!isOpen) return;
+        isOpen = false;
+        viewer?.classList.remove('is-open');
+        document.removeEventListener('keydown', onKeydown);
+        document.body.style.overflow = previousOverflow;
+        closeTimer = window.setTimeout(() => {
+          viewer?.setAttribute('hidden', '');
+          image?.removeAttribute('src');
+        }, 260);
+        focusBefore?.focus({ preventScroll: true });
+        focusBefore = null;
+      }
+
+      container.addEventListener('click', (event) => {
+        const figure = (event.target as HTMLElement).closest<HTMLElement>('.photo-figure');
+        if (!figure) return;
+        open(figures.indexOf(figure), figure);
+      });
+
+      container.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const figure = (event.target as HTMLElement).closest<HTMLElement>('.photo-figure');
+        if (!figure) return;
+        event.preventDefault();
+        open(figures.indexOf(figure), figure);
+      });
+
+      closeButtons.forEach((button) => button.addEventListener('click', close));
+      prev?.addEventListener('click', () => show(openIndex - 1));
+      next?.addEventListener('click', () => show(openIndex + 1));
+
+      viewerClosers.push(close);
+    }
+  }
+
+  function init() {
+    document.querySelectorAll<HTMLElement>('[data-photo-wall]').forEach((wall) => {
+      if (wall.dataset.ready === 'true') return;
+      wall.dataset.ready = 'true';
+      setupWall(wall);
+    });
+  }
+
+  function cleanup() {
+    observers.forEach((observer) => observer.disconnect());
+    observers = [];
+    viewerClosers.forEach((close) => close());
+    viewerClosers = [];
+  }
+
+  init();
+  document.addEventListener('astro:page-load', init);
+  if (!cleanupRegistered) {
+    cleanupRegistered = true;
+    document.addEventListener('astro:before-swap', cleanup);
+  }
+</script>
+
+<style>
+  /* ─── Wall (no-JS fallback: a plain responsive grid) ───────────────────── */
+  .photo-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    transition: height 0.2s ease;
+  }
+
+  .photo-figure {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background-color: var(--global-card-bg-color);
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .photo-figure:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  .photo-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--photo-aspect, 1);
+    object-fit: cover;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .photo-figure:hover img,
+  .photo-figure:focus-visible img {
+    transform: scale(1.05);
+  }
+
+  .photo-figure figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 2.5rem 0.8rem 0.75rem;
+    color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+    font-size: 0.85rem;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+    pointer-events: none;
+  }
+
+  .photo-figure:hover figcaption,
+  .photo-figure:focus-visible figcaption {
+    opacity: 1;
+    transform: none;
+  }
+
+  .photo-figure-series {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  @media (hover: none) {
+    .photo-figure figcaption {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ─── Masonry layout ───────────────────────────────────────────────────── */
+  .photo-wall[data-layout='masonry'] .photo-container {
+    position: relative;
+    display: block;
+  }
+
+  .photo-wall[data-layout='masonry'] .photo-figure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--photo-width, 240px);
+    height: var(--photo-height, 300px);
+    transform: translate(var(--photo-left, 0), var(--photo-top, 0));
+  }
+
+  .photo-wall[data-layout='masonry'] .photo-figure img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* ─── Square grid layout ───────────────────────────────────────────────── */
+  .photo-wall[data-layout='square'] .photo-figure {
+    aspect-ratio: 1;
+  }
+
+  .photo-wall[data-layout='square'] .photo-figure img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  /* ─── Layout toggle ────────────────────────────────────────────────────── */
+  .photo-layout-toggle {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 1.25rem;
+    z-index: 30;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    color: var(--global-text-color);
+    background: var(--global-bg-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    opacity: 0.55;
+    cursor: pointer;
+    transition:
+      opacity 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .photo-wall[data-ready='true'] .photo-layout-toggle {
+    display: inline-flex;
+  }
+
+  .photo-layout-toggle:hover,
+  .photo-layout-toggle:focus-visible {
+    opacity: 1;
+  }
+
+  .photo-layout-toggle svg {
+    display: none;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .photo-wall[data-layout='masonry'] .photo-layout-icon--masonry,
+  .photo-wall[data-layout='square'] .photo-layout-icon--square {
+    display: block;
+  }
+
+  @media (max-width: 767px) {
+    .photo-layout-toggle {
+      opacity: 0.75;
+    }
+  }
+
+  /* ─── Viewer ───────────────────────────────────────────────────────────── */
+  .photo-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    color: #fff;
+  }
+
+  .photo-viewer[hidden] {
+    display: none;
+  }
+
+  .photo-viewer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 12, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    transition: opacity 0.26s ease;
+  }
+
+  .photo-viewer.is-open .photo-viewer-backdrop {
+    opacity: 1;
+  }
+
+  .photo-viewer-dialog {
+    position: absolute;
+    inset: 0;
+    outline: none;
+  }
+
+  .photo-viewer-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: calc(100vw - 8rem);
+    max-height: calc(100vh - 11rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 3px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.985);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .photo-viewer.is-open .photo-viewer-image {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .photo-viewer-top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.4rem;
+  }
+
+  .photo-viewer-counter {
+    color: rgba(255, 255, 255, 0.6);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .photo-viewer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .photo-viewer-button:hover,
+  .photo-viewer-button:focus-visible {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .photo-viewer-button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .photo-viewer-close {
+    background: transparent;
+    opacity: 0.75;
+  }
+
+  .photo-viewer-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .photo-viewer-nav[hidden] {
+    display: none;
+  }
+
+  .photo-viewer-prev {
+    left: 1rem;
+  }
+
+  .photo-viewer-next {
+    right: 1rem;
+  }
+
+  .photo-viewer-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    padding: 3rem 5.5rem 1.5rem;
+    background: linear-gradient(to top, rgba(10, 10, 12, 0.8), rgba(10, 10, 12, 0));
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .photo-viewer-caption-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .photo-viewer-caption-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    justify-content: center;
+    margin: 0.4rem 0 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+  }
+
+  .photo-viewer-caption-meta a {
+    color: rgba(255, 255, 255, 0.85);
+    pointer-events: auto;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .photo-viewer-caption-meta a:hover {
+    color: #fff;
+  }
+
+  .photo-viewer-caption-meta a[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .photo-viewer-image {
+      max-width: calc(100vw - 3rem);
+      max-height: calc(100vh - 13rem);
+    }
+
+    .photo-viewer-nav {
+      top: auto;
+      bottom: 4.4rem;
+      transform: none;
+    }
+
+    .photo-viewer-prev {
+      left: calc(50% - 3.1rem);
+    }
+
+    .photo-viewer-next {
+      right: calc(50% - 3.1rem);
+    }
+
+    .photo-viewer-caption {
+      padding: 2.5rem 1.25rem 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-container,
+    .photo-figure img,
+    .photo-figure figcaption,
+    .photo-viewer-backdrop,
+    .photo-viewer-image,
+    .photo-viewer-button {
+      transition: none;
+    }
+  }
+</style>
