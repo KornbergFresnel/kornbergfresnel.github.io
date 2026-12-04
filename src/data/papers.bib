@@ -88,6 +88,20 @@
   bibtex_show = {true}
 }
 
+@inproceedings{hong2019gaex,
+  abbr        = {DAI},
+  title       = {Generative Adversarial Exploration for Reinforcement Learning},
+  author      = {Weijun Hong and Menghui Zhu and Minghuan Liu and Weinan Zhang and Ming Zhou and Yong Yu and Peng Sun},
+  booktitle   = {Proceedings of the First International Conference on Distributed Artificial Intelligence},
+  pages       = {1--10},
+  year        = {2019},
+  doi         = {10.1145/3356464.3357706},
+  arxiv       = {2201.11685},
+  preview     = {gaex.png},
+  abstract    = {Exploration is crucial for training the optimal reinforcement learning (RL) policy, where the key is to discriminate whether a state visiting is novel. Most previous work focuses on designing heuristic rules or distance metrics to check whether a state is novel without considering such a discrimination process that can be learned. In this paper, we propose a novel method called generative adversarial exploration (GAEX) to encourage exploration in RL via introducing an intrinsic reward output from a generative adversarial network, where the generator provides fake samples of states that help discriminator identify those less frequently visited states. Thus the agent is encouraged to visit those states which the discriminator is less confident to judge as visited. GAEX is easy to implement and of high training efficiency. In our experiments, we apply GAEX into DQN and the DQN-GAEX algorithm achieves convincing performance on challenging exploration problems, including the game Venture, Montezuma's Revenge and Super Mario Bros, without further fine-tuning on complicate learning algorithms. To our knowledge, this is the first work to employ GAN in RL exploration problems.},
+  bibtex_show = {true}
+}
+
 % ─── 2020 ────────────────────────────────────────────────────────────────────
 
 @inproceedings{liu2020codail,
@@ -263,5 +277,76 @@
   preview     = {dygro.png},
   abstract    = {Recent progress in Reinforcement Learning (RL) provides a principled approach to optimizing Vision-Language-Action (VLA) models, facilitating a shift from trajectory imitation to active learning in the task environment. Despite improvements in control precision, most RL optimizers remain task-specific, which reduces VLA models from generalist controllers to policies that overfit to a narrow set of tasks. In this study, we conduct an in-depth analysis of this phenomenon and highlight the importance of cross-task feature representations for improving the generalizability of VLA models. Motivated by this finding, we introduce DyGRO-VLA, a two-stage optimization framework that 1) effectively captures cross-task latent representations based on information-theoretic principles, and 2) dynamically refines policy optimization via a mixture-of-RL-residuals. DyGRO-VLA enables the RL optimizer to exploit task-relevant latent information while strategically mitigating adverse interference on the learned representations throughout the optimization process. We evaluate our approach on LIBERO, RoboTwin2 benchmarks, and further validate it on real world, demonstrating consistent improvements over strong baselines under multi-task training and distribution shift.},
   selected    = {true},
+  bibtex_show = {true}
+}
+
+@inproceedings{zhang2026vlac,
+  abbr        = {ICML},
+  title       = {A Generalist Pair-wise Progress Critic Model for Vision-Language-Action Robots},
+  author      = {Qi Zhang and Shaopeng Zhai and Shengzhe Zhang and Litao Liu and Tianyi Zhang and Fuxian Huang and Ming Zhou},
+  booktitle   = {International Conference on Machine Learning (ICML)},
+  pages       = {160301--160316},
+  year        = {2026},
+  html        = {https://proceedings.mlr.press/v306/zhang26if.html},
+  pdf         = {https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26if/zhang26if.pdf},
+  code        = {https://github.com/Sage-PhysicalAI/VLAC},
+  preview     = {vlac.png},
+  abstract    = {Recent advances in Vision-Language-Action (VLA) models have significantly improved robotic perception and manipulation capabilities, but still struggling to adapt in dynamic, open-ended real-world environments due to a lack of reliable task progress feedback and improvement mechanisms. To address these challenges, we propose a generalist Vision Language Action-Critic model, VLAC, which can integrate both human and robot data, and unify action policy and task progress critic within a single autoregressive architecture. Specifically, we propose a scalable and generalizable pair-wise progress understanding approach that can predict the delta of task progress between two steps in a trajectory and generate correct actions to complete the task. Then, we trained the model on large-scale, multi-source human, robot, and general vision-language data for a generalist. Furthermore, we deploy reinforcement learning where VLAC can autonomously evaluate task progress to provide intrinsic rewards. Extensive evaluations demonstrate that our model generalizes effectively across diverse tasks and environments, leveraging its pair-wise progress understanding to provide reliable dense rewards, robust action generation, and significant improvements in real-world reinforcement learning.},
+  bibtex_show = {true}
+}
+
+@article{chen2026worldmodels,
+  abbr        = {arXiv},
+  title       = {A Definition and Roadmap for World Models},
+  author      = {Xinyuan Chen and Haoyu Guo and Shi Guo and Bingqi Jiang and Chunhua Shen and Xing Shen and Tianfan Xue and Yufei Xue and Mulin Yu and Weinan Zhang and Bin Zhao and Bowen Zhou and Ming Zhou},
+  journal     = {arXiv preprint arXiv:2607.06401},
+  year        = {2026},
+  arxiv       = {2607.06401},
+  html        = {https://arxiv.org/abs/2607.06401},
+  preview     = {worldmodels.png},
+  abstract    = {World models — internal simulators that learn the structure and dynamics of an environment — have become one of the most actively debated concepts in AI. From model-based reinforcement learning and video generation to embodied robotics and ultimately, physical AI, researchers across AI subfields are building systems that they call "world models", yet there is no consensus on what a world model fundamentally is, what it should predict, or how it should be built. This perspective article provides a scientific definition of world models, discussions of their key technical aspects, and a staged roadmap for developing effective world models.},
+  bibtex_show = {true}
+}
+
+@article{zeng2026scalebfm,
+  abbr        = {arXiv},
+  title       = {Scaling Behavior Foundation Model for Humanoid Robots},
+  author      = {Weishuai Zeng and Kangning Yin and Xiaojie Niu and Shunlin Lu and Weixiang Zhong and Jiahe Chen and Feiyu Jia and Xiao Chen and Zirui Wang and Furui Xu and Ming Zhou and Kailin Li and Weinan Zhang and He Wang and Li Yi and Dahua Lin and Jiangmiao Pang and Jingbo Wang},
+  journal     = {arXiv preprint arXiv:2607.15163},
+  year        = {2026},
+  arxiv       = {2607.15163},
+  html        = {https://arxiv.org/abs/2607.15163},
+  code        = {https://github.com/zengweishuai/ScaleBFM},
+  website     = {https://scalebfm.github.io/},
+  preview     = {scalebfm.jpg},
+  abstract    = {Humanoid control requires natural whole-body coordination, precise real-time responses to control signals, and robust generalization across diverse environmental contexts, making it a cornerstone for generalist embodied agents. Behavior Foundation Models (BFMs) have recently emerged as a promising solution to address these challenges by leveraging large-scale behavioral data to achieve superior expressiveness, versatility and generalization. However, despite growing interest in scaling BFMs to further improve their capabilities, it remains unclear how key factors, including the learning paradigm, behavioral data and model architecture should be coordinated to enable effective scaling. In this work, we revisit the scaling recipe for BFMs and demonstrate that substantial performance gains can be achieved through the coordination of three core components: 1) the learning paradigm of motion tracking that reformulates diverse humanoid control problems as the reproduction of integrated whole-body behaviors in the global frame; 2) the strategic synergy between on-policy rollout quantity and reference motion diversity; and 3) the expressive and scalable model architecture termed Humanoid Transformer that facilitates the natural emergence of structured behavioral representations. Through extensive experiments in both simulation and real-world deployment, we demonstrate that our approach yields significant improvements in control fidelity and task generalization, reducing Mean Per-Keypoint Position Error (MPKPE) on the test set by over 10 percent in local mode and 82 percent in global mode compared with existing humanoid controllers. These results establish BFM as a principled and effective foundation for scalable and general-purpose humanoid control.},
+  bibtex_show = {true}
+}
+
+@article{cai2026internw0,
+  abbr        = {arXiv},
+  title       = {InternW0: A Foundational Physical World Model for Efficient Real-World Interactions},
+  author      = {Jisong Cai and Yao Mu and Ganlin Yang and Zhe Cao and Zhangzheng Tu and Xing Gao and Kailin Li and Xinyu Zhan and Lixin Yang and Yangkun Zhu and Haoxiang Ma and Ming Zhou and Qiaojun Yu and Yufei Xue and Liqun He and Yifei Yao and Yifan Zhu and Long Ling and Bingqi Jiang and Haoyu Guo and Xueyue Zhu and Bowen Zhou and Bin Zhao and Tianfan Xue and Chunhua Shen and Weinan Zhang},
+  journal     = {arXiv preprint arXiv:2609.27656},
+  year        = {2026},
+  arxiv       = {2609.27656},
+  html        = {https://arxiv.org/abs/2609.27656},
+  website     = {https://sage-physicalai.github.io/internw0/},
+  preview     = {internw0.png},
+  abstract    = {Physical intelligence requires more than predicting how the world may evolve: predictions must remain actionable as the world continues to change. We introduce InternW0, the first instantiation of the InternW physical world model series from Shanghai AI Laboratory, built around omnimodal interfaces, asynchronous multi-frequency processing, and local physical modeling under partial observations and external influences. InternW0 jointly learns future visual dynamics and continuous robot control through an asymmetric video–action architecture with flow matching. A high-capacity video expert provides longer-horizon predictive context, while a lightweight action expert operates at a faster timescale. Instead of regenerating the future for every action update, InternW0 reuses layerwise K/V and adapts it to newly observed states through observation-conditioned context routing. Domain-specific interfaces and soft prompts support heterogeneous embodiments, while contact-aware post-training incorporates force and tactile signals for contact-rich manipulation. We train InternW0 on approximately 7,200 hours of heterogeneous robot and egocentric data, including EgoLab, a 275-hour real-laboratory egocentric dataset. Evaluation spans simulation benchmarks and real-world scientific tasks, including a 15-stage metal–organic framework synthesis workflow and 5-stage contact- and force-aware dexterous manipulation for general-purpose quantitative pipetting. These results advance scalable, asynchronous, and science-native physical world models for universal and efficient real-world interactions.},
+  bibtex_show = {true}
+}
+
+@article{miao2026internw0delta,
+  abbr        = {arXiv},
+  title       = {InternW0-Δ: A World Action Model Bridging Predictive Dynamics and Actions with 20K+ Hours of Open Data},
+  author      = {Xingyu Miao and Zizun Li and Baole Fang and Kaiwen Song and Tenghui Wang and Hanxue Zhang and Yating Wang and Xudong Li and Yuping He and Xueyuan Wei and Chao Gao and Xijie Yang and Yingxiang Xu and Kerui Ren and Wenqi Guo and Jianjun Zhou and Xinzhe Wang and Weiguang Zhao and Ni Yang and Zetao Cai and Yufei Xue and Hengjie Li and Zeyu He and Yuanzhen Zhou and Rong Fu and Jianyang Zhang and Siwei Cui and Fuxian Huang and Yunsong Zhou and Xing Gao and Yifei Yao and Qiaojun Yu and Kailin Li and Ming Zhou and Mu Huang and Xinyue Li and Wenze Cui and Bingqi Jiang and Xueyue Zhu and Junting Dong and Haoyu Guo and Tao Lu and Mulin Yu and Bowen Zhou and Bin Zhao and Tianfan Xue and Weinan Zhang and Chunhua Shen},
+  journal     = {arXiv preprint arXiv:2609.31394},
+  year        = {2026},
+  arxiv       = {2609.31394},
+  html        = {https://arxiv.org/abs/2609.31394},
+  website     = {https://sage-physicalai.github.io/InternW0-Delta/},
+  preview     = {internw0delta.png},
+  abstract    = {World Action Models (WAMs) jointly model visual dynamics and action generation for generalist robot manipulation. A central challenge is to integrate priors from large-scale pretrained models—including visual dynamics, scene semantics, geometry, and motion—into a unified framework for robot action generation. We introduce InternW0-Δ, a unified WAM pretrained on a heterogeneous corpus that outperforms prior methods across simulation benchmarks and real-robot platforms. InternW0-Δ combines pretrained visual dynamics, scene-level semantics, 4D geometric and motion priors, and action generation within a Mixture-of-Transformers (MoT) framework. A pretrained video expert and an action expert interact under semantic guidance from a frozen VLM, while a pretrained 4D foundation model injects geometric and motion priors through training-only distillation. We further introduce Causal Imprint, which learns future-relevant scene changes from training-only future supervision and provides predictive representations directly to the action expert without future-video rollout at inference. For large-scale joint training, we construct a heterogeneous corpus of robot demonstrations, UMI data, egocentric human demonstrations, and Ego2Robot data, curated and aligned under a common state-action representation. The resulting corpus contains over 20K hours of processed training data, to our knowledge the largest open-source corpus of its kind. We pretrain InternW0-Δ on this corpus and demonstrate strong performance across simulation benchmarks and real-robot platforms.},
   bibtex_show = {true}
 }
