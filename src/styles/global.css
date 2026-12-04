@@ -1180,6 +1180,436 @@
   }
 }
 
+/* ─── Blog article typography (AntfuStyle-inspired) ──────────────────────── */
+/*
+ * The blog post body follows the Astro AntfuStyle theme's prose system:
+ * a 65ch reading column, soft body text, large tight headings, neutral
+ * border-bottom links, serif emphasis, restrained quotes and rules, and
+ * borderless tables. Scoped to #post-content so other .prose pages
+ * (about, projects, services) keep their existing treatment.
+ */
+
+.post-page .breadcrumb-nav {
+  margin-bottom: 2rem;
+}
+
+.post-page .breadcrumb-link {
+  gap: 0.2rem;
+  color: var(--global-text-color-light);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.post-page .breadcrumb-link:hover {
+  color: var(--global-theme-color);
+  opacity: 1;
+}
+
+.post-page article {
+  max-width: 65ch;
+  margin-inline: auto;
+}
+
+.post-page .post-header {
+  margin-bottom: 2.5rem;
+}
+
+.post-page h1.post-title {
+  margin: 0 0 0.55rem;
+  color: var(--global-text-color);
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+}
+
+.post-page .post-lastmod {
+  margin: 0.35rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.76rem;
+  opacity: 0.8;
+}
+
+#post-content {
+  --post-fg: color-mix(in srgb, var(--global-text-color) 82%, var(--global-bg-color));
+  --post-fg-deep: var(--global-text-color);
+  --post-muted: color-mix(in srgb, var(--global-text-color) 55%, var(--global-bg-color));
+  --post-link-rule: color-mix(in srgb, var(--global-text-color) 22%, transparent);
+  --post-row-rule: color-mix(in srgb, var(--global-text-color) 12%, transparent);
+
+  color: var(--post-fg);
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+#post-content > :first-child {
+  margin-top: 0;
+}
+
+#post-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Text ──────────────────────────────────────────────────────────────── */
+
+#post-content p {
+  margin: 1.25em 0;
+}
+
+#post-content strong,
+#post-content b {
+  color: var(--post-fg-deep);
+  font-weight: 700;
+}
+
+#post-content em {
+  color: var(--post-fg-deep);
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  font-size: 1.05em;
+}
+
+#post-content a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--post-link-rule);
+  transition: border-color 0.2s ease;
+}
+
+#post-content a:hover {
+  color: inherit;
+  border-bottom-color: var(--post-fg);
+}
+
+#post-content a:has(> img) {
+  border-bottom: 0;
+}
+
+#post-content mark {
+  background-color: color-mix(in srgb, var(--global-theme-color) 18%, transparent);
+  color: inherit;
+  padding: 0.08em 0.22em;
+  border-radius: 0.2em;
+}
+
+/* ── Headings ──────────────────────────────────────────────────────────── */
+
+#post-content h1,
+#post-content h2,
+#post-content h3,
+#post-content h4,
+#post-content h5,
+#post-content h6 {
+  color: var(--post-fg-deep);
+  font-family: var(--font-sans);
+}
+
+#post-content h1 {
+  margin: 2em 0 1em;
+  font-size: 2.25em;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+#post-content h2 {
+  margin: 2em 0 1em;
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1.33;
+}
+
+#post-content h3 {
+  margin: 1.6em 0 0.6em;
+  font-size: 1.4em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+#post-content h4 {
+  margin: 1.5em 0 0.5em;
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#post-content h5 {
+  margin: 1.5em 0 0.5em;
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#post-content h6 {
+  margin: 1.5em 0 0.5em;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#post-content :is(h2, h3, h4, h5, h6) + * {
+  margin-top: 0;
+}
+
+#post-content .header-anchor {
+  float: left;
+  margin-left: -0.9em;
+  color: var(--post-muted);
+  border-bottom: 0;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#post-content :is(h2, h3, h4):hover > .header-anchor,
+#post-content .header-anchor:focus-visible {
+  opacity: 0.55;
+}
+
+/* ── Lists ─────────────────────────────────────────────────────────────── */
+
+#post-content ul:not(.as-tabs-nav),
+#post-content ol:not(.as-tabs-nav) {
+  margin: 1.25em 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+#post-content li > ul,
+#post-content li > ol {
+  margin: 0.75em 0;
+}
+
+#post-content li {
+  margin: 0.5em 0;
+}
+
+#post-content ul:not(.as-tabs-nav) > li,
+#post-content ol:not(.as-tabs-nav) > li {
+  position: relative;
+  padding-left: 1.75em;
+}
+
+#post-content ul:not(.as-tabs-nav) > li::before {
+  content: '';
+  position: absolute;
+  top: 0.7em;
+  left: 0.25em;
+  width: 0.375em;
+  height: 0.375em;
+  border-radius: 50%;
+  background-color: var(--post-muted);
+}
+
+#post-content ol:not(.as-tabs-nav) > li::before {
+  content: counter(list-item) '.';
+  position: absolute;
+  left: 0;
+  color: var(--post-muted);
+  font-weight: 400;
+}
+
+#post-content li > p {
+  margin: 0.75em 0;
+}
+
+#post-content li:has(> input[type='checkbox']) {
+  padding-left: 0;
+}
+
+#post-content li:has(> input[type='checkbox'])::before {
+  content: none;
+}
+
+#post-content li > input[type='checkbox'] {
+  margin-right: 0.45em;
+}
+
+/* ── Quotes and rules ──────────────────────────────────────────────────── */
+
+#post-content blockquote {
+  margin: 1.6em 0 1.6em -1.1em;
+  padding: 0.5em 1em;
+  border-left: 0.25rem solid var(--global-divider-color);
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+#post-content blockquote > * {
+  opacity: 0.7;
+}
+
+#post-content blockquote > :first-child {
+  margin-top: 0;
+}
+
+#post-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+#post-content blockquote p::before,
+#post-content blockquote p::after {
+  content: none;
+}
+
+#post-content hr {
+  width: 50px;
+  margin: 2em auto;
+  border: 0;
+  border-top: 1px solid var(--post-link-rule);
+}
+
+/* ── Media ─────────────────────────────────────────────────────────────── */
+
+#post-content img {
+  max-width: 100%;
+  border-radius: 0.5rem;
+}
+
+#post-content p > img {
+  display: block;
+  margin: 2em auto;
+}
+
+#post-content figure {
+  margin: 2em 0;
+}
+
+#post-content figure img {
+  display: block;
+  margin: 0 auto;
+}
+
+#post-content figcaption {
+  margin: 0.857em 0 0;
+  color: var(--post-muted);
+  font-size: 0.875em;
+  line-height: 1.43;
+  text-align: center;
+}
+
+#post-content video,
+#post-content iframe {
+  max-width: 100%;
+  border-radius: 0.375rem;
+}
+
+/* ── Code ──────────────────────────────────────────────────────────────── */
+
+#post-content code:not(pre code) {
+  padding: 0.15rem 0.3rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--global-text-color) 10%, transparent);
+  color: var(--post-fg-deep);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+#post-content pre {
+  margin: 1.714em 0;
+  padding: 0.857em 1.143em;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.375rem;
+  font-size: 0.875em;
+  line-height: 1.714;
+  overflow-x: auto;
+}
+
+#post-content pre code {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* ── Tables ────────────────────────────────────────────────────────────── */
+
+#post-content .table-scroll {
+  margin: 1.7em 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#post-content table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.875em;
+  line-height: 1.714;
+  text-align: left;
+}
+
+#post-content thead {
+  border-bottom: 1px solid var(--post-row-rule);
+  color: var(--post-fg-deep);
+  font-weight: 600;
+}
+
+#post-content th,
+#post-content td {
+  padding: 0.571em;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  vertical-align: top;
+}
+
+#post-content tbody tr {
+  border-bottom: 1px solid var(--post-row-rule);
+}
+
+#post-content tbody tr:last-child {
+  border-bottom: 0;
+}
+
+#post-content th:first-child,
+#post-content td:first-child {
+  padding-left: 0;
+  white-space: nowrap;
+}
+
+#post-content th:last-child,
+#post-content td:last-child {
+  padding-right: 0;
+}
+
+/* ── Details / footnotes ───────────────────────────────────────────────── */
+
+#post-content details:not(.expressive-code *) {
+  margin: 1.25em 0;
+}
+
+#post-content summary {
+  cursor: pointer;
+}
+
+#post-content .footnotes {
+  margin-top: 2em;
+  color: var(--post-muted);
+  font-size: 0.875em;
+}
+
+@media (max-width: 767px) {
+  #post-content blockquote {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #post-content .header-anchor {
+    transition: none;
+  }
+}
+
 /* ─── Shiki dual-theme dark mode ─────────────────────────────────────────── */
 /* Shiki embeds light colors as inline styles and dark colors as CSS vars.   */
 /* This maps our [data-theme='dark'] toggle to those variables.              */
