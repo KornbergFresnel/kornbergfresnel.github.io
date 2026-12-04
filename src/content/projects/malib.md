@@ -1,6 +1,6 @@
 ---
 title: MALib
-description: 'A parallel framework for population-based multi-agent reinforcement learning.'
+description: 'A parallel framework for population-based multi-agent RL, built around a stateless task scheduler.'
 img: /images/projects/malib/logo.png
 img_alt: 'MALib logo'
 url: https://malib.io
@@ -12,20 +12,41 @@ importance: 2
 related_publications: [zhou2023malib]
 ---
 
-## Overview
+## The problem
 
-MALib is a parallel framework for population-based multi-agent reinforcement learning. It provides higher-level abstractions for training paradigms such as Policy Space Response Oracles (PSRO), self-play, and Neural Fictitious Self-Play, enabling efficient code reuse and flexible deployment across distributed computing setups.
+Population-based multi-agent RL is a family of methods, not a single algorithm. PSRO trains a population, evaluates policies against one another, and adds new policies to exploit the current mixture. Self-play and NFSP reach similar goals by different routes. The shared structure is a loop over populations, not a loop over gradient steps.
 
-## Highlights
+That loop is awkward to run. Rollouts are parallel and throughput-bound. Training is GPU-bound. Evaluation and payoff computation follow their own patterns. A naive implementation puts all of them in one process and runs them in sequence, so most of the hardware sits idle most of the time.
 
-- Population-based training with PSRO, self-play, and NFSP.
-- Integrations with OpenSpiel, Gym, SMAC, PettingZoo, and Google Research Football.
-- Single-stream PSRO, multi-stream PSRO, and distributed MARL scenarios.
-- Published in the **Journal of Machine Learning Research** (2023).
+## Separate control from computation
 
-## Architecture
+MALib splits the system into a stateless task controller and stateful workers. The controller decides what should run next. Workers perform rollouts, training, and evaluation. Parameters and data live in independent servers.
+
+The split matters beyond speed. A failed worker loses one task, not the whole run. The controller can restart without losing state. Work can be placed where it fits: rollout on CPU nodes, training on GPUs, evaluation wherever there is spare capacity. The algorithm code does not need to know any of this.
 
 ![MALib architecture: manager, coordinator, parameter server, dataset server, and learner](/images/projects/malib/architecture.png)
+
+## Policies as first-class objects
+
+The second design choice is to make the policy pool explicit. A population is a set of policies with identity and version. Once the pool exists as an object, PSRO, self-play, and NFSP become different schedulers over the same primitives: sample from the pool, train a best response, evaluate it, update the pool.
+
+This is where the abstraction earns its keep. A researcher changes the selection rule or the best-response algorithm. The data path, parameter server, and evaluation harness stay put. The framework defines the contract and the paradigm fills it in.
+
+## What it took
+
+Most of the engineering is in the interfaces. Policies need serialization and versioning. Datasets need to be addressable by producer and consumer without shared memory. A task description must be complete enough to retry. Evaluation has to stay reproducible while the pool changes underneath it.
+
+These problems are unglamorous, and they are where distributed RL systems usually fail. A clever scheduler that loses a policy version under load is worse than a simple loop.
+
+## What it includes
+
+MALib ships with PSRO, self-play, and NFSP, and supports single-stream PSRO, multi-stream PSRO, and distributed MARL. Adapters connect it to OpenSpiel, Gym, SMAC, PettingZoo, and Google Research Football. The JMLR paper describes the scheduling model and the training abstraction.
+
+## What it costs
+
+Population-based training is sample-hungry by construction. Every new policy needs rollouts, and every payoff entry needs games. Parallelism reduces wall-clock time, not sample cost. Debugging is also harder, because a failure can come from the algorithm, the scheduler, or the data path, and the logs are spread across processes.
+
+MALib does not remove those costs. It keeps them out of the algorithm code and makes them visible in one place.
 
 ## Links
 
