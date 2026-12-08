@@ -71,7 +71,7 @@ const personJsonLd = isHome ? JSON.stringify({
 ---
 
 <!doctype html>
-<html lang={site.lang} data-theme="light">
+<html lang={site.lang} data-theme="light" data-theme-setting={site.theme.default}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -191,16 +191,13 @@ const personJsonLd = isHome ? JSON.stringify({
     <script is:inline define:vars={{ defaultTheme: site.theme.default }}>
       function applyTheme() {
         const stored = localStorage.getItem('theme');
-        let theme;
-        if (stored === 'light' || stored === 'dark') {
-          theme = stored;
-        } else if (defaultTheme === 'system') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        } else {
-          theme = defaultTheme;
-        }
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.setAttribute('data-theme-setting', stored || 'system');
+        // Three-state setting: an explicit stored choice wins, else the site default.
+        const mode = stored === 'light' || stored === 'dark' ? stored : defaultTheme;
+        const dark =
+          mode === 'dark' ||
+          (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme-setting', mode);
       }
       applyTheme();
       document.addEventListener('astro:after-swap', applyTheme);

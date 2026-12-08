@@ -632,7 +632,8 @@ theme: {
 },
 ```
 
-Users can always toggle with the sun/moon button in the navbar.
+The button in the navbar cycles **System → Light → Dark**. Choosing System clears the stored
+preference and follows the OS again (including live OS theme changes).
 
 ### Theme color
 

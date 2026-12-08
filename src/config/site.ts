@@ -432,7 +432,7 @@ export const site = {
   theme: {
     /**
      * Default color theme.
-     * 'system' follows OS preference.
+     * 'system' follows OS preference. The navbar toggle cycles System → Light → Dark.
      */
     default: 'system' as 'light' | 'dark' | 'system',
 
