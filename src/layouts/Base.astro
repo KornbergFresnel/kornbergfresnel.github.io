@@ -17,6 +17,8 @@ interface Props {
   robots?: string;
   /** Whether this is the homepage — injects Person JSON-LD when true */
   isHome?: boolean;
+  /** Whether Pagefind should index this page. Drafts pass false. */
+  searchIndex?: boolean;
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   noindex = false,
   robots,
   isHome = false,
+  searchIndex = true,
 } = Astro.props;
 
 const pageTitle = title === site.author.name ? title : `${title} | ${site.author.name}`;
@@ -224,7 +227,11 @@ const personJsonLd = isHome ? JSON.stringify({
     <!-- ⌘K Search (ninja-keys + Pagefind) — persisted across View Transitions -->
     {site.features.search && <SearchTrigger transition:persist />}
 
-    <main id="main-content" class="flex-1" data-pagefind-body>
+    <main
+      id="main-content"
+      class="flex-1"
+      data-pagefind-body={searchIndex ? '' : undefined}
+    >
       <slot />
     </main>
 

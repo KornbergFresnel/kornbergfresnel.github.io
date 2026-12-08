@@ -1,0 +1,64 @@
+---
+/**
+ * Metric cards — a compact grid of headline numbers for experiment summaries.
+ *
+ * Usage in MDX:
+ *   <MetricGrid
+ *     title="At a glance"
+ *     items={[
+ *       { label: 'execution speedup', value: '16.8×', sub: '6,400 episodes', tone: 'up' },
+ *     ]}
+ *   >
+ *     **At a glance.** Headline results.
+ *   </MetricGrid>
+ */
+import ChartFrame from './ChartFrame.astro';
+
+export interface Metric {
+  label: string;
+  value: string;
+  sub?: string;
+  tone?: 'up' | 'down' | 'neutral';
+}
+
+interface Props {
+  title?: string;
+  kicker?: string;
+  caption?: string;
+  items: Metric[];
+  link?: string;
+  class?: string;
+}
+
+const { title, kicker, caption, items, link, class: className } = Astro.props;
+
+const hasCaption = Astro.slots.has('default');
+---
+
+<ChartFrame
+  title={title}
+  kicker={kicker}
+  caption={caption}
+  link={link}
+  hasCaption={hasCaption}
+  interactive={false}
+  class={className}
+>
+  <Fragment slot="visual">
+    <div class="exp-metrics">
+      {
+        items.map((item) => (
+          <div class="exp-metric">
+            <div class="exp-metric-value" data-tone={item.tone ?? 'neutral'}>
+              {item.value}
+            </div>
+            <div class="exp-metric-label">{item.label}</div>
+            {item.sub && <div class="exp-metric-sub">{item.sub}</div>}
+          </div>
+        ))
+      }
+    </div>
+  </Fragment>
+
+  <slot />
+</ChartFrame>

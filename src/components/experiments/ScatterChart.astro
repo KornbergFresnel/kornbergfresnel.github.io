@@ -1,0 +1,161 @@
+---
+/**
+ * Scatter chart — for Pareto / cost-vs-performance style experiment results.
+ * Supports log axes, inline point labels, hover tooltips and hover/click
+ * linked highlighting with other figures or tables sharing the same `link`.
+ *
+ * Usage in MDX:
+ *   <ScatterChart
+ *     title="Cost vs. performance"
+ *     xLabel="Inference cost ($/1M tokens)"
+ *     yLabel="Score"
+ *     xScale="log"
+ *     labelPoints
+ *     link="pareto"
+ *     series={[...]}
+ *   >
+ *     **Cost vs. performance.** Hover a point for its score and cost.
+ *   </ScatterChart>
+ */
+import type {
+  ChartFormat,
+  ChartView,
+  ExperimentSeries,
+  LegendItem,
+  ReferenceLine,
+} from '@utils/experiment';
+import {
+  buildCartesianSpec,
+  cartesianNumbers,
+  seriesLegend,
+  toJsonScript,
+} from '@utils/experiment';
+import type { AxisScale } from '@utils/plot';
+
+import ChartFrame from './ChartFrame.astro';
+import NumbersTable from './NumbersTable.astro';
+
+interface Props {
+  title?: string;
+  kicker?: string;
+  caption?: string;
+  series?: ExperimentSeries[];
+  views?: ChartView[];
+  xLabel?: string;
+  yLabel?: string;
+  xScale?: AxisScale;
+  yScale?: AxisScale;
+  xDomain?: [number, number];
+  yDomain?: [number, number];
+  format?: ChartFormat;
+  /** Draw each point's `label` beside it. */
+  labelPoints?: boolean;
+  endLabels?: boolean;
+  reference?: ReferenceLine;
+  height?: number;
+  link?: string;
+  showNumbers?: boolean;
+  legend?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  kicker,
+  caption,
+  series,
+  views,
+  xLabel,
+  yLabel,
+  xScale = 'linear',
+  yScale = 'linear',
+  xDomain,
+  yDomain,
+  format,
+  labelPoints = false,
+  endLabels = false,
+  reference,
+  height = 340,
+  link,
+  showNumbers = true,
+  legend = true,
+  class: className,
+} = Astro.props;
+
+const viewList: ChartView[] =
+  views && views.length > 0 ? views : [{ label: '', series: series ?? [] }];
+
+if (viewList.some((view) => view.series.length === 0)) {
+  throw new Error('ScatterChart: provide at least one series (or a non-empty `views` array).');
+}
+
+const specs = viewList.map((view) =>
+  buildCartesianSpec({
+    kind: 'scatter',
+    series: view.series,
+    xScale,
+    yScale,
+    xDomain,
+    yDomain,
+    xLabel,
+    yLabel,
+    format,
+    labelPoints,
+    endLabels,
+    reference,
+    height,
+  }),
+);
+
+const legendItems: LegendItem[] = legend ? seriesLegend(viewList[0].series, 'dot') : [];
+const numbers = cartesianNumbers(viewList, xLabel, yLabel, format);
+const hasCaption = Astro.slots.has('default');
+---
+
+<ChartFrame
+  title={title}
+  kicker={kicker}
+  caption={caption}
+  views={viewList.map((view) => view.label)}
+  legend={legendItems}
+  link={link}
+  hasCaption={hasCaption}
+  class={className}
+>
+  <Fragment slot="visual">
+    {
+      viewList.map((view, index) => (
+        <div class="exp-view" data-exp-view-index={index} hidden={index !== 0}>
+          <div
+            class="exp-canvas"
+            data-exp-chart="scatter"
+            role="img"
+            aria-label={
+              view.label
+                ? `${title ?? 'Scatter chart'} — ${view.label}`
+                : (title ?? 'Scatter chart')
+            }
+            style={`height:${height}px`}
+          >
+            <script
+              type="application/json"
+              class="exp-spec"
+              is:inline
+              set:html={toJsonScript(specs[index])}
+            />
+          </div>
+        </div>
+      ))
+    }
+  </Fragment>
+
+  {
+    showNumbers && (
+      <Fragment slot="numbers">
+        <NumbersTable columns={numbers.columns} rows={numbers.rows} />
+      </Fragment>
+    )
+  }
+
+  <slot />
+</ChartFrame>

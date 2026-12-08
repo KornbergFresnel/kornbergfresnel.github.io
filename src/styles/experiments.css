@@ -1,0 +1,703 @@
+/*
+ * Experiment figures — FAR-style interactive result embeds.
+ *
+ * Used by the components in `src/components/experiments/`. The palette is
+ * defined on `.exp-figure` so a figure renders correctly in light and dark
+ * mode without re-rendering the chart.
+ */
+
+/* ─── Frame ───────────────────────────────────────────────────────────────── */
+
+.exp-figure {
+  --exp-surface: #ffffff;
+  --exp-surface-2: #f7f7f5;
+  --exp-ink: #1f1f1f;
+  --exp-ink-2: #4a4944;
+  --exp-muted: #6f6d67;
+  --exp-rule: #e7e4dc;
+  --exp-grid: #ecebe6;
+  --exp-axis: #c9c6bc;
+  --exp-chip: #f3f1ec;
+  --exp-accent: var(--global-theme-color);
+  --exp-up: #0e8a5f;
+  --exp-down: #c0392b;
+  --exp-s1: #2a78d6;
+  --exp-s2: #eb6834;
+  --exp-s3: #1baf7a;
+  --exp-s4: #eda100;
+  --exp-s5: #e87ba4;
+  --exp-s6: #008300;
+  --exp-s7: #6250d6;
+
+  margin: 2.4rem auto;
+  max-width: 100%;
+  padding: 18px 18px 14px;
+  border: 1px solid var(--exp-rule);
+  border-radius: 14px;
+  background: var(--exp-surface);
+  color: var(--exp-ink);
+  font-family: var(--font-sans);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+}
+
+html[data-theme='dark'] .exp-figure {
+  --exp-surface: #1b1b1d;
+  --exp-surface-2: #222225;
+  --exp-ink: #f0efec;
+  --exp-ink-2: #d2d0c8;
+  --exp-muted: #a6a39a;
+  --exp-rule: #2f2f2d;
+  --exp-grid: #262624;
+  --exp-axis: #45443f;
+  --exp-chip: #232322;
+  --exp-up: #3ddc97;
+  --exp-down: #ff7b7b;
+  --exp-s1: #3987e5;
+  --exp-s2: #d95926;
+  --exp-s3: #199e70;
+  --exp-s4: #c98500;
+  --exp-s5: #d55181;
+  --exp-s6: #0ca30c;
+  --exp-s7: #9085e9;
+}
+
+#post-content .exp-figure {
+  margin: 2.6rem auto;
+  max-width: 100%;
+}
+
+/* Neutralise the global post typography inside a figure. */
+#post-content .exp-figure p {
+  margin: 0;
+}
+
+#post-content .exp-figure figcaption {
+  margin-top: 14px;
+}
+
+.exp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+}
+
+.exp-heading {
+  min-width: 0;
+}
+
+.exp-kicker {
+  margin: 0 0 5px !important;
+  color: var(--exp-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+#post-content .exp-title {
+  margin: 0;
+  color: var(--exp-ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+}
+
+/* ─── Segmented view control ──────────────────────────────────────────────── */
+
+.exp-seg {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--exp-chip);
+}
+
+.exp-seg button {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--exp-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.exp-seg button[aria-pressed='true'] {
+  background: var(--exp-surface);
+  color: var(--exp-ink);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 0 0 1px var(--exp-rule);
+}
+
+.exp-seg button:focus-visible {
+  outline: 2px solid var(--exp-accent);
+  outline-offset: 2px;
+}
+
+/* ─── Legend ──────────────────────────────────────────────────────────────── */
+
+.exp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  margin: 12px 0 2px;
+  color: var(--exp-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.exp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.exp-legend-swatch {
+  flex: none;
+}
+
+.exp-legend-swatch[data-kind='line'] {
+  width: 16px;
+  height: 0;
+  border-top: 2px solid var(--exp-swatch);
+}
+
+.exp-legend-swatch[data-kind='dot'] {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--exp-swatch);
+}
+
+.exp-legend-swatch[data-kind='bar'] {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--exp-swatch);
+}
+
+/* ─── Canvas and SVG ──────────────────────────────────────────────────────── */
+
+.exp-visual {
+  margin-top: 8px;
+}
+
+.exp-view[hidden] {
+  display: none;
+}
+
+.exp-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 80px;
+}
+
+.exp-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.exp-svg text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-svg .exp-tick {
+  fill: var(--exp-muted);
+  font-size: 11px;
+}
+
+.exp-svg .exp-axis {
+  stroke: var(--exp-axis);
+  stroke-width: 1;
+}
+
+.exp-svg .exp-grid {
+  stroke: var(--exp-grid);
+  stroke-width: 1;
+}
+
+.exp-svg .exp-axis-title {
+  fill: var(--exp-muted);
+  font-size: 11.5px;
+}
+
+.exp-svg .exp-reference {
+  stroke: var(--exp-axis);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.exp-svg .exp-reference-label {
+  fill: var(--exp-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.exp-svg .exp-line {
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.exp-svg .exp-dot {
+  stroke: var(--exp-surface);
+  stroke-width: 1.5;
+  transition: opacity 0.12s ease;
+}
+
+.exp-svg .exp-hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.exp-svg .exp-series-label {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.exp-svg .exp-point-label {
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.exp-svg .exp-value-label {
+  fill: var(--exp-ink-2);
+  font-size: 10.5px;
+}
+
+.exp-svg .exp-bar {
+  transition: opacity 0.12s ease;
+}
+
+.exp-svg .exp-empty {
+  fill: var(--exp-muted);
+  font-size: 12px;
+}
+
+/* Linked selection: dim the other pickable marks while one is hovered. */
+.exp-figure.is-picking .exp-dot[data-pick] {
+  opacity: 0.2;
+}
+
+.exp-figure.is-picking .exp-dot[data-pick].is-picked {
+  opacity: 1;
+}
+
+/* ─── Tooltip ─────────────────────────────────────────────────────────────── */
+
+.exp-tooltip {
+  position: fixed;
+  z-index: 40;
+  max-width: 280px;
+  padding: 9px 11px;
+  border: 1px solid var(--exp-rule);
+  border-radius: 10px;
+  background: var(--exp-surface);
+  color: var(--exp-ink);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.1s ease,
+    transform 0.1s ease;
+}
+
+.exp-tooltip.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.exp-tip-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 2px;
+  color: var(--exp-ink);
+  font-weight: 600;
+}
+
+.exp-tip-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.exp-tip-line {
+  color: var(--exp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Caption, numbers, noscript ──────────────────────────────────────────── */
+
+#post-content .exp-caption {
+  max-width: 82ch;
+  margin: 14px 0 0;
+  color: var(--exp-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+#post-content .exp-caption > p {
+  margin: 0;
+}
+
+#post-content .exp-caption > p + p {
+  margin-top: 0.6em;
+}
+
+#post-content .exp-caption strong,
+#post-content .exp-caption b {
+  color: var(--exp-ink);
+  font-weight: 600;
+}
+
+#post-content .exp-caption a {
+  color: inherit;
+  border-bottom: 1px solid var(--exp-rule);
+}
+
+#post-content .exp-numbers {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--exp-rule);
+}
+
+#post-content .exp-numbers summary {
+  color: var(--exp-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.exp-numbers-body {
+  margin-top: 8px;
+  max-height: 18rem;
+  overflow: auto;
+}
+
+#post-content .exp-numbers .table-scroll {
+  margin: 0;
+  overflow: visible;
+}
+
+#post-content .exp-numbers table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--exp-ink-2);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+#post-content .exp-numbers th,
+#post-content .exp-numbers td {
+  padding: 5px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--exp-rule);
+  background: transparent;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+#post-content .exp-numbers th {
+  color: var(--exp-muted);
+  font-weight: 500;
+}
+
+#post-content .exp-numbers tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.exp-noscript {
+  margin: 8px 0 0 !important;
+  color: var(--exp-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ─── Results table ───────────────────────────────────────────────────────── */
+
+#post-content .exp-figure .table-scroll {
+  margin: 0;
+  overflow-x: auto;
+}
+
+.exp-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#post-content .exp-table .exp-align-right {
+  text-align: right;
+}
+
+#post-content .exp-table .exp-align-center {
+  text-align: center;
+}
+
+#post-content .exp-table {
+  width: 100%;
+  margin: 4px 0 0;
+  border-collapse: collapse;
+  color: var(--exp-ink-2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+#post-content .exp-table th,
+#post-content .exp-table td {
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--exp-rule);
+  background: transparent;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+#post-content .exp-table thead th {
+  color: var(--exp-muted);
+  font-weight: 500;
+  border-bottom-color: var(--exp-axis);
+}
+
+#post-content .exp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+#post-content .exp-table th:first-child,
+#post-content .exp-table td:first-child {
+  padding-left: 6px;
+  white-space: normal;
+}
+
+#post-content .exp-table th:last-child,
+#post-content .exp-table td:last-child {
+  padding-right: 6px;
+}
+
+#post-content .exp-table td.exp-best {
+  color: var(--exp-ink);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--exp-accent) 8%, transparent);
+}
+
+.exp-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.exp-sort::after {
+  content: '↕';
+  color: var(--exp-muted);
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+.exp-sort[data-exp-direction='asc']::after {
+  content: '↑';
+  opacity: 0.95;
+}
+
+.exp-sort[data-exp-direction='desc']::after {
+  content: '↓';
+  opacity: 0.95;
+}
+
+.exp-sort:focus-visible {
+  outline: 2px solid var(--exp-accent);
+  outline-offset: 2px;
+}
+
+.exp-table tbody tr[data-pick] {
+  cursor: default;
+  transition:
+    background-color 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.exp-figure.is-picking .exp-table tbody tr[data-pick] {
+  opacity: 0.35;
+}
+
+.exp-figure.is-picking .exp-table tbody tr[data-pick].is-picked {
+  opacity: 1;
+  background: color-mix(in srgb, var(--exp-accent) 7%, transparent);
+}
+
+/* ─── Metric cards ────────────────────────────────────────────────────────── */
+
+.exp-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.exp-metric {
+  padding: 13px 14px;
+  border: 1px solid var(--exp-rule);
+  border-radius: 10px;
+  background: var(--exp-surface-2);
+}
+
+.exp-metric-value {
+  color: var(--exp-ink);
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-metric-value[data-tone='up'] {
+  color: var(--exp-up);
+}
+
+.exp-metric-value[data-tone='down'] {
+  color: var(--exp-down);
+}
+
+.exp-metric-label {
+  margin-top: 6px;
+  color: var(--exp-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.exp-metric-sub {
+  margin-top: 4px;
+  color: var(--exp-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ─── Wide layout for posts with `experiments: true` ──────────────────────── */
+
+.post-page.post-experiments {
+  /* 65ch at the site's 16px body text. A fixed length keeps headings (which
+     have larger font sizes) aligned with body text; `65ch` on each element
+     would compute a wider measure for h2/h3 and shift them left. */
+  --exp-reading-width: 36.53rem;
+
+  max-width: 1120px;
+}
+
+.post-page.post-experiments article {
+  max-width: none;
+}
+
+.post-page.post-experiments .breadcrumb-nav,
+.post-page.post-experiments .post-header,
+.post-page.post-experiments #post-content > :not(.exp-figure) {
+  max-width: var(--exp-reading-width);
+  margin-inline: auto;
+}
+
+.post-page.post-experiments #post-content > .exp-figure {
+  max-width: 100%;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  #post-content .exp-figure {
+    margin: 2rem auto;
+    padding: 14px 12px 12px;
+    border-radius: 12px;
+  }
+
+  .exp-head {
+    gap: 10px;
+  }
+
+  .exp-seg {
+    width: 100%;
+  }
+
+  .exp-seg button {
+    flex: 1;
+  }
+
+  #post-content .exp-caption {
+    font-size: 12.5px;
+  }
+
+  .exp-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  /* Keep the leading label readable; let wide result tables scroll instead
+     of wrapping every recipe name onto three lines. */
+  #post-content .exp-table th:first-child,
+  #post-content .exp-table td:first-child {
+    min-width: 10.5rem;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-tooltip,
+  .exp-svg .exp-dot,
+  .exp-svg .exp-bar,
+  .exp-table tbody tr[data-pick] {
+    transition: none;
+  }
+}
+
+@media print {
+  .exp-seg,
+  .exp-tooltip,
+  .exp-numbers {
+    display: none !important;
+  }
+
+  #post-content .exp-figure {
+    break-inside: avoid;
+    border-color: #cccccc;
+    box-shadow: none;
+  }
+}

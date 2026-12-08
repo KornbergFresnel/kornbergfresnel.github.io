@@ -179,6 +179,7 @@ tags: [physics, math]
 categories: [science]
 math: true           # enable KaTeX rendering
 toc: true            # sidebar table of contents (default: true)
+experiments: true    # wide layout for interactive experiment figures (see below)
 pinned: false        # pin to top of blog listing
 hidden: false        # hide from listing (accessible via URL)
 draft: false         # exclude from listings and search index until published
@@ -237,6 +238,43 @@ Enable in frontmatter:
 | `img_comparison: true` | Image comparison slider |
 | `code_diff: true`      | Diff2Html               |
 | `gallery: true`        | PhotoSwipe gallery      |
+
+### Interactive experiment figures
+
+For experiment write-ups, `src/components/experiments/` provides `LineChart`,
+`ScatterChart`, `BarChart`, `ResultsTable` and `MetricGrid`. They render responsive SVG
+with hover tooltips, segmented data views (e.g. 1B ↔ 7B), hover/click linked highlighting
+between charts and tables, and a "Show the numbers" disclosure. No CDN or chart library is
+loaded.
+
+Set `experiments: true` in the frontmatter to widen the post container to 1120px while
+keeping body text at a 65ch measure, then import the components in MDX:
+
+```mdx
+---
+title: 'My experiment post'
+date: 2026-12-08
+experiments: true
+---
+
+import { LineChart, ResultsTable } from '@components/experiments';
+
+<LineChart
+  title="Validation loss"
+  xLabel="Training tokens"
+  yLabel="Loss"
+  xScale="log"
+  series={[
+    { name: 'Ours', points: [{ x: 1e9, y: 2.81 }, { x: 1e10, y: 2.54 }] },
+    { name: 'Baseline', points: [{ x: 1e9, y: 2.94 }, { x: 1e10, y: 2.71 }] },
+  ]}
+>
+  **Validation loss.** Hover a point for exact values.
+</LineChart>
+```
+
+See `src/components/experiments/README.md` for the full prop reference and
+`src/content/posts/interactive-experiment-template.mdx` for a copyable draft template.
 
 ---
 

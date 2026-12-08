@@ -15,6 +15,12 @@ const posts = defineCollection({
     math: z.boolean().optional().default(false),
     /** Show table of contents sidebar. */
     toc: z.boolean().optional().default(true),
+    /**
+     * Enable the wide experiment-post layout: figures from
+     * `@components/experiments` span the full 1120px column while body text
+     * stays at a 65ch reading measure.
+     */
+    experiments: z.boolean().optional().default(false),
     /** Show related posts section. */
     relatedPosts: z.boolean().optional().default(false),
     /** Pin to top of blog listing. */

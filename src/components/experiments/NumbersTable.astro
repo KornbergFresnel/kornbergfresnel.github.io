@@ -1,0 +1,28 @@
+---
+/** Internal table used by the "Show the numbers" disclosure. */
+interface Props {
+  columns: string[];
+  rows: string[][];
+}
+
+const { columns, rows } = Astro.props;
+---
+
+<table>
+  <thead>
+    <tr>
+      {columns.map((column) => <th scope="col">{column}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          {columns.map((_, index) => (
+            <td>{row[index] ?? ''}</td>
+          ))}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

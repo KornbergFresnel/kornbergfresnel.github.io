@@ -214,6 +214,19 @@ X, LinkedIn, Facebook, and email share buttons.
 
 ---
 
+## Experiment Components (`src/components/experiments/`)
+
+Interactive result figures for experiment write-ups: `LineChart`, `ScatterChart`, `BarChart`,
+`ResultsTable`, `MetricGrid`, and the shared `ChartFrame`. They render responsive SVG with
+hover tooltips, segmented data views, linked highlighting across charts and tables, and a
+"Show the numbers" disclosure. Enable the wide post layout with `experiments: true` in the
+post frontmatter.
+
+See `src/components/experiments/README.md` for the full prop reference and
+`src/content/posts/interactive-experiment-template.mdx` for a copyable example.
+
+---
+
 ## Publication Components (`src/components/publications/`)
 
 ### `BibSearch.tsx`

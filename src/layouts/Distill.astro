@@ -32,7 +32,12 @@ const authors = postData.distillAuthors ?? [];
 const rt = post.body ? calcReadingTime(post.body) : 1;
 ---
 
-<Base title={title} description={description} robots={effectiveRobots}>
+<Base
+  title={title}
+  description={description}
+  robots={effectiveRobots}
+  searchIndex={!draft}
+>
   {site.features.progressBar && <ReadingProgress />}
 
   <div class="distill-page-container py-8">

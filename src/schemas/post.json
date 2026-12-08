@@ -11,6 +11,7 @@
     "categories": { "type": "array", "items": { "type": "string" }, "description": "Post categories" },
     "math": { "type": "boolean", "default": false, "description": "Enable KaTeX math rendering" },
     "toc": { "type": "boolean", "default": true, "description": "Show table of contents sidebar" },
+    "experiments": { "type": "boolean", "default": false, "description": "Wide layout for interactive experiment figures" },
     "relatedPosts": { "type": "boolean", "default": false, "description": "Show related posts section" },
     "pinned": { "type": "boolean", "default": false, "description": "Pin to top of blog listing" },
     "hidden": { "type": "boolean", "default": false, "description": "Hide from listing (accessible via URL)" },

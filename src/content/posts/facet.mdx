@@ -1,0 +1,327 @@
+---
+title: 'FACET: Keep the Recording, Change the Training View'
+date: 2026-12-04
+lastmod: 2026-12-08
+description: 'FACET keeps robot recordings intact while ten filters and ten annotation products run independently — 6,733 hours filtered, 16.8× faster, and a first look at whether the annotations help a policy.'
+tags: [robotics, robot-learning, data-engineering]
+categories: [research]
+experiments: true
+---
+
+import { BarChart, MetricGrid, ResultsTable, ScatterChart } from '@components/experiments';
+
+Suppose a quality check flags one frame in the middle of a robot demonstration. You've already computed depth and optical flow for the recording. Dropping the frame won't change the depth of its neighbors. But if the filter writes a shorter clip and renumbers the frames, the old annotations no longer line up by index.
+
+We built **FACET** so that a change to a filter doesn't become a dataset migration. It keeps the original [LeRobot v3 recordings](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) intact and gives each pipeline a different job. Filtering decides what training can sample. Annotation decides what supervision is available. The [technical report](https://sage-physicalai.github.io/FACET-HOMEPAGE/), [code](https://github.com/Sage-PhysicalAI/FACET), and [precomputed annotations](https://huggingface.co/datasets/InternRobotics/FACET) are public.
+
+<MetricGrid
+  title="FACET at a glance"
+  kicker="Summary"
+  items={[
+    { label: 'demonstrations filtered', value: '6,733 h', sub: '721.1M frames · four datasets' },
+    { label: 'filters + annotation products', value: '10 + 10', sub: 'independent pipelines' },
+    { label: 'filtering speedup', value: '16.8×', sub: '6,400 ABC-130K episodes', tone: 'up' },
+    { label: 'annotation speedup', value: '3.43×', sub: 'CLIP · bounded overlap', tone: 'up' },
+  ]}
+>
+  **FACET at a glance.** Both pipelines run over the same unchanged recordings, and every output
+  keeps its source episode, camera, and frame references.
+</MetricGrid>
+
+## One recording, two pipelines
+
+The **Data Filtering Pipeline (DFP)** records which source intervals to exclude and why. A check can flag a suspicious event without excluding any data. For example, a team can inspect sudden jumps in joint measurements before deciding how aggressively to filter them.
+
+The **Data Annotation Pipeline (DAP)** derives supervision without reading the filtering decisions. FACET provides ten filters and ten annotation products, including depth, visual features, object tracks, and subtask labels. Each product keeps its own references. A depth map belongs to one camera frame, optical flow to a frame pair, and a subtask label to an interval.
+
+Both pipelines preserve source episode, camera, and time references where they apply. The training code uses those references to build a _training view_: the retained spans together with the annotations a learner needs. DAP may spend time annotating frames that one view excludes. The payoff comes when another view needs those frames and can reuse their annotations.
+
+## A gap is not a transition
+
+Take a nine-frame episode. Exclude frames 0, 1, and 5, and two spans remain: frames 2–4 and frames 6–8. A training window must stay within one span. Frames 4 and 6 don't become consecutive just because frame 5 is absent from the view.
+
+This matters even for targets attached to a retained frame. In FACET, the optical-flow record at frame 6 represents the transition from 5 to 6. The record still describes the source recording, but the training view must skip it because one endpoint is missing. Source alignment tells the training code where a target came from; it doesn't tell the code whether that target is usable under a particular mask.
+
+## Filtering at scale
+
+DFP's five trajectory checks run end to end over four real and simulated corpora: **6,733 hours** and **721.1M frames** from ABC-130K, AgiBotWorld, RoboTwin, and ABC-Sim. After deduplication, the checks flag **10.69%–22.46%** of frames. The dominant defect depends on how the data was collected: trend misalignment in ABC-130K (**17.12%**), idle-head trimming in AgiBotWorld (**8.04%**) and RoboTwin (**8.41%**).
+
+<ResultsTable
+  title="The filtering corpus"
+  kicker="DFP · Table 1"
+  columns={[
+    { key: 'dataset', label: 'Dataset' },
+    { key: 'hours', label: 'Duration (h)', align: 'right', format: 'number', decimals: 0 },
+    { key: 'frames', label: 'Source frames (M)', align: 'right', format: 'number', decimals: 2 },
+    { key: 'flagged', label: 'Flagged', align: 'right', format: 'percent', decimals: 2 },
+    { key: 'retainedHours', label: 'Retained (h)', align: 'right', format: 'number', decimals: 0 },
+    {
+      key: 'retainedFrames',
+      label: 'Retained frames (M)',
+      align: 'right',
+      format: 'number',
+      decimals: 2,
+    },
+    { key: 'wall', label: 'Wall-clock', align: 'right' },
+  ]}
+  rows={[
+    {
+      dataset: 'ABC-130K',
+      hours: 3586,
+      frames: 387.33,
+      flagged: 22.46,
+      retainedHours: 2781,
+      retainedFrames: 300.32,
+      wall: '2h 59m',
+    },
+    {
+      dataset: 'AgiBotWorld',
+      hours: 2622,
+      frames: 283.15,
+      flagged: 13.65,
+      retainedHours: 2264,
+      retainedFrames: 244.5,
+      wall: '3h 12m',
+    },
+    {
+      dataset: 'RoboTwin',
+      hours: 112,
+      frames: 6.08,
+      flagged: 10.69,
+      retainedHours: 100,
+      retainedFrames: 5.43,
+      wall: '11m',
+    },
+    {
+      dataset: 'ABC-Sim',
+      hours: 413,
+      frames: 44.55,
+      flagged: 11.04,
+      retainedHours: 367,
+      retainedFrames: 39.63,
+      wall: '1h 37m',
+    },
+  ]}
+>
+  **Filtering at scale.** Five trajectory checks over 6,733 hours and 721.1M frames. Flagged share
+  counts each frame once after deduplication; per-dataset totals match Table 1 of the report.
+  Timings are on one node with 32 CPUs and 256 GB RAM, and exclude data preparation, queueing, and
+  S3 uploads.
+</ResultsTable>
+
+The flagged share measures coverage, not whether excluding those frames improves a policy. What it does show is how much of each corpus would otherwise enter training unchecked, and how differently four datasets fail. Filtering all 3,586 hours of ABC-130K takes about three hours on one 32-CPU machine.
+
+## Where the time goes
+
+LeRobot v3 can store multiple episodes in one file. In DFP, a worker can load a shared Parquet file once and evaluate its episodes together. DAP can group dense video work by file to share reads and decoding. It can also schedule episodes separately, preparing one input or writing one result while another task runs inference. Overlap changes how many tasks are in flight, not the model's batch size.
+
+<BarChart
+  title="Filtering scales with tasks and processes"
+  kicker="Execution · DFP"
+  categories={['1 task', '2 tasks', '4 tasks', '8 tasks']}
+  series={[
+    { name: '1 process', values: [1948.8, 979.4, 498.1, 249.5] },
+    { name: '2 processes', values: [1254.7, 620.0, 309.7, 160.2] },
+    { name: '4 processes', values: [873.9, 453.1, 224.4, 115.9] },
+    { name: '8 processes', values: [712.0, 357.0, 188.4, 131.2] },
+  ]}
+  xLabel="Concurrent tasks"
+  yLabel="Wall-clock"
+  yDomain={[0, 2100]}
+  valueFormat="number"
+  suffix=" s"
+  height={360}
+  reference={{ value: 115.9, label: 'best 115.9 s' }}
+>
+  **DFP scaling.** 6,400 ABC-130K episodes from 32 tasks. One task × one process takes 1,948.8 s;
+  eight tasks × four processes takes 115.9 s, a 16.8× speedup. Eight tasks × eight processes
+  oversubscribes the 32 cores and lands at 131.2 s. Runtimes exclude data preparation, queueing, and
+  S3 uploads.
+</BarChart>
+
+<BarChart
+  title="Overlap helps I/O-bound nodes most"
+  kicker="Execution · DAP"
+  categories={['CLIP', 'Optical Flow', 'DINOv2', 'Subtask', 'Depth', 'Instance', 'Normal', 'Edge']}
+  series={[
+    { name: 'ABC-130K', values: [2.66, 2.24, 1.22, 1.29, 1.43, 1.01, 1.09, 1.01] },
+    { name: 'AgiBotWorld', values: [3.43, 2.35, 1.33, 1.46, 1.51, 1.04, 1.07, 1.03] },
+    { name: 'RoboTwin', values: [1.33, 1.58, 1.21, 1.24, 1.17, 1.18, 1.05, 1.04] },
+    { name: 'ABC-Sim', values: [2.41, 1.67, 1.78, 1.32, 1.13, 1.08, 1.07, 1.05] },
+  ]}
+  orientation="horizontal"
+  xLabel="Speedup over in-flight limit 1"
+  yDomain={[1, 3.5]}
+  valueFormat="number"
+  valueDecimals={2}
+  suffix="×"
+  height={520}
+>
+  **DAP scaling.** Runtime at in-flight limit 1 divided by the fastest runtime across limits 2–8,
+  per node and dataset. Bars start at 1.0×, so the visible length is the gain. CLIP benefits most
+  (mean 2.46×, up to 3.43×); compute-bound edge and normal nodes barely move. Outputs are identical
+  across limits 1–8; each configuration was measured once.
+</BarChart>
+
+The two effects are complementary. Filtering parallelizes across tasks and processes, so a scheduling change can produce a **16.8×** wall-clock reduction. Annotation parallelizes I/O-bound work inside a node, so the ceiling depends on how much the GPU was waiting: nodes below 50% GPU utilization at limit one gain **1.3–3.43×**, while compute-bound nodes gain at most **1.07×**. Neither changes the emitted data.
+
+## Do the annotations help a policy?
+
+We used [Fast-WAM](https://arxiv.org/abs/2603.16666) as a baseline on [RoboTwin](https://arxiv.org/abs/2506.18088). The RGB-only baseline was trained on the clean RoboTwin split (50 tasks × 50 episodes) without applying DFP. Each variant added a prediction head or adapter for one annotation product as an auxiliary training target. Final checkpoints were evaluated closed loop for 100 episodes per task in two settings: **C2C** (clean scenes, seen instructions) and **C2R** (randomized scenes, unseen instructions). Auxiliary heads were dropped at export, so every policy saw only RGB, proprioceptive state, and a language instruction at deployment.
+
+<ScatterChart
+  title="Success in clean and randomized scenes"
+  kicker="Policy study · RoboTwin"
+  xLabel="C2R success (%)"
+  yLabel="C2C success (%)"
+  xDomain={[3.5, 5.6]}
+  yDomain={[70.2, 73.3]}
+  format={{ x: 'percent', y: 'percent', xDecimals: 1, yDecimals: 1 }}
+  labelPoints
+  link="policy"
+  height={380}
+  series={[
+    {
+      name: 'Baseline',
+      color: 'var(--exp-s7)',
+      points: [{ id: 'baseline', x: 4.24, y: 70.56, label: 'Baseline' }],
+    },
+    {
+      name: 'Dense targets',
+      color: 'var(--exp-s3)',
+      points: [
+        { id: 'flow', x: 5.32, y: 73.08, label: 'Flow' },
+        { id: 'depth', x: 4.46, y: 73.08, label: 'Depth' },
+        { id: 'edges', x: 4.9, y: 72.68, label: 'Edges' },
+        { id: 'normals', x: 4.72, y: 71.5, label: 'Normals' },
+      ],
+    },
+    {
+      name: 'Higher-level targets',
+      color: 'var(--exp-s4)',
+      points: [
+        { id: 'dinov2', x: 4.08, y: 71.84, label: 'DINOv2' },
+        { id: 'ee-trace', x: 3.92, y: 71.42, label: 'EE trace' },
+        { id: 'subtasks', x: 3.7, y: 71.34, label: 'Subtasks' },
+        { id: 'clip', x: 4.0, y: 70.54, label: 'CLIP' },
+      ],
+    },
+  ]}
+>
+  **Absolute success.** Each point is one training recipe. Hover or click a point to pick it out in
+  the table below. The four dense geometry and motion targets sit above and to the right of the
+  RGB-only baseline. DINOv2, end-effector traces, and subtasks improve clean scenes but fall back
+  under the randomized shift; CLIP trails the baseline in both settings. Every C2R score stays at or
+  below 5.32%.
+</ScatterChart>
+
+<ResultsTable
+  title="The same numbers, with deltas"
+  kicker="Policy study · RoboTwin"
+  link="policy"
+  columns={[
+    { key: 'recipe', label: 'Training recipe' },
+    { key: 'c2c', label: 'C2C', align: 'right', format: 'percent', decimals: 2, better: 'higher' },
+    { key: 'c2r', label: 'C2R', align: 'right', format: 'percent', decimals: 2, better: 'higher' },
+    {
+      key: 'dc2c',
+      label: 'Δ C2C',
+      align: 'right',
+      format: 'number',
+      decimals: 2,
+      signed: true,
+      suffix: ' pp',
+    },
+    {
+      key: 'dc2r',
+      label: 'Δ C2R',
+      align: 'right',
+      format: 'number',
+      decimals: 2,
+      signed: true,
+      suffix: ' pp',
+    },
+  ]}
+  rows={[
+    { id: 'baseline', recipe: 'Baseline (RGB only)', c2c: 70.56, c2r: 4.24, dc2c: 0, dc2r: 0 },
+    { id: 'flow', recipe: '+ Optical flow', c2c: 73.08, c2r: 5.32, dc2c: 2.52, dc2r: 1.08 },
+    { id: 'depth', recipe: '+ Depth', c2c: 73.08, c2r: 4.46, dc2c: 2.52, dc2r: 0.22 },
+    { id: 'edges', recipe: '+ Edges', c2c: 72.68, c2r: 4.9, dc2c: 2.12, dc2r: 0.66 },
+    { id: 'normals', recipe: '+ Surface normals', c2c: 71.5, c2r: 4.72, dc2c: 0.94, dc2r: 0.48 },
+    { id: 'dinov2', recipe: '+ DINOv2', c2c: 71.84, c2r: 4.08, dc2c: 1.28, dc2r: -0.16 },
+    {
+      id: 'ee-trace',
+      recipe: '+ End-effector trace',
+      c2c: 71.42,
+      c2r: 3.92,
+      dc2c: 0.86,
+      dc2r: -0.32,
+    },
+    { id: 'subtasks', recipe: '+ Subtasks', c2c: 71.34, c2r: 3.7, dc2c: 0.78, dc2r: -0.54 },
+    { id: 'clip', recipe: '+ CLIP', c2c: 70.54, c2r: 4.0, dc2c: -0.02, dc2r: -0.24 },
+  ]}
+>
+  **The same numbers.** Task-macro success over 50 tasks, with 100 closed-loop evaluation episodes
+  per task in each setting. Δ columns are percentage-point changes relative to the RGB-only
+  baseline. C2C uses clean scenes and seen instructions; C2R uses randomized scenes and unseen
+  instructions. Hover a row to highlight the matching point above.
+</ResultsTable>
+
+The pattern is consistent. Optical flow and depth each reach **73.08%** in C2C (+2.52 pp), followed by edges (+2.12 pp) and normals (+0.94 pp). All four dense targets stay positive in C2R as well, led by optical flow at **5.32%** (+1.08 pp). The higher-level targets—DINOv2 (+1.28 pp), end-effector traces (+0.86 pp), and subtasks (+0.78 pp)—improve C2C but turn slightly negative under C2R (−0.16 to −0.54 pp). CLIP trails the baseline in both settings. A single auxiliary loss does not bridge the joint visual and linguistic shift.
+
+These are exploratory comparisons, not a ranking of annotation products. We trained each recipe with one seed and evaluated the policies on unpaired scenes. The recipes also differ in their objectives and optimization settings. The experiment shows how to use FACET's annotations in training, but it doesn't isolate the effect of a particular target or measure the benefit of filtering. Instance masks and camera poses were not included in this policy study.
+
+## Use it
+
+FACET's system contribution is independent of those policy scores. **Keep the recording fixed and let the training view change.** A new filter can change which windows the learner sees without asking the annotation models to process the same observations again. A new annotation product runs once and can be reused by any view.
+
+Ten precomputed products for four datasets are on [Hugging Face](https://huggingface.co/datasets/InternRobotics/FACET). Each product follows the source task and split layout, and each product directory is itself LeRobot-style, so it opens next to the source with the same episode and frame indices.
+
+<ResultsTable
+  title="Ten products for four datasets"
+  kicker="Released annotations"
+  sortable={false}
+  columns={[
+    { key: 'dataset', label: 'Dataset' },
+    { key: 'domain', label: 'Domain' },
+    { key: 'splits', label: 'Splits' },
+    { key: 'tasks', label: 'Tasks per product', align: 'right' },
+    { key: 'products', label: 'Products', align: 'right', format: 'number', decimals: 0 },
+  ]}
+  rows={[
+    {
+      dataset: 'ABC-130K',
+      domain: 'Real world',
+      splits: 'train, val',
+      tasks: '96 + 85',
+      products: 10,
+    },
+    {
+      dataset: 'AgiBotWorld',
+      domain: 'Real world',
+      splits: 'gripper-v3',
+      tasks: '83',
+      products: 10,
+    },
+    {
+      dataset: 'RoboTwin',
+      domain: 'Simulation',
+      splits: 'clean, randomized',
+      tasks: '50 + 50',
+      products: 10,
+    },
+    {
+      dataset: 'ABC-Sim',
+      domain: 'Simulation',
+      splits: 'train, val',
+      tasks: 'all tasks',
+      products: 10,
+    },
+  ]}
+>
+  **Released annotations.** Depth, normals, edges, and flow are video streams; DINOv2 and CLIP
+  grids, instance tracks, end-effector traces, subtasks, and keyframes are Arrow tables; camera
+  poses are 16-float homogeneous transforms with quality flags.
+</ResultsTable>
+
+The [technical report](https://sage-physicalai.github.io/FACET-HOMEPAGE/), [code](https://github.com/Sage-PhysicalAI/FACET), and [annotations](https://huggingface.co/datasets/InternRobotics/FACET) are public. DFP and DAP share no code: each has its own configurations, tests, and documentation, and unit tests require neither real data nor a GPU.

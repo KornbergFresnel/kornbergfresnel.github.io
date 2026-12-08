@@ -1,0 +1,175 @@
+---
+/**
+ * Results table — a benchmark table with sortable columns, optional
+ * best-value highlighting, and row hover that can be linked to a chart.
+ *
+ * Usage in MDX:
+ *   <ResultsTable
+ *     title="Benchmark results"
+ *     link="pareto"
+ *     columns={[
+ *       { key: 'model', label: 'Model' },
+ *       { key: 'score', label: 'Score', format: 'number', decimals: 1, better: 'higher' },
+ *     ]}
+ *     rows={[
+ *       { id: 'ours', model: 'Ours', score: 73.1 },
+ *       { id: 'baseline', model: 'Baseline', score: 70.6 },
+ *     ]}
+ *   >
+ *     **Benchmark results.** Hover a row to highlight it in the chart.
+ *   </ResultsTable>
+ */
+import type { NumberFormat } from '@utils/format';
+import { formatNumber } from '@utils/format';
+
+import ChartFrame from './ChartFrame.astro';
+
+export interface Column {
+  /** Key into each row object. */
+  key: string;
+  label: string;
+  align?: 'left' | 'center' | 'right';
+  /** Number format preset for numeric cells. */
+  format?: NumberFormat;
+  decimals?: number;
+  /** Prefix positive values with `+` (useful for deltas). */
+  signed?: boolean;
+  /** Appended to the displayed value (e.g. ` pp`). */
+  suffix?: string;
+  /** Mark the best value in this numeric column. */
+  better?: 'higher' | 'lower';
+}
+
+export interface TableRow {
+  /** Stable id used for linked highlighting. */
+  id?: string;
+  [key: string]: string | number | undefined;
+}
+
+interface Props {
+  title?: string;
+  kicker?: string;
+  caption?: string;
+  columns: Column[];
+  rows: TableRow[];
+  /** Shared id for linked highlighting with charts. */
+  link?: string;
+  sortable?: boolean;
+  /** Show a subtle highlight on the best value in `better` columns. */
+  highlightBest?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  kicker,
+  caption,
+  columns,
+  rows,
+  link,
+  sortable = true,
+  highlightBest = true,
+  class: className,
+} = Astro.props;
+
+const hasCaption = Astro.slots.has('default');
+
+function isNumeric(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function display(value: string | number | undefined, column: Column): string {
+  if (isNumeric(value)) {
+    const sign = column.signed && value > 0 ? '+' : '';
+    return `${sign}${formatNumber(value, column.format, column.decimals)}${column.suffix ?? ''}`;
+  }
+  return value ?? '—';
+}
+
+const bestByColumn = new Map<string, number>();
+
+if (highlightBest) {
+  for (const column of columns) {
+    if (!column.better) continue;
+    const values = rows.map((row) => row[column.key]).filter(isNumeric);
+    if (values.length === 0) continue;
+    bestByColumn.set(
+      column.key,
+      column.better === 'higher' ? Math.max(...values) : Math.min(...values),
+    );
+  }
+}
+
+function isBest(value: string | number | undefined, column: Column): boolean {
+  if (!isNumeric(value) || !bestByColumn.has(column.key)) return false;
+  const best = bestByColumn.get(column.key)!;
+  return Math.abs(value - best) < 1e-9;
+}
+
+function alignClass(column: Column): string | undefined {
+  if (!column.align || column.align === 'left') return undefined;
+  return `exp-align-${column.align}`;
+}
+
+/** Number columns sort high-to-low first; text columns A-to-Z first. */
+function sortType(column: Column): 'number' | 'text' {
+  const values = rows.map((row) => row[column.key]).filter((value) => value !== undefined);
+  return values.length > 0 && values.every(isNumeric) ? 'number' : 'text';
+}
+---
+
+<ChartFrame
+  title={title}
+  kicker={kicker}
+  caption={caption}
+  link={link}
+  hasCaption={hasCaption}
+  interactive={false}
+  class={className}
+>
+  <Fragment slot="visual">
+    <div class="exp-table-scroll">
+      <table class="exp-table" data-exp-sortable={sortable ? '' : undefined}>
+        <thead>
+          <tr>
+            {
+              columns.map((column) => (
+                <th
+                  scope="col"
+                  class={alignClass(column)}
+                  aria-sort={sortable ? 'none' : undefined}
+                >
+                  {sortable ? (
+                    <button type="button" class="exp-sort" data-exp-type={sortType(column)}>
+                      {column.label}
+                    </button>
+                  ) : (
+                    column.label
+                  )}
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr data-pick={row.id}>
+                {columns.map((column) => (
+                  <td
+                    class:list={[alignClass(column), isBest(row[column.key], column) && 'exp-best']}
+                    data-value={isNumeric(row[column.key]) ? row[column.key] : undefined}
+                  >
+                    {display(row[column.key], column)}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Fragment>
+
+  <slot />
+</ChartFrame>

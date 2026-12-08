@@ -1,0 +1,257 @@
+---
+title: 'Interactive Experiment Figures: A Template'
+date: 2026-12-08
+description: 'A copyable MDX template for publishing experiments with FAR-style interactive charts, result tables and metric cards.'
+tags: [research]
+categories: [research]
+experiments: true
+draft: true
+toc: true
+---
+
+import {
+  BarChart,
+  LineChart,
+  MetricGrid,
+  ResultsTable,
+  ScatterChart,
+} from '@components/experiments';
+
+This draft post is a **copyable template** for experiment write-ups. It shows the figure
+types available in `@components/experiments`, the interaction patterns they support, and
+the frontmatter needed to give wide figures room to breathe. Everything here is sample
+data — replace the numbers with your own.
+
+To use it: copy this file to `src/content/posts/<your-slug>.mdx`, remove `draft: true`,
+and edit the content. The `experiments: true` flag keeps body text at a comfortable 65ch
+reading measure while letting experiment figures span the full column.
+
+## Scaling curves with switchable runs
+
+Use `LineChart` when the result is a curve: scaling laws, training loss, ablations over
+a continuous variable. The `views` prop adds the segmented control — each view can have
+its own series, so a single figure can toggle between model sizes, datasets or settings.
+
+<LineChart
+  title="Validation loss during pretraining"
+  kicker="Scaling"
+  xLabel="Training tokens"
+  yLabel="Validation loss"
+  xScale="log"
+  views={[
+    {
+      label: '1B',
+      series: [
+        {
+          name: 'Ours',
+          points: [
+            { x: 1e9, y: 2.92 },
+            { x: 3e9, y: 2.71 },
+            { x: 1e10, y: 2.54 },
+            { x: 3e10, y: 2.43 },
+            { x: 1e11, y: 2.36 },
+          ],
+        },
+        {
+          name: 'Baseline',
+          points: [
+            { x: 1e9, y: 3.04 },
+            { x: 3e9, y: 2.86 },
+            { x: 1e10, y: 2.72 },
+            { x: 3e10, y: 2.63 },
+            { x: 1e11, y: 2.58 },
+          ],
+        },
+      ],
+    },
+    {
+      label: '7B',
+      series: [
+        {
+          name: 'Ours',
+          points: [
+            { x: 1e9, y: 2.71 },
+            { x: 3e9, y: 2.49 },
+            { x: 1e10, y: 2.31 },
+            { x: 3e10, y: 2.19 },
+            { x: 1e11, y: 2.11 },
+          ],
+        },
+        {
+          name: 'Baseline',
+          points: [
+            { x: 1e9, y: 2.84 },
+            { x: 3e9, y: 2.65 },
+            { x: 1e10, y: 2.48 },
+            { x: 3e10, y: 2.39 },
+            { x: 1e11, y: 2.33 },
+          ],
+        },
+      ],
+    },
+  ]}
+  height={340}
+>
+  **Validation loss.** Toggle between the 1B and 7B runs; hover a point for exact values. The
+  log-scaled x-axis keeps early and late training equally readable.
+</LineChart>
+
+## Cost vs. quality, with linked selection
+
+`ScatterChart` is the workhorse for Pareto plots. Give points an `id` and the same
+`link` as a `ResultsTable`, and hovering or clicking a point picks out the matching row —
+and vice versa. This is the interaction from the FAR post: one model, highlighted
+everywhere.
+
+<ScatterChart
+  title="Cost vs. perception quality"
+  kicker="Pareto frontier"
+  xLabel="Inference cost ($ / 1M images)"
+  yLabel="Segmentation mIoU"
+  xScale="log"
+  xDomain={[0.4, 10]}
+  yDomain={[43, 56]}
+  labelPoints
+  link="perception-pareto"
+  height={360}
+  series={[
+    {
+      name: 'Open-weight',
+      color: 'var(--exp-s4)',
+      points: [
+        { id: 'convnext', x: 0.7, y: 45.1, label: 'ConvNeXt' },
+        { id: 'vit-b', x: 1.1, y: 47.6, label: 'ViT-B' },
+        { id: 'vit-l', x: 2.4, y: 49.8, label: 'ViT-L' },
+      ],
+    },
+    {
+      name: 'Ours',
+      color: 'var(--exp-s1)',
+      points: [
+        { id: 'ours-s', x: 1.6, y: 50.2, label: 'Ours-S' },
+        { id: 'ours-b', x: 3.2, y: 52.4, label: 'Ours-B' },
+        { id: 'ours-l', x: 6.1, y: 54.3, label: 'Ours-L' },
+      ],
+    },
+  ]}
+>
+  **Cost vs. quality.** Lower cost and higher mIoU are better. Hover or click a point to pick it out
+  in the table below; click again (or press Escape) to release it.
+</ScatterChart>
+
+<ResultsTable
+  title="The same numbers, as a table"
+  kicker="Benchmark"
+  link="perception-pareto"
+  columns={[
+    { key: 'model', label: 'Model' },
+    { key: 'params', label: 'Params', align: 'right', format: 'compact', decimals: 1 },
+    { key: 'miou', label: 'mIoU', align: 'right', format: 'number', decimals: 1, better: 'higher' },
+    {
+      key: 'cost',
+      label: 'Cost ($/1M)',
+      align: 'right',
+      format: 'number',
+      decimals: 2,
+      better: 'lower',
+    },
+  ]}
+  rows={[
+    { id: 'convnext', model: 'ConvNeXt-B', params: 89000000, miou: 45.1, cost: 0.7 },
+    { id: 'vit-b', model: 'ViT-B', params: 86000000, miou: 47.6, cost: 1.1 },
+    { id: 'vit-l', model: 'ViT-L', params: 304000000, miou: 49.8, cost: 2.4 },
+    { id: 'ours-s', model: 'Ours-S', params: 42000000, miou: 50.2, cost: 1.6 },
+    { id: 'ours-b', model: 'Ours-B', params: 118000000, miou: 52.4, cost: 3.2 },
+    { id: 'ours-l', model: 'Ours-L', params: 336000000, miou: 54.3, cost: 6.1 },
+  ]}
+>
+  **Linked selection.** Hover a row to highlight the matching point above, or hover a point to
+  highlight its row. Click a row to pin the selection.
+</ResultsTable>
+
+## Grouped benchmark bars
+
+`BarChart` handles discrete comparisons. Grouped series share a category axis, values can
+be printed on the bars, and `reference` draws a dashed baseline for context.
+
+<BarChart
+  title="Success rate by training recipe"
+  kicker="RoboTwin"
+  categories={['Baseline', '+ Flow', '+ Depth', '+ Edges', '+ Normals']}
+  series={[
+    { name: 'Seen instructions', values: [70.6, 73.1, 73.1, 72.7, 71.5] },
+    { name: 'Unseen instructions', values: [61.4, 65.2, 64.7, 63.8, 62.6] },
+  ]}
+  yLabel="Success rate"
+  valueFormat="percent"
+  yDomain={[55, 78]}
+  showValues
+  reference={{ value: 70.6, label: 'baseline' }}
+  height={330}
+>
+  **Success rate.** Higher is better; the dashed line marks the baseline recipe. Values are printed
+  on wide screens; hover a bar for exact numbers, and open “Show the numbers” for the full table.
+</BarChart>
+
+## Headline metrics
+
+`MetricGrid` is for the three or four numbers a reader should remember. Keep labels short
+and put the protocol in the caption — it is not a substitute for the results table.
+
+<MetricGrid
+  title="At a glance"
+  kicker="Summary"
+  items={[
+    { label: 'execution speedup', value: '16.8×', sub: '6,400 episodes', tone: 'up' },
+    { label: 'frames flagged', value: '>10%', sub: 'across four datasets' },
+    { label: 'annotation speedup', value: '3.43×', sub: 'CLIP on AgiBotWorld', tone: 'up' },
+    { label: 'best randomized score', value: '5.3%', sub: 'unseen instructions', tone: 'down' },
+  ]}
+>
+  **At a glance.** Sample headline numbers only — replace these with your own results and keep the
+  measurement protocol in the caption.
+</MetricGrid>
+
+## The authoring recipe
+
+Every experiment post follows the same three steps:
+
+1. Set `experiments: true` in the frontmatter (this file already does).
+2. Import the components you need from `@components/experiments`.
+3. Pass plain data as props; the build serializes it and the small client engine draws
+   responsive SVG with tooltips, view switching and linked highlighting.
+
+A minimal chart looks like this:
+
+```mdx
+import { LineChart } from '@components/experiments';
+
+<LineChart
+  title="Validation loss"
+  xLabel="Training tokens"
+  yLabel="Loss"
+  xScale="log"
+  series={[
+    {
+      name: 'Ours',
+      points: [
+        { x: 1e9, y: 2.81 },
+        { x: 1e10, y: 2.54 },
+      ],
+    },
+    {
+      name: 'Baseline',
+      points: [
+        { x: 1e9, y: 2.94 },
+        { x: 1e10, y: 2.71 },
+      ],
+    },
+  ]}
+>
+  **Validation loss.** Hover a point for exact values.
+</LineChart>
+```
+
+Keep `draft: true` while editing. Draft posts are excluded from the blog listing, RSS and
+the search index, but they are still built — open `/blog/interactive-experiment-template/`
+during `yarn dev` to preview this page.

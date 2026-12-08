@@ -1,0 +1,123 @@
+---
+/**
+ * Internal frame shared by all experiment figures.
+ *
+ * Public components (LineChart, ScatterChart, BarChart, ResultsTable,
+ * MetricGrid) render this frame and forward their children as the caption.
+ * Keeping the chrome in one place guarantees every figure has the same
+ * head, segmented controls, legend, caption and "Show the numbers" block.
+ */
+import '@styles/experiments.css';
+import type { LegendItem } from '@utils/experiment';
+
+interface Props {
+  title?: string;
+  kicker?: string;
+  /** Plain-text caption. Use the default slot for Markdown captions. */
+  caption?: string;
+  /** Segmented-control labels. A single view renders no control. */
+  views?: string[];
+  legend?: LegendItem[];
+  /** Shared id used by linked highlighting across figures and tables. */
+  link?: string;
+  /** Set when the component received caption children. */
+  hasCaption?: boolean;
+  /** Show the noscript fallback. Tables pass false. */
+  interactive?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  kicker,
+  caption,
+  views = [],
+  legend = [],
+  link,
+  hasCaption = false,
+  interactive = true,
+  class: className,
+} = Astro.props;
+
+const linkId = link ?? `exp-${Math.random().toString(36).slice(2, 10)}`;
+const showViews = views.length > 1;
+---
+
+<figure class:list={['exp-figure', className]} data-exp-link={linkId} data-pagefind-ignore>
+  {
+    (title || kicker || showViews) && (
+      <div class="exp-head">
+        <div class="exp-heading">
+          {kicker && <p class="exp-kicker">{kicker}</p>}
+          {title && <p class="exp-title">{title}</p>}
+        </div>
+
+        {showViews && (
+          <div class="exp-seg" role="group" aria-label="Figure view">
+            {views.map((label, index) => (
+              <button
+                type="button"
+                data-exp-view-button={index}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  {
+    legend.length > 0 && (
+      <div class="exp-legend">
+        {legend.map((item) => (
+          <span class="exp-legend-item">
+            <span
+              class="exp-legend-swatch"
+              data-kind={item.kind}
+              style={`--exp-swatch:${item.color}`}
+            />
+            {item.label}
+          </span>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="exp-visual">
+    <slot name="visual" />
+  </div>
+
+  {
+    (caption || hasCaption) && (
+      <figcaption class="exp-caption">{caption ? <p>{caption}</p> : <slot />}</figcaption>
+    )
+  }
+
+  {
+    Astro.slots.has('numbers') && (
+      <details class="exp-numbers">
+        <summary>Show the numbers</summary>
+        <div class="exp-numbers-body">
+          <slot name="numbers" />
+        </div>
+      </details>
+    )
+  }
+
+  {
+    interactive && (
+      <noscript>
+        <p class="exp-noscript">
+          This figure is interactive — open “Show the numbers” for the underlying data.
+        </p>
+      </noscript>
+    )
+  }
+</figure>
+
+<script>
+  import '../../scripts/experiments';
+</script>

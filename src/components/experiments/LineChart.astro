@@ -1,0 +1,161 @@
+---
+/**
+ * Line chart — multi-series line/point plots with optional hover tooltips,
+ * segmented data views, end-of-line labels and a "Show the numbers" table.
+ *
+ * Usage in MDX:
+ *   import { LineChart } from '@components/experiments';
+ *
+ *   <LineChart
+ *     title="Validation loss"
+ *     xLabel="Training tokens"
+ *     yLabel="Loss"
+ *     xScale="log"
+ *     series={[
+ *       { name: 'Ours', points: [{ x: 1e9, y: 2.81 }, { x: 1e10, y: 2.54 }] },
+ *       { name: 'Baseline', points: [{ x: 1e9, y: 2.94 }, { x: 1e10, y: 2.71 }] },
+ *     ]}
+ *   >
+ *     **Caption lead.** Hover a point for exact values.
+ *   </LineChart>
+ */
+import type {
+  ChartFormat,
+  ChartView,
+  ExperimentSeries,
+  LegendItem,
+  ReferenceLine,
+} from '@utils/experiment';
+import {
+  buildCartesianSpec,
+  cartesianNumbers,
+  seriesLegend,
+  toJsonScript,
+} from '@utils/experiment';
+import type { AxisScale } from '@utils/plot';
+
+import ChartFrame from './ChartFrame.astro';
+import NumbersTable from './NumbersTable.astro';
+
+interface Props {
+  title?: string;
+  kicker?: string;
+  /** Plain-text caption. Prefer Markdown children for rich captions. */
+  caption?: string;
+  /** Single-view data. Ignored when `views` is provided. */
+  series?: ExperimentSeries[];
+  /** Multiple datasets behind a FAR-style segmented control. */
+  views?: ChartView[];
+  xLabel?: string;
+  yLabel?: string;
+  xScale?: AxisScale;
+  yScale?: AxisScale;
+  xDomain?: [number, number];
+  yDomain?: [number, number];
+  format?: ChartFormat;
+  endLabels?: boolean;
+  reference?: ReferenceLine;
+  height?: number;
+  /** Shared id for linked highlighting with other figures/tables. */
+  link?: string;
+  showNumbers?: boolean;
+  legend?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  kicker,
+  caption,
+  series,
+  views,
+  xLabel,
+  yLabel,
+  xScale = 'linear',
+  yScale = 'linear',
+  xDomain,
+  yDomain,
+  format,
+  endLabels = false,
+  reference,
+  height = 340,
+  link,
+  showNumbers = true,
+  legend = true,
+  class: className,
+} = Astro.props;
+
+const viewList: ChartView[] =
+  views && views.length > 0 ? views : [{ label: '', series: series ?? [] }];
+
+if (viewList.some((view) => view.series.length === 0)) {
+  throw new Error('LineChart: provide at least one series (or a non-empty `views` array).');
+}
+
+const specs = viewList.map((view) =>
+  buildCartesianSpec({
+    kind: 'line',
+    series: view.series,
+    xScale,
+    yScale,
+    xDomain,
+    yDomain,
+    xLabel,
+    yLabel,
+    format,
+    endLabels,
+    reference,
+    height,
+  }),
+);
+
+const legendItems: LegendItem[] = legend ? seriesLegend(viewList[0].series, 'line') : [];
+const numbers = cartesianNumbers(viewList, xLabel, yLabel, format);
+const hasCaption = Astro.slots.has('default');
+---
+
+<ChartFrame
+  title={title}
+  kicker={kicker}
+  caption={caption}
+  views={viewList.map((view) => view.label)}
+  legend={legendItems}
+  link={link}
+  hasCaption={hasCaption}
+  class={className}
+>
+  <Fragment slot="visual">
+    {
+      viewList.map((view, index) => (
+        <div class="exp-view" data-exp-view-index={index} hidden={index !== 0}>
+          <div
+            class="exp-canvas"
+            data-exp-chart="line"
+            role="img"
+            aria-label={
+              view.label ? `${title ?? 'Line chart'} — ${view.label}` : (title ?? 'Line chart')
+            }
+            style={`height:${height}px`}
+          >
+            <script
+              type="application/json"
+              class="exp-spec"
+              is:inline
+              set:html={toJsonScript(specs[index])}
+            />
+          </div>
+        </div>
+      ))
+    }
+  </Fragment>
+
+  {
+    showNumbers && (
+      <Fragment slot="numbers">
+        <NumbersTable columns={numbers.columns} rows={numbers.rows} />
+      </Fragment>
+    )
+  }
+
+  <slot />
+</ChartFrame>
