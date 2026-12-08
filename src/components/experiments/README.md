@@ -28,7 +28,7 @@ date: 2026-12-08
 experiments: true
 ---
 
-import { LineChart } from '@components/experiments';
+import LineChart from '@components/experiments/LineChart.astro';
 
 <LineChart
   title="Validation loss"
@@ -227,4 +227,4 @@ figure. Charts respond to the site's `[data-theme='dark']` toggle automatically.
    helpers share the same formatting utilities).
 3. Create a `.astro` component that wraps `ChartFrame.astro`, passes a `legend`, and
    includes a `NumbersTable` for the disclosure.
-4. Export it from `src/components/experiments/index.ts`.
+4. Reference it from MDX via `@components/experiments/YourChart.astro`.

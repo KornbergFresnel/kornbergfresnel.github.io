@@ -257,7 +257,8 @@ date: 2026-12-08
 experiments: true
 ---
 
-import { LineChart, ResultsTable } from '@components/experiments';
+import LineChart from '@components/experiments/LineChart.astro';
+import ResultsTable from '@components/experiments/ResultsTable.astro';
 
 <LineChart
   title="Validation loss"

@@ -8,7 +8,10 @@ categories: [research]
 experiments: true
 ---
 
-import { BarChart, MetricGrid, ResultsTable, ScatterChart } from '@components/experiments';
+import BarChart from '@components/experiments/BarChart.astro';
+import MetricGrid from '@components/experiments/MetricGrid.astro';
+import ResultsTable from '@components/experiments/ResultsTable.astro';
+import ScatterChart from '@components/experiments/ScatterChart.astro';
 
 Suppose a quality check flags one frame in the middle of a robot demonstration. You've already computed depth and optical flow for the recording. Dropping the frame won't change the depth of its neighbors. But if the filter writes a shorter clip and renumbers the frames, the old annotations no longer line up by index.
 

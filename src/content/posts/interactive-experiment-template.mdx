@@ -9,13 +9,11 @@ draft: true
 toc: true
 ---
 
-import {
-  BarChart,
-  LineChart,
-  MetricGrid,
-  ResultsTable,
-  ScatterChart,
-} from '@components/experiments';
+import BarChart from '@components/experiments/BarChart.astro';
+import LineChart from '@components/experiments/LineChart.astro';
+import MetricGrid from '@components/experiments/MetricGrid.astro';
+import ResultsTable from '@components/experiments/ResultsTable.astro';
+import ScatterChart from '@components/experiments/ScatterChart.astro';
 
 This draft post is a **copyable template** for experiment write-ups. It shows the figure
 types available in `@components/experiments`, the interaction patterns they support, and
@@ -217,14 +215,14 @@ and put the protocol in the caption — it is not a substitute for the results t
 Every experiment post follows the same three steps:
 
 1. Set `experiments: true` in the frontmatter (this file already does).
-2. Import the components you need from `@components/experiments`.
+2. Import the specific `.astro` component files you need from `@components/experiments/`.
 3. Pass plain data as props; the build serializes it and the small client engine draws
    responsive SVG with tooltips, view switching and linked highlighting.
 
 A minimal chart looks like this:
 
 ```mdx
-import { LineChart } from '@components/experiments';
+import LineChart from '@components/experiments/LineChart.astro';
 
 <LineChart
   title="Validation loss"
