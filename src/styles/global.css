@@ -796,6 +796,14 @@
     visibility: hidden;
   }
 
+  /* Site owner's name in author lists */
+  .self-author {
+    font-style: normal;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   /* ─── Publications styles (matches al-folio _publications.scss) ──── */
   .publications {
     margin-top: 2rem;
@@ -858,11 +866,6 @@
   .publications ol.bibliography li .author a:hover {
     border-bottom-style: solid;
     text-decoration: none;
-  }
-  .publications ol.bibliography li .author > em {
-    border-bottom: 1px solid;
-    font-style: normal;
-    font-weight: 600;
   }
   .publications ol.bibliography li .periodical {
     color: var(--global-text-color-light);

@@ -239,16 +239,17 @@
 }
 
 @article{yin2026robostriker,
-  abbr        = {arXiv},
-  title       = {RoboStriker: Hierarchical Decision-Making for Autonomous Humanoid Boxing},
-  author      = {Kangning Yin and Zhe Cao and Wentao Dong and Weishuai Zeng and Tianyi Zhang and Qiang Zhang and Jingbo Wang and Jiangmiao Pang and Ming Zhou and Weinan Zhang},
-  journal     = {arXiv preprint arXiv:2601.22517},
+  abbr        = {RA-L},
+  title       = {RoboStriker: Latent-Space Strategic Games for Autonomous Humanoid Boxing},
+  author      = {Kangning Yin and Kaige Liu and Zhe Cao and Wentao Dong and Weishuai Zeng and Tianyi Zhang and Qiang Zhang and Jingbo Wang and Jiangmiao Pang and Yang Li and Ming Zhou and Weinan Zhang},
+  journal     = {IEEE Robotics and Automation Letters},
   year        = {2026},
-  arxiv       = {2601.22517},
-  html        = {https://arxiv.org/abs/2601.22517},
+  doi         = {10.1109/LRA.2026.3761648},
+  arxiv       = {2608.16195},
+  html        = {https://doi.org/10.1109/LRA.2026.3761648},
   blog        = {/blog/robostriker/},
   preview     = {robostriker.jpg},
-  abstract    = {Humanoid robots are increasingly expected to operate in dynamic environments alongside other agents. Competitive physical interaction, such as boxing, remains frontier territory: the challenges are not only in motion, but in decision-making under duress. We present RoboStriker, an approach that lets humanoid robots learn to box autonomously by discovering both strategic decisions and fluid physical execution through self-play and a learned motion representation. By lifting strategic decisions into a bounded latent motion space, RoboStriker separates high-level strategy from low-level control and enables stable exploration during competitive learning.},
+  abstract    = {Achieving human-level competitive intelligence and physical agility in humanoid robots remains a profound challenge, particularly in contact-rich and highly dynamic tasks such as boxing. While Multi-Agent Reinforcement Learning offers a principled framework for strategic interaction, its direct application to unstructured raw motor spaces inevitably leads to joint-level physical collapse, preventing the emergence of any viable combat tactics. To resolve this fundamental conflict between strategic exploration and physical feasibility, we formulate the humanoid combat task as a novel two-player latent-space zero-sum Markov game. Under standard regularity and approximate best-response assumptions, we show that the latent formulation induces an equivalent game over the decoder-reachable action manifold, providing an approximate-Nash interpretation of the resulting self-play dynamics. To instantiate this theoretical formulation, we propose RoboStriker, a hierarchical framework that decouples high-level reasoning from low-level execution. It first distills the tracking expertise of predefined boxing motions into a topologically bounded latent manifold. This structured latent foundation subsequently drives multi-agent co-evolution via Latent-Space Neural Fictitious Self-Play. Extensive experimental results demonstrate that gaming within this structured latent space substantially outperforms direct exploration. By constraining strategic exploration through a pretrained motion decoder, RoboStriker substantially reduces the catastrophic balance failures observed in raw action-space methods and achieves superior tactical performance in both competitive win rates and striking efficiency. Finally, we successfully deploy and validate our learned combat policies on real-world humanoid robots.},
   selected    = {true},
   bibtex_show = {true}
 }
@@ -348,5 +349,49 @@
   website     = {https://sage-physicalai.github.io/InternW0-Delta/},
   preview     = {internw0delta.png},
   abstract    = {World Action Models (WAMs) jointly model visual dynamics and action generation for generalist robot manipulation. A central challenge is to integrate priors from large-scale pretrained models—including visual dynamics, scene semantics, geometry, and motion—into a unified framework for robot action generation. We introduce InternW0-Δ, a unified WAM pretrained on a heterogeneous corpus that outperforms prior methods across simulation benchmarks and real-robot platforms. InternW0-Δ combines pretrained visual dynamics, scene-level semantics, 4D geometric and motion priors, and action generation within a Mixture-of-Transformers (MoT) framework. A pretrained video expert and an action expert interact under semantic guidance from a frozen VLM, while a pretrained 4D foundation model injects geometric and motion priors through training-only distillation. We further introduce Causal Imprint, which learns future-relevant scene changes from training-only future supervision and provides predictive representations directly to the action expert without future-video rollout at inference. For large-scale joint training, we construct a heterogeneous corpus of robot demonstrations, UMI data, egocentric human demonstrations, and Ego2Robot data, curated and aligned under a common state-action representation. The resulting corpus contains over 20K hours of processed training data, to our knowledge the largest open-source corpus of its kind. We pretrain InternW0-Δ on this corpus and demonstrate strong performance across simulation benchmarks and real-robot platforms.},
+  bibtex_show = {true}
+}
+
+@article{liu2026xbox,
+  abbr        = {arXiv},
+  title       = {X-Box: Hierarchical Cross-Embodiment Boxing for Humanoid Robots},
+  author      = {Kaige Liu and Wentao Dong and Kangning Yin and Yiming Sun and Yang Tang and Yang Li and Ming Zhou and Weinan Zhang},
+  journal     = {arXiv preprint arXiv:2611.40488},
+  year        = {2026},
+  arxiv       = {2611.40488},
+  html        = {https://arxiv.org/abs/2611.40488},
+  website     = {https://sites.google.com/view/x-box-humanoid},
+  preview     = {xbox.png},
+  abstract    = {High-dynamic robot-to-robot interaction, exemplified by boxing, remains a major challenge for fully autonomous humanoid operation. Existing adversarial policies are typically learned via self-play on a single humanoid embodiment. Although this paradigm has made significant progress, extending such capabilities to cross-embodiment scenarios remains an open challenge due to the diverse morphologies and dynamic constraints of different humanoid embodiments. To bridge this gap, we present X-Box, a hierarchical framework that decouples cross-embodiment motion tracking from adversarial strategy learning while sharing a single parameter set across all participating embodiments. The framework features a low-level morphology-aware whole-body tracker that injects skeletal topology via a graph neural network to generalize dynamic skills across diverse humanoid embodiments, and leverages a high-level policy-space response oracle (PSRO) module to learn distinct, transferable counter-strategies. Extensive experiments across four humanoid embodiments show that our method substantially improves cross-embodiment skill transfer and achieves a 97.6 percent win rate against the state-of-the-art method. Furthermore, real-world deployments on physical A3 and G1 robots confirm the framework's robustness, achieving stable, zero-fall autonomous combat despite real-world sensing occlusions.},
+  bibtex_show = {true}
+}
+
+@article{liu2026facet,
+  abbr        = {arXiv},
+  title       = {FACET: An Efficient Toolkit for Robotics Dataset Filtering and Multimodal Annotation},
+  author      = {Yu Liu and Feng Jiang and Zhengbang Zhu and Yufei Xue and Yiming Sun and Yue Xin and Yang Tang and Zhe Cao and Zizun Li and Yingxian Xu and Tao Lu and Haoyu Guo and Weinan Zhang and Ming Zhou},
+  journal     = {arXiv preprint arXiv:2612.08839},
+  year        = {2026},
+  arxiv       = {2612.08839},
+  html        = {https://arxiv.org/abs/2612.08839},
+  code        = {https://github.com/Sage-PhysicalAI/FACET},
+  website     = {https://sage-physicalai.github.io/FACET-HOMEPAGE/},
+  blog        = {/blog/facet/},
+  preview     = {facet.png},
+  abstract    = {Large, diverse datasets are central to developing general-purpose robot models. However, data aggregated from multiple sources often contain redundant, anomalous, or inconsistent segments, and different learning objectives require supervision that raw observations and actions do not provide. Workflows that couple cleaning with dataset rebuilding, or lack unified source alignment, make prior results hard to reuse and combine. We introduce FACET, a composable toolkit that decouples filtering and multimodal annotation into two independently configurable pipelines operating on unchanged source recordings. Anchoring outputs to original source coordinates lets filtering results and annotations be updated, reused, and composed into logical training views without recomputing unaffected artifacts. FACET provides ten filtering methods and ten annotation products, with layered declarative configurations and isolated model runtimes for easy extension. On 6,400 ABC-130K episodes, two-level parallel filtering achieves a 16.8× speedup over a single process, excluding preparation, queueing, and uploads. On an AgiBotWorld subset, the fastest CLIP configuration achieves a 3.43× speedup over its one-in-flight reference. In a single-seed RoboTwin study with identical evaluation scenes across variants, four dense geometry and motion recipes have higher observed success rates than the baseline in both settings.},
+  bibtex_show = {true}
+}
+
+@article{zhao2026pairouter,
+  abbr        = {arXiv},
+  title       = {PAI-Router: A MaaS Platform for Universal Physical AI},
+  author      = {Hanye Zhao and Feng Jiang and Yang Tang and Zhe Cao and Zhengbang Zhu and Zicai Cui and Zihan Guo and Yukai Wang and Xinyu Li and Yuxiang Zhou and Jisong Cai and Zongbao Dai and Zhi Han and Baole Fang and Haoxiang Ma and Xing Gao and Yang Li and Ming Zhou and Weinan Zhang},
+  journal     = {arXiv preprint arXiv:2612.09630},
+  year        = {2026},
+  arxiv       = {2612.09630},
+  html        = {https://arxiv.org/abs/2612.09630},
+  website     = {https://pai-router.shlab.org.cn/},
+  preview     = {pairouter.png},
+  abstract    = {Recent advances in robot learning are enabling providers to offer robotic capabilities through APIs. As these services become available, using them in robot applications requires a connection between provider interfaces and the robot's observations, actions, and execution loop. We present PAI-Router, to our knowledge the first provider-agnostic Model-as-a-Service routing platform that connects third-party physical AI APIs and self-hosted backends to robot execution through a unified interface. By describing each service's capabilities and robot configuration, the platform brings service selection, backend routing, and action delivery into a common workflow. We examine latency and concurrent serving in simulation, evaluate model services on a common benchmark, and demonstrate their use on real robots. Together, these studies illustrate how the platform supports service evaluation and task execution across providers and robot embodiments, while backend replication expands capacity for concurrent sessions.},
   bibtex_show = {true}
 }

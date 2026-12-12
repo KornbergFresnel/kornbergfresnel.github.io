@@ -235,10 +235,11 @@ search, year filtering, and expandable abstract/BibTeX panels.
 
 **Props:**
 - `entries: BibEntry[]` — Parsed BibTeX entries
-- `authorLastName?: string` — Name to bold in author lists
+- `authorLastName?: string` — Last name used to highlight the owner in author lists
+- `authorFirstName?: string` — Owner's first name, disambiguates authors sharing a last name
 - `labels: { abstract, bibtex, supp, searchPlaceholder, noResults }` — UI labels
 - `badges: { altmetric, dimensions, googleScholar, inspirehep }` — Badge visibility
-- `maxAuthorLimit?: number` — Truncate long author lists
+- `maxAuthorLimit?: number` — Truncate long author lists (never before the owner)
 - `thumbnails?: boolean` — Show preview images
 - `previewDir?: string` — Path prefix for preview images
 - `pdfDir?: string` — Path prefix for local PDFs

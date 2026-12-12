@@ -73,7 +73,8 @@ const posterHref = poster ? (poster.startsWith('http') ? poster : `${pdfDir}${po
 // Load co-author links
 const coauthors = (yaml.load(coauthorsRaw) ?? {}) as CoauthorMap;
 const authorLastName = site.publications.authorLastName ?? site.author.name.split(' ').pop() ?? '';
-const authorLinks = linkAuthors(authorsRaw.split(', '), coauthors, authorLastName);
+const authorFirstName = site.author.name.split(' ')[0] ?? '';
+const authorLinks = linkAuthors(authorsRaw.split(', '), coauthors, authorLastName, authorFirstName);
 
 // Google Scholar badge — two variants for light/dark theme
 const citations = (yaml.load(citationsRaw) ?? {}) as Record<string, number>;
@@ -184,10 +185,10 @@ const breadcrumbLd = {
             <>
               {al.url ? (
                 <a href={al.url} target="_blank" rel="noopener noreferrer">
-                  {al.isSelf ? <em>{al.name}</em> : al.name}
+                  {al.isSelf ? <em class="self-author">{al.name}</em> : al.name}
                 </a>
               ) : al.isSelf ? (
-                <em>{al.name}</em>
+                <em class="self-author">{al.name}</em>
               ) : (
                 al.name
               )}

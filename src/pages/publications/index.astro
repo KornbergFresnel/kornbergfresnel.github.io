@@ -11,11 +11,17 @@ import citationsRaw from '../../data/citations.yml?raw';
 import coauthorsRaw from '../../data/coauthors.yml?raw';
 import bibRaw from '../../data/papers.bib?raw';
 
-const entries = parseBibtex(bibRaw).sort((a, b) => {
-  const yearA = parseInt(a.fields.year ?? '0', 10);
-  const yearB = parseInt(b.fields.year ?? '0', 10);
-  return yearB - yearA;
-});
+// Years newest-first. Within a year, papers.bib is maintained in chronological
+// order, so later entries are newer — show those first too.
+const entries = parseBibtex(bibRaw)
+  .map((entry, index) => ({ entry, index }))
+  .sort((a, b) => {
+    const yearA = parseInt(a.entry.fields.year ?? '0', 10);
+    const yearB = parseInt(b.entry.fields.year ?? '0', 10);
+    if (yearA !== yearB) return yearB - yearA;
+    return b.index - a.index;
+  })
+  .map(({ entry }) => entry);
 
 const coauthors = (yaml.load(coauthorsRaw) ?? {}) as CoauthorMap;
 const citations = (yaml.load(citationsRaw) ?? {}) as Record<string, number>;
@@ -25,6 +31,7 @@ const showDimensions = site.publications.badges.dimensions;
 const maxAuthorLimit = site.publications.maxAuthorLimit;
 const showThumbnails = site.publications.thumbnails;
 const authorLastName = site.publications.authorLastName ?? site.author.name.split(' ').pop() ?? '';
+const authorFirstName = site.author.name.split(' ')[0] ?? '';
 const { labels } = site.publications;
 const previewDir = withBase(site.publications.previewDir);
 const pdfDir = withBase(site.publications.pdfDir);
@@ -77,6 +84,7 @@ const badges = site.publications.badges;
         maxAuthorLimit={maxAuthorLimit}
         showThumbnails={showThumbnails}
         authorLastName={authorLastName}
+        authorFirstName={authorFirstName}
         previewDir={previewDir}
         pdfDir={pdfDir}
         labels={labels}

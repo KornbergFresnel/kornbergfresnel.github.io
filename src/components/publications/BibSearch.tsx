@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 
 import type { CoauthorMap } from '../../utils/authors';
-import { linkAuthors } from '../../utils/authors';
+import { linkAuthors, visibleAuthorCount } from '../../utils/authors';
 import type { BibEntry } from '../../utils/bibtex';
 import {
   getAuthors,
@@ -36,6 +36,8 @@ interface Props {
   showThumbnails?: boolean;
   /** Last name to italicise in author lists (case-insensitive). */
   authorLastName?: string;
+  /** Owner's first name, used to disambiguate authors sharing a last name. */
+  authorFirstName?: string;
   /** Path prefix for publication preview images (relative to public/). */
   previewDir?: string;
   /** Path prefix for publication PDFs and supplements (relative to public/). */
@@ -65,6 +67,7 @@ function PublicationEntry({
   maxAuthorLimit = 3,
   showThumbnails = true,
   authorLastName = '',
+  authorFirstName = '',
   previewDir = '/assets/img/publication_preview/',
   pdfDir = '/assets/pdf/',
   labels = {},
@@ -78,6 +81,7 @@ function PublicationEntry({
   maxAuthorLimit?: number;
   showThumbnails?: boolean;
   authorLastName?: string;
+  authorFirstName?: string;
   previewDir?: string;
   pdfDir?: string;
   labels?: Labels;
@@ -136,12 +140,14 @@ function PublicationEntry({
 
   // Author links with coauthor URL and self-identification
   const authorLinks = useMemo(
-    () => linkAuthors(authorList, coauthors, authorLastName),
+    () => linkAuthors(authorList, coauthors, authorLastName, authorFirstName),
 
-    [authorsRaw, authorLastName],
+    [authorsRaw, authorLastName, authorFirstName],
   );
-  const visibleAuthorLinks = maxAuthorLimit ? authorLinks.slice(0, maxAuthorLimit) : authorLinks;
-  const hiddenCount = authorLinks.length - visibleAuthorLinks.length;
+  // Always show through the site owner's position, even beyond maxAuthorLimit.
+  const visibleCount = visibleAuthorCount(authorLinks, maxAuthorLimit);
+  const visibleAuthorLinks = authorLinks.slice(0, visibleCount);
+  const hiddenCount = authorLinks.length - visibleCount;
 
   const contentColClass = showThumbnails && (abbr || preview) ? 'col-sm-8' : 'col-sm-10';
 
@@ -192,7 +198,7 @@ function PublicationEntry({
             <div className="author">
               {visibleAuthorLinks.map((al, i) => {
                 const isLast = i === visibleAuthorLinks.length - 1 && hiddenCount === 0;
-                const nameEl = al.isSelf ? <em>{al.name}</em> : <>{al.name}</>;
+                const nameEl = al.isSelf ? <em className="self-author">{al.name}</em> : <>{al.name}</>;
                 return (
                   <span key={i}>
                     {al.url ? (
@@ -451,6 +457,7 @@ export function BibSearch({
   maxAuthorLimit = 3,
   showThumbnails = true,
   authorLastName = '',
+  authorFirstName = '',
   previewDir = '/assets/img/publication_preview/',
   pdfDir = '/assets/pdf/',
   labels = {},
@@ -535,6 +542,7 @@ export function BibSearch({
                   maxAuthorLimit={maxAuthorLimit}
                   showThumbnails={showThumbnails}
                   authorLastName={authorLastName}
+                  authorFirstName={authorFirstName}
                   previewDir={previewDir}
                   pdfDir={pdfDir}
                   labels={labels}

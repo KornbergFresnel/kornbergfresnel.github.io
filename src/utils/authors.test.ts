@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { CoauthorMap } from './authors';
-import { linkAuthors } from './authors';
+import { linkAuthors, visibleAuthorCount } from './authors';
 
 const coauthors: CoauthorMap = {
   Podolsky: { url: 'https://example.com/podolsky', scholar: 'abc123' },
@@ -28,6 +28,17 @@ describe('linkAuthors', () => {
   it('does not mark self when authorLastName is empty', () => {
     const result = linkAuthors(['Albert Einstein'], coauthors, '');
     expect(result[0].isSelf).toBe(false);
+  });
+
+  it('does not mark another author who shares the last name', () => {
+    const result = linkAuthors(['Yuxiang Zhou', 'Ming Zhou'], {}, 'Zhou', 'Ming');
+    expect(result[0].isSelf).toBe(false);
+    expect(result[1].isSelf).toBe(true);
+  });
+
+  it('matches an initialised first name', () => {
+    const result = linkAuthors(['M. Zhou'], {}, 'Zhou', 'Ming');
+    expect(result[0].isSelf).toBe(true);
   });
 
   it('links coauthor URL by last name', () => {
@@ -75,5 +86,34 @@ describe('linkAuthors', () => {
     expect(result[0].url).toBeUndefined();
     expect(result[1].isSelf).toBe(false);
     expect(result[1].url).toBeUndefined();
+  });
+});
+
+describe('visibleAuthorCount', () => {
+  const authors = linkAuthors(
+    ['Author One', 'Author Two', 'Albert Einstein', 'Author Four', 'Author Five'],
+    {},
+    'Einstein',
+  );
+
+  it('shows every author when no limit is set', () => {
+    expect(visibleAuthorCount(authors, undefined)).toBe(5);
+  });
+
+  it('uses the limit when the owner is within it', () => {
+    expect(visibleAuthorCount(authors, 3)).toBe(3);
+  });
+
+  it('extends the window through the owner position', () => {
+    expect(visibleAuthorCount(authors, 2)).toBe(3);
+  });
+
+  it('falls back to the limit when the owner is absent', () => {
+    const others = linkAuthors(['Author One', 'Author Two', 'Author Three'], {}, 'Einstein');
+    expect(visibleAuthorCount(others, 2)).toBe(2);
+  });
+
+  it('never exceeds the author list length', () => {
+    expect(visibleAuthorCount(authors, 99)).toBe(5);
   });
 });

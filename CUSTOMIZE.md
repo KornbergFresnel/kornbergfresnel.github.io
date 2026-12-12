@@ -330,15 +330,16 @@ The publication page groups entries by year, newest first. BibTeX is parsed at b
 
 ### Author highlighting and asset paths
 
-The publication list italicises **your name** in author lists. Configure in `site.ts`:
+The publication list highlights **your name** (bold + underline) in author lists. Configure in `site.ts`:
 
 ```typescript
 publications: {
-  /** Last name used to italicise your name in author lists.
+  /** Last name used to highlight your name in author lists.
    *  Defaults to the last word of site.author.name — usually correct without setting. */
   authorLastName: undefined,   // e.g. 'Einstein' — omit to auto-derive
 
-  /** Max authors shown before "and N more..." link. undefined = always show all. */
+  /** Max authors shown before "and N more..." link. The list always extends
+   *  through your own position. undefined = always show all. */
   maxAuthorLimit: 3,
 
   /** Show thumbnail images when `preview` is set in BibTeX. */

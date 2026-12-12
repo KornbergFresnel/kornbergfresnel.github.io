@@ -358,13 +358,14 @@ export const site = {
     },
     /**
      * Max number of authors shown before "and N more..." link.
+     * The list always extends through your own position when you appear later.
      * Set to undefined to always show all authors.
      */
     maxAuthorLimit: 8 as number | undefined,
     /** Enable thumbnail images for publications (if `preview` set in BibTeX). */
     thumbnails: true,
     /**
-     * Last name used to italicise your name in publication author lists.
+     * Last name used to highlight your name in publication author lists.
      * Defaults to the last word of `site.author.name` when not set.
      * Override explicitly if your publications use a different name form.
      */
