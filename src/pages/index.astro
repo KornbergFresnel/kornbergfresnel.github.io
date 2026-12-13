@@ -24,7 +24,7 @@ const allAnnouncements = site.announcements.enabled
 // Latest posts
 const allPosts = site.latestPosts.enabled
   ? (await getCollection('posts'))
-      .filter((p) => !p.data.hidden)
+      .filter((p) => !p.data.hidden && !p.data.draft)
       .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
       .slice(0, site.latestPosts.limit)
   : [];
