@@ -275,7 +275,7 @@ export const site = {
 
   giscus: {
     /** Set to true once you've configured the fields below. */
-    enabled: false,
+    enabled: true,
     /**
      * When true, Giscus is hidden behind a "Load comments" button — the
      * giscus.app script is only fetched after the user opts in.
@@ -283,10 +283,10 @@ export const site = {
      * Default: true.
      */
     lazyLoad: true,
-    repo: '' as `${string}/${string}`,
-    repoId: '',
-    category: 'Comments',
-    categoryId: '',
+    repo: 'KornbergFresnel/kornbergfresnel.github.io' as `${string}/${string}`,
+    repoId: 'MDEwOlJlcG9zaXRvcnkxNDM1MTk1MjE=',
+    category: 'Announcements',
+    categoryId: 'DIC_kwDOCI3vIc4DNrNm',
     /** How to map discussions to pages. */
     mapping: 'title' as 'pathname' | 'url' | 'title' | 'og:title',
     strict: true,
